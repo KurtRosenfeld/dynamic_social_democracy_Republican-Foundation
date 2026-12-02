@@ -875,7 +875,7 @@ if (Q.national_kpd == 1 && Q.national_z == 0 && Q.national_ddp == 0) {
 
 That would be a [+ disp_ngov +] Coalition ([+ coalition_r +]%)
 
-[? coalition_r >= 50: There is a majority! ?][? coalition_r < 50: No. This arrangement is not suitable. ?]
+[? if coalition_r >= 50: There is a majority for a [+ disp_ngov +] Coalition ?][? if coalition_r < 50: No. This arrangement is not suitable. ?] ([+ coalition_r +]%)
 
 
 - @try_again: Try again...
