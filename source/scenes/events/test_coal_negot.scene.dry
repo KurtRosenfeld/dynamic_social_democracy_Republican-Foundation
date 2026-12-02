@@ -866,29 +866,8 @@ if (Q.national_kpd == 1 && Q.national_z == 0 && Q.national_ddp == 0) {
 
 }
 
-             !}
 
 
-[? if kpd_auto_drop = 1: The KPD has left the coalition talks. ?][? if sapd_auto_drop = 1: The SAPD has left the coalition talks. ?][? if ddp_auto_drop = 1: The USPD has left the coalition talks. ?][? if aspd_auto_drop = 1: The ASPD has left the coalition talks. ?]
-[? if ddp_auto_drop = 1: The DDP has left the coalition talks. ?][? if dbp_auto_drop = 1: The DBP has left the coalition talks. ?][? if dhp_auto_drop = 1: The DHP has left the coalition talks. ?][? if lvp_auto_drop = 1: The LVP has left the coalition talks. ?][? if z_auto_drop = 1: The Z has left the coalition talks. ?]
-[? if dvp_auto_drop = 1: The DVP has left the coalition talks. ?][? if bvp_auto_drop = 1: The BVP has left the coalition talks. ?][? if wp_auto_drop = 1: The WP has left the coalition talks. ?][? if vrp_auto_drop = 1: The VRP has left the coalition talks. ?][? if other_auto_drop = 1: The Others have left the coalition talks. ?]
-[? if kvp_auto_drop = 1: The KVP has left the coalition talks. ?][? if csvd_auto_drop = 1: The CSVD has left the coalition talks. ?][? if cnbl_auto_drop = 1: The CNBL has left the coalition talks. ?][? if dnvp_auto_drop = 1: The DNVP has left the coalition talks. ?]
-
-
-[? if coalition_r >= 50: There is a majority for a [+ disp_ngov +] Coalition. ?][? if coalition_r < 50: No. This arrangement is not suitable. ?] ([+ coalition_r +]%)
-
-
-- @try_again: Try again...
-- @give_up: Give up.
-- @who_will_be_the_chancellor_bourgeois: Who will be chancellor?
-
-
-
-
-
-@who_will_be_the_chancellor_bourgeois
-view-if: coalition_r >= 50 and bouge_count >= 1
-on-arrival: {!
 if (bouge_count > 2 && Q.national_uspd == 1) Q.national_uspd = 2;
 if (Q.national_sapd > 0) Q.national_sapd = 2; if (Q.national_kpd > 0)  Q.national_kpd = 2;
 
@@ -944,7 +923,29 @@ if (Q.national_cnbl == 1) Q.cnbl_leverage += Q.cnbl_r;
 
 Q.total_bourgeois_leverage = Q.z_leverage + Q.dvp_leverage + Q.ddp_leverage + Q.dbp_leverage + Q.bvp_leverage + Q.wp_leverage + Q.kvp_leverage + Q.csvd_leverage + Q.cnbl_leverage + Q.dnvp_leverage;
 
-!}
+             !}
+
+
+[? if kpd_auto_drop = 1: The KPD has left the coalition talks. ?][? if sapd_auto_drop = 1: The SAPD has left the coalition talks. ?][? if ddp_auto_drop = 1: The USPD has left the coalition talks. ?][? if aspd_auto_drop = 1: The ASPD has left the coalition talks. ?]
+[? if ddp_auto_drop = 1: The DDP has left the coalition talks. ?][? if dbp_auto_drop = 1: The DBP has left the coalition talks. ?][? if dhp_auto_drop = 1: The DHP has left the coalition talks. ?][? if lvp_auto_drop = 1: The LVP has left the coalition talks. ?][? if z_auto_drop = 1: The Z has left the coalition talks. ?]
+[? if dvp_auto_drop = 1: The DVP has left the coalition talks. ?][? if bvp_auto_drop = 1: The BVP has left the coalition talks. ?][? if wp_auto_drop = 1: The WP has left the coalition talks. ?][? if vrp_auto_drop = 1: The VRP has left the coalition talks. ?][? if other_auto_drop = 1: The Others have left the coalition talks. ?]
+[? if kvp_auto_drop = 1: The KVP has left the coalition talks. ?][? if csvd_auto_drop = 1: The CSVD has left the coalition talks. ?][? if cnbl_auto_drop = 1: The CNBL has left the coalition talks. ?][? if dnvp_auto_drop = 1: The DNVP has left the coalition talks. ?]
+
+
+[? if coalition_r >= 50: There is a majority for a [+ disp_ngov +] Coalition. ?][? if coalition_r < 50: No. This arrangement is not suitable. ?] ([+ coalition_r +]%)
+
+
+- @try_again: Try again...
+- @give_up: Give up.
+- @who_will_be_the_chancellor_bourgeois: Who will be chancellor?
+
+
+
+
+
+@who_will_be_the_chancellor_bourgeois
+view-if: coalition_r >= 50 and bouge_count >= 1
+
 
 [? if bouge_count > 2 and national_uspd == 2 and uspd_r >= 1: The USPD decided to tolerate the government instead of participating directly despite having enough leverage to demand a ministry. They will support our demands to stregnthen the voice of the working class without having to justify particpation in a bourgeois cabinet to their base. ?]
 
