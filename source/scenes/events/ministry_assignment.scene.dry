@@ -1,0 +1,178 @@
+title: [+ chancellor +] presents his cabinet
+view-if: this_is_hidden == "btw"
+on-arrival: {!
+
+if (Q.national_bvp == 1 && Q.bvp_leverage >= 1) { Q.postal_minister_party = "BVP"; Q.postal_minister = "Schätzel"; Q.bvp_leverage -= 5;
+} else if (Q.national_z == 1 && Q.z_leverage >= 1) {
+      Q.postal_minister_party = "Z"; Q.postal_minister = "Höfle"; Q.z_leverage -= 5;
+     } else if (national_ddp == 1 && Q.ddp_leverage >= 1) {
+      Q.postal_minister_party = "DDP"; Q.postal_minister = "Oeser"; Q.ddp_leverage -= 5;
+} else {Q.postal_minister_party = "I"; Q.postal_minister = "Schröders";}
+
+
+if (Q.year < 1928) {Q.reichswehr_minister_party = "DDP"; Q.reichswehr_minister = "Gessler"; Q.ddp_leverage -= 5;
+} else {Q.reichswehr_minister_party = "I"; Q.reichswehr_minister = "Groener";}
+
+
+if (Q.national_dbp == 1 && Q.dbp_leverage >= 1) { Q.agriculture_minister_party = dbp_name; Q.agriculture_minister = "Fehr"; Q.dbp_leverage -= 5;
+} else if (national_cnbl == 1 && Q.cnbl_leverage >= 1) {
+      Q.agriculture_minister_party = "CNBL"; Q.agriculture_minister = "Schiele"; Q.cnbl_leverage -= 5;
+} else if (national_kvp == 1 && Q.kvp_leverage >= 1) {
+      Q.agriculture_minister_party = "KVP"; Q.agriculture_minister = "Treviranius"; Q.kvp_leverage -= 5;
+} else if (national_csvd == 1 && Q.csvd_leverage >= 1) {
+      Q.agriculture_minister_party = "CSVD"; Q.agriculture_minister = "Bausch"; Q.csvd_leverage -= 5;
+} else if (national_dnvp == 1 && Q.dnvp_leverage >= 1) {
+      Q.agriculture_minister_party = "DNVP"; Q.agriculture_minister = "Freiherr von Braun"; Q.dnvp_leverage -= 5;
+} else if (national_bvp == 1 && Q.bvp_leverage >= 1) {
+      Q.agriculture_minister_party = "BVP"; Q.agriculture_minister = "Stützel"; Q.bvp_leverage -= 5;
+} else if (national_z == 1 && Q.z_leverage >= 1) {
+      Q.agriculture_minister_party = "Z"; Q.agriculture_minister = "Müller"; Q.z_leverage -= 5;
+} else if (national_ddp == 1 && Q.ddp_leverage >= 1) {
+      Q.agriculture_minister_party = "DDP"; Q.agriculture_minister = "Dietrich"; Q.ddp_leverage -= 5;
+} else{
+      Q.agriculture_minister_party = "I"; Q.agriculture_minister = "von Kanitz";
+}
+
+
+if (Q.national_wp == 1 && Q.wp_leverage >= 1) {
+      Q.justice_minister_party = "WP"; Q.justice_minister = "Bredt"; Q.wp_leverage -= 5;
+} else if (Q.national_bvp == 1 && Q.bvp_leverage >= 1) {
+      Q.justice_minister_party = "BVP"; Q.justice_minister = "Emminger"; Q.bvp_leverage -= 5;
+} else if (Q.national_spd == 1 && Q.spd_leverage >= 8 && Q.chancellor == "Wirth") {
+      Q.justice_minister_party = "SPD"; Q.justice_minister = "Radbruch"; Q.spd_leverage -= 10;
+} else if (Q.national_ddp == 1 && Q.ddp_leverage >= 1) {
+      Q.justice_minister_party = "DDP"; Q.justice_minister = "Koch-Weser"; Q.ddp_leverage -= 5;
+} else if (Q.national_z == 1 && Q.z_leverage >= 1) {
+      Q.justice_minister_party = "Z"; Q.justice_minister = "von Guérad"; Q.z_leverage -= 5;
+} else if (Q.national_dvp == 1 && Q.dvp_leverage >= 1) {
+      Q.justice_minister_party = "DVP"; Q.justice_minister = "Heinze"; Q.dvp_leverage -= 5;
+} else if (Q.national_spd == 1 && Q.spd_leverage >= 1) {
+      Q.justice_minister_party = "SPD"; Q.justice_minister = "Radbruch"; Q.spd_leverage -= 10;
+} else { Q.justice_minister_party = "I"; Q.justice_minister = "Joel"; }
+
+
+if (Q.national_kvp == 1 && Q.kvp_leverage >= 1) {
+      Q.transport_minister_party = "KVP"; Q.transport_minister = "Treviranius"; Q.kvp_leverage -= 5;
+} else if (Q.national_bvp == 1 && Q.bvp_leverage >= 1) {
+      Q.transport_minister_party = "BVP"; Q.transport_minister = "Schätzel"; Q.bvp_leverage -= 5;
+} else if (Q.national_ddp == 1 && Q.ddp_leverage >= 1 && Q.postal_minister != "Oeser") {
+      Q.transport_minister_party = "DDP"; Q.transport_minister = "Oeser"; Q.ddp_leverage -= 5;
+} else if (Q.national_z == 1 && Q.z_leverage >= 1 && Q.justice_minister != "von Guérard") {
+      Q.transport_minister_party = "Z"; Q.transport_minister = "von Guérard"; Q.z_leverage -= 5;
+} else if (Q.national_dvp == 1 && Q.dvp_leverage >= 1) {
+      Q.transport_minister_party = "DVP"; Q.transport_minister = "Krohne"; Q.dvp_leverage -= 5;
+} else if (Q.national_z == 1 && Q.z_leverage >= 1) {
+      Q.transport_minister_party = "Z"; Q.transport_minister = "Stegerwald"; Q.z_leverage -= 5;
+} else {Q.transport_minister_party = "I"; Q.transport_minister = "Groener";}
+
+
+if (Q.national_csvd == 1 && Q.csvd_leverage >= 1) {
+      Q.labour_minister_party = "CSVD"; Q.labour_minister = "Hennes"; Q.csvd_leverage -= 5;
+} else if (Q.national_spd == 1 && Q.spd_leverage >= 4) {
+      Q.labour_minister_party = "SPD"; Q.labour_minister = "Wissel"; Q.spd_leverage -= 5;
+} else if (Q.national_aspd == 1 && Q.aspd_leverage >= 1) {
+      Q.labour_minister_party = "ASPD"; Q.labour_minister = "Elsner"; Q.aspd_leverage -= 5;
+} else if (Q.national_z == 1 && Q.z_leverage >= 1) {
+      Q.labour_minister_party = "Z"; Q.labour_minister = "Brauns"; Q.z_leverage -= 5;
+} else {Q.labour_minister_party = "I"; Q.labour_minister = "Herr Eppstein";}
+
+
+if (Q.national_dvp == 1 && Q.dvp_leverage >= 1 && !Q.stresemann_dead) {
+      Q.foreign_minister_party = "DVP"; Q.foreign_minister = "Stresemann"; Q.dvp_leverage -= 5;
+} else if (Q.national_dvp == 1 && Q.dvp_leverage >= 1 && Q.stresemann_dead) {
+      Q.foreign_minister_party = "DVP"; Q.foreign_minister = "Curtius"; Q.dvp_leverage -= 5;
+} else if (Q.national_spd == 1 && Q.spd_leverage >= 8 && Q.chancellor == "Stresemann" && Q.breitscheid_in == "SPD") {
+      Q.foreign_minister_party = "SPD"; Q.foreign_minister = "Breitscheid"; Q.spd_leverage -= 10;
+} else if (Q.national_uspd == 1 && Q.uspd_leverage >= 5 && Q.breitscheid_in == "USPD") {
+      Q.foreign_minister_party = "USPD"; Q.foreign_minister = "Breitscheid"; Q.uspd_leverage -= 10;
+} else if (Q.national_z == 1 && Q.z_leverage >= 1 && Q.chancellor != "Brüning") {
+      Q.foreign_minister_party = "Z"; Q.foreign_minister = "Brüning"; Q.z_leverage -= 5;
+} else if (Q.national_z == 1 && Q.z_leverage >= 1 && Q.chancellor != "Wirth") {
+      Q.foreign_minister_party = "Z"; Q.foreign_minister = "Wirth"; Q.z_leverage -= 5;
+} else if (Q.national_spd == 1 && Q.spd_leverage >= 8) {
+      Q.foreign_minister_party = "SPD"; Q.foreign_minister = "Sollmann"; Q.spd_leverage -= 10;
+} else  {Q.foreign_minister_party = "I"; Q.foreign_minister = "von Rosenberg";}
+
+
+if (Q.national_wp == 1 && Q.wp_leverage >= 1) {
+      Q.finance_minister_party = "WP"; Q.finance_minister = "Ladendorff"; Q.wp_leverage -= 5;
+} else if (Q.national_dnvp == 1 && Q.dnvp_leverage >= 1) {
+      Q.finance_minister_party = "DNVP"; Q.finance_minister = "von Schlieben"; Q.dnvp_leverage -= 5;
+} else if (Q.national_dvp == 1 && Q.dvp_leverage >= 1) {
+      Q.finance_minister_party = "DVP"; Q.finance_minister = "Moldenhauer"; Q.dvp_leverage -= 5;
+} else if (Q.national_ddp == 1 && Q.ddp_leverage >= 1) {
+      Q.finance_minister_party = "DDP"; Q.finance_minister = "Reinhold"; Q.ddp_leverage -= 5;
+} else if (Q.national_uspd == 1 && Q.uspd_leverage >= 5 && Q.hilferding_in == "USPD") {
+      Q.finance_minister_party = "USPD"; Q.finance_minister = "Hilferding"; Q.uspd_leverage -= 10;
+} else if (Q.national_spd == 1 && Q.spd_leverage >= 8 && Q.hilferding_in == "SPD") {
+      Q.finance_minister_party = "SPD"; Q.finance_minister = "Hilferding"; Q.spd_leverage -= 10;
+} else if (Q.national_spd == 1 && Q.spd_leverage >= 8) {
+      Q.finance_minister_party = "SPD"; Q.finance_minister = "Lüdemann"; Q.spd_leverage -= 10;
+} else if (Q.national_z == 1 && Q.z_leverage >= 1) {
+      Q.finance_minister_party = "Z"; Q.finance_minister = "Köhler"; Q.z_leverage -= 5;
+} else {Q.finance_minister_party = "I"; Q.finance_minister = "Luther";}
+
+
+if (Q.national_dnvp == 1 && Q.dnvp_leverage >= 1) {
+      Q.economic_minister_party = "DNVP"; Q.economic_minister = "Neuhaus"; Q.dnvp_leverage -= 5;
+} else if (Q.national_dvp == 1 && Q.dvp_leverage >= 1 && Q.foreign_minister != "Curtius") {
+      Q.economic_minister_party = "DVP"; Q.economic_minister = "Curtius"; Q.dvp_leverage -= 5;
+} else if (Q.national_dvp == 1 && Q.dvp_leverage >= 1) {
+      Q.economic_minister_party = "DVP"; Q.economic_minister = "Scholz"; Q.dvp_leverage -= 5;
+} else if (Q.national_spd == 1 && Q.spd_leverage >= 8 && Q.chancellor == "Wirth" && Q.labor_strength >= 35 && Q.tarnow_in == "SPD") {
+      Q.economic_minister_party = "SPD"; Q.economic_minister = "Tarnow"; Q.spd_leverage -= 10;
+} else if (Q.national_spd == 1 && Q.spd_leverage >= 8) {
+      Q.economic_minister_party = "SPD"; Q.economic_minister = "Schmidt"; Q.spd_leverage -= 10;
+} else if (Q.national_ddp == 1 && Q.ddp_leverage >= 1) {
+      Q.economic_minister_party = "DDP"; Q.economic_minister = "Trendlenberg"; Q.ddp_leverage -= 5;
+} else if (Q.national_wp == 1 && Q.wp_leverage >= 1) {
+      Q.economic_minister_party = "WP"; Q.economic_minister = "Ladenforff"; Q.wp_leverage -= 5;
+} else {Q.economic_minister_party = "I"; Q.economic_minister = "Koeth";}
+
+
+if (Q.national_spd == 1 && Q.spd_leverage >= 4) {
+      Q.interior_minister_party = "SPD"; Q.interior_minister = "Sollmann"; Q.spd_leverage -= 5;
+} else if (Q.national_cnbl == 1 && Q.cnbl_leverage >= 1) {
+      Q.interior_minister_party = "CNBL"; Q.interior_minister = "Schiele"; Q.cnbl_leverage -= 5;
+} else if (Q.national_dnvp == 1 && Q.dnvp_leverage >= 1) {
+      Q.interior_minister_party = "DNVP"; Q.interior_minister = "von Keudell"; Q.dnvp_leverage -= 5;
+} else if (Q.national_dvp == 1 && Q.dvp_leverage >= 1) {
+      Q.interior_minister_party = "DVP"; Q.interior_minister = "Jarres"; Q.spd_leverage -= 5;
+} else if (Q.national_ddp == 1 && Q.ddp_leverage >= 1 && Q.justice_minister != "Koch-Weser") {
+      Q.interior_minister_party = "DDP"; Q.interior_minister = "Koch-Weser"; Q.ddp_leverage -= 5;
+} else if (Q.national_ddp == 1 && Q.ddp_leverage >= 1) {
+      Q.interior_minister_party = "DDP"; Q.interior_minister = "Külz"; Q.ddp_leverage -= 5;
+} else if (Q.national_ddp == 1) {
+      Q.interior_minister_party = "DDP"; Q.interior_minister = "Gessler"; Q.ddp_leverage -= 5;
+} else {Q.interior_minister_party = "I"; Q.interior_minister = "Groener";}
+
+
+!}
+
+
+= [+ chancellor +] presents his cabinet
+
+
+Interior: [+ interior_minister +] ([+ interior_minister_party +])
+
+Foreign: [+ foreign_minister +] ([+ foreign_minister_party +])
+
+Finance: [+ finance_minister +] ([+ finance_minister_party +])
+
+Justice: [+ justice_minister +] ([+ justice_minister_party +])
+
+Economic: [+ economic_minister +] ([+ economic_minister_party +])
+
+Labour: [+ labour_minister +] ([+ labour_minister_party +])
+
+Agriculture: [+ agriculture_minister +] ([+ agriculture_minister_party +])
+
+Reichswehr: [+ reichswehr_minister +] ([+ reichswehr_minister_party +])
+
+Postal: [+ postal_minister +] ([+ postal_minister_party +])
+
+Transport: [+ transport_minister +] ([+ transport_minister_party +])
+
+- - - - - - - - - - - - - - - - 
+
+Just deal with it, pal.
