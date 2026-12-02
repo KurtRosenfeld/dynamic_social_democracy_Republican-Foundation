@@ -38,6 +38,7 @@ title: Scene Testing shortcuts
 - @1924_party_conference: 1924 Conference
 - @presidential_election_candidate: Presidential election
 - @mecklen_strez: Mecklenburg-Strelitz Election
+- @test_cabinet: Very beta test
 
 @1924_party_conference
 go-to: conference_1924
@@ -47,6 +48,9 @@ go-to: presidential_election_1925_candidate
 
 @mecklen_strez
 go-to: local_elections_meck_stre
+
+@test_cabinet
+go-to: test_cabinet_drippp
 
 @make_nsfb
 title: Make NSFB
