@@ -20,7 +20,7 @@ if (Q.ideology == "reformist") Q.ddp_coal_points += 15;
 if (Q.bourgeois_coalition_r < 50) Q.ddp_coal_points += 20;
 if (Q.left_split) Q.ddp_coal_points += 15;
 
-Q.z_coal_points = Q.z_minus_bvp_r;
+Q.z_coal_points = Q.z_relation;
 if (Q.ideology == "reformist") Q.z_coal_points += 10;
 if (Q.bourgeois_coalition_r < 50) Q.z_coal_points += 10;
 if (Q.right_coalition_r < 50) Q.z_coal_points += 10;
