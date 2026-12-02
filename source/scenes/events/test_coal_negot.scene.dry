@@ -611,45 +611,45 @@ view-if: kpd_r > 0 and national_kpd == 1
 on-arrival: national_kpd = 0; coalition_r -= kpd_r; sapd_coal_points -= 20 if not mogged_by_kpd; uspd_coal_points -= 10 if not mogged_by_kpd; dnvp_coal_points += 150; kvp_coal_points += 150; cnbl_coal_points += 150; wp_coal_points += 150; dvp_coal_points += 150; bvp_coal_points += 150; z_coal_points += 60; ddp_coal_points += 60
 go-to: return_to_coalopt
 
-We have excluded the KPD from our negotiations.
+We have excluded the <span style="color: [+ kpd_colour +];">**KPD**</span> from our negotiations.
 
 @drop_sapd
 view-if: sapd_r > 0 and national_sapd == 1
 on-arrival: national_sapd = 0; coalition_r -= sapd_r; kpd_coal_points -= 15 if not mogged_by_sapd; dnvp_coal_points += 150; kvp_coal_points += 150; cnbl_coal_points += 150; wp_coal_points += 150; dvp_coal_points += 100; bvp_coal_points += 100; z_coal_points += 30; ddp_coal_points += 30
 go-to: return_to_coalopt
 
-We have excluded the SAPD from our negotiations.
+We have excluded the <span style="color: [+ sapd_colour +];">**SAPD**</span> from our negotiations.
 
 @drop_uspd
 view-if: uspd_r > 0 and national_uspd == 1
 on-arrival: national_uspd = 0; coalition_r -= uspd_r; kpd_coal_points -= 10 if not mogged_by_uspd; dnvp_coal_points += 150; kvp_coal_points += 150; cnbl_coal_points += 150; wp_coal_points += 100; dvp_coal_points += 70; bvp_coal_points += 80; z_coal_points += 20; ddp_coal_points += 20
 go-to: return_to_coalopt
 
-We have excluded the USPD from our negotiations.
+We have excluded the <span style="color: [+ uspd_colour +];">**USPD**</span> from our negotiations.
 
 @drop_aspd
 view-if: aspd_r > 0 and national_aspd == 1
 on-arrival: national_aspd = 0; coalition_r -= aspd_r; ddp_coal_points -= 10 if not mogged_by_aspd; z_coal_points -= 10 if not mogged_by_aspd; dvp_coal_points -= 5 if not mogged_by_aspd; kpd_coal_points += 30
 go-to: return_to_coalopt
 
-We have excluded the ASPD from our negotiations.
+We have excluded the <span style="color: [+ aspd_colour +];">**ASPD**</span> from our negotiations.
 
 @drop_ddp
-view-if: ddp_r > 0 and national_ddp == 1
+view-if: ddp_r > 0 and national_ddp == 1 and mogged_by_ddp == 0
 on-arrival: national_ddp = 0; coalition_r -= ddp_r; bouge_count -= 1; dhp_coal_points -= 10; z_coal_points -= 10; dvp_coal_points -= 15; kpd_coal_points += 50
 go-to: return_to_coalopt
 
-We have excluded the DDP from our negotiations.
+We have excluded the <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span> from our negotiations.
 
 @beg_drop_ddp
 view-if: mogged_by_ddp == 1 and national_ddp == 1
 on-arrival: national_ddp = 0; coalition_r -= ddp_r; bouge_count -= 1; mogged_by_ddp = 0; kpd_coal_points += 50
 go-to: return_to_coalopt
 
-We have excluded the DDP from our negotiations.
+We have excluded the <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span> from our negotiations.
 
 @drop_z
-view-if: z_minus_bvp_r > 0 and national_z == 1
+view-if: z_minus_bvp_r > 0 and national_z == 1 and mogged_by_z == 0
 on-arrival: national_z = 0; coalition_r -= z_minus_bvp_r; bouge_count -= 1; dhp_coal_points -= 30; dbp_coal_points -= 20; dvp_coal_points -= 15; ddp_coal_points -= 10; bvp_coal_points -= 35; kpd_coal_points += 50
 go-to: return_to_coalopt
 
@@ -679,32 +679,32 @@ go-to: return_to_coalopt
 We have excluded the DHP from our negotiations.
   
 @drop_bvp
-view-if: bvp_r > 0 and national_bvp == 1
+view-if: bvp_r > 0 and national_bvp == 1 and mogged_by_bvp == 0
 on-arrival: national_bvp = 0; coalition_r -= bvp_r; bouge_count -= 1; dhp_coal_points -= 10; dbp_coal_points -= 50; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 80
 go-to: return_to_coalopt
 
-We have excluded the BVP from our negotiations.
+We have excluded the <span style="color: [+ bvp_colour +];">**BVP**</span> from our negotiations.
   
 @beg_drop_bvp
 view-if: mogged_by_bvp == 1 and national_bvp == 1
 on-arrival: national_bvp = 0; coalition_r -= bvp_r; bouge_count -= 1; mogged_by_bvp = 0; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 80
 go-to: return_to_coalopt
 
-We have excluded the BVP from our negotiations.
+We have excluded the <span style="color: [+ bvp_colour +];">**BVP**</span> from our negotiations.
 
 @drop_dvp
-view-if: dvp_r > 0 and national_dvp == 1
+view-if: dvp_r > 0 and national_dvp == 1 and mogged_by_dvp == 0
 on-arrival: national_dvp = 0; coalition_r -= dvp_r; bouge_count -= 1; wp_coal_points -= 15; kvp_coal_points -= 10; dnvp_coal_points -= 10; bvp_coal_points -= 25; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 80
 go-to: return_to_coalopt
 
-We have excluded the DVP from our negotiations.
+We have excluded the <span style="color: [+ dvp_colour +];">**DVP**</span> from our negotiations.
   
 @beg_drop_dvp
 view-if: mogged_by_dvp == 1 and national_dvp == 0
 on-arrival: national_dvp = 0; coalition_r -= dvp_r; bouge_count -= 1; mogged_by_dvp = 0; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 80
 go-to: return_to_coalopt
 
-We have excluded the DVP from our negotiations.
+We have excluded the <span style="color: [+ dvp_colour +];">**DVP**</span> from our negotiations.
  
 @drop_vrp
 view-if: vrp_r > 0 and national_vrp == 2
@@ -718,7 +718,7 @@ view-if: true_other_r > 0 and national_other == 2
 on-arrival:  national_other = 0; coalition_r -= true_other_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90
 go-to: return_to_coalopt
 
-We have excluded the Others from our negotiations.
+We have excluded the **Others** from our negotiations.
   
 @drop_wp
 view-if: wp_r > 0 and national_wp == 1
@@ -732,7 +732,7 @@ view-if: kvp_r > 0 and national_kvp == 1
 on-arrival: national_kvp = 0; coalition_r -= kvp_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90
 go-to: return_to_coalopt
 
-We have excluded the KVP from our negotiations.
+We have excluded the <span style="color: [+ kvp_colour +];">**KVP**</span> from our negotiations.
   
 @drop_csvd
 view-if: csvd_r > 0 and national_csvd == 1
@@ -753,7 +753,7 @@ view-if: dnvp_r > 0 and national_dnvp == 1
 on-arrival: national_dnvp = 0; coalition_r -= dnvp_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 100
 go-to: return_to_coalopt
 
-We have excluded the DNVP from our negotiations.
+We have excluded the <span style="color: [+ dnvp_colour +];">**DNVP**</span> from our negotiations.
 
 
 
