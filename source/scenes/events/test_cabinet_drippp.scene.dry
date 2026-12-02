@@ -28,7 +28,7 @@ const cdt = Math.random();
   if (jumi_a < 0.6) {
     Q.jumi_action = 1;
  Q.jumi_ea = Math.random();
-  Q.fomi_ea = Math.round(Q.jumi_ea * 10) / 10;
+  Q.jumi_ea = Math.round(Q.jumi_ea * 10) / 10;
   } else {
     Q.jumi_action = 0;
   }    
