@@ -39,6 +39,7 @@ title: Scene Testing shortcuts
 - @presidential_election_candidate: Presidential election
 - @mecklen_strez: Mecklenburg-Strelitz Election
 - @test_cabinet: Very beta test
+- @test_coal: Even less good test
 
 @1924_party_conference
 go-to: conference_1924
@@ -51,6 +52,10 @@ go-to: local_elections_meck_stre
 
 @test_cabinet
 go-to: test_cabinet_drippp
+
+@test_coal
+subtitle: Only loosers press this button.
+go-to: test_coal_negot
 
 @make_nsfb
 title: Make NSFB
