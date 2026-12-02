@@ -128,8 +128,9 @@ Whether a party decides to enter the coalition or not depends on your relations,
 
 
 - @return_to_coalopt: Negotiate a coalition agreement
-  
-  @return_to_coalopt
+
+
+@return_to_coalopt
 on-arrival: {!
   
 
