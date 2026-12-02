@@ -14,8 +14,8 @@ const r = Math.random();
   }
 
 
- const r = Math.random();
-  if (r < 0.6) {
+ Q.fomi_a = Math.random();
+  if (Q.fomi_a < 0.6) {
     Q.fomi_action = 1;
  Q.fomi_ea = Math.random();
   } else {
