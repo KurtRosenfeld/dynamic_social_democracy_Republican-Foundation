@@ -843,9 +843,9 @@ if (Q.national_kpd == 1 && Q.national_z == 0 && Q.national_ddp == 0) {
    Q.national_gov = "Popular Front"; Q.disp_ngov = "Progressive";
 } else if (Q.national_kpd == 0 && Q.national_uspd == 1 || Q.national_sapd == 1 || Q.national_aspd == 1) {
    Q.national_gov = "Social-Democratic"; Q.disp_ngov = "Social-Democratic";
-} else if (Q.national_ddp == 1 && Q.national_z == 0 && Q.national_dnvp == 0 && Q.national_dbp == 0 Q.national_kvp == 0) {
+} else if (Q.national_ddp == 1 && Q.national_z == 0 && Q.national_dnvp == 0 && Q.national_dbp == 0 && Q.national_kvp == 0) {
    Q.national_gov = "Social-Liberal"; Q.disp_ngov = "Social-Liberal";
-} else if (Q.national_dvp == 1 && Q.national_z == 0 && Q.national_dnvp == 0 && Q.national_dbp == 0 Q.national_kvp == 0) {
+} else if (Q.national_dvp == 1 && Q.national_z == 0 && Q.national_dnvp == 0 && Q.national_dbp == 0 && Q.national_kvp == 0) {
    Q.national_gov = "Social-Liberal"; Q.disp_ngov = "Social-Liberal";
 } else if (Q.national_z == 1 && Q.national_ddp == 0 && Q.national_dvp == 0 && Q.national_dnvp == 0 && Q.national_cnbl == 0) {
    Q.national_gov = "Social-Catholic"; Q.disp_ngov = "Social-Catholic";
