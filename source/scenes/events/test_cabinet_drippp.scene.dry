@@ -18,21 +18,36 @@ const cdt = Math.random();
   if (fomi_a < 0.6) {
     Q.fomi_action = 1;
  Q.fomi_ea = Math.random();
+  Q.fomi_ea = Math.round(Q.fomi_ea * 10) / 10;
   } else {
     Q.fomi_action = 0;
   } 
      
      
+  const jumi_a = Math.random();
+  if (jumi_a < 0.6) {
+    Q.jumi_action = 1;
+ Q.jumi_ea = Math.random();
+  Q.fomi_ea = Math.round(Q.jumi_ea * 10) / 10;
+  } else {
+    Q.jumi_action = 0;
+  }    
      
      
+   const fimi_a = Math.random();
+  if (fimi_a < 0.6) {
+    Q.fimi_action = 1;
+ Q.fimi_ea = Math.random();
+  Q.fimi_ea = Math.round(Q.fimi_ea * 10) / 10;
+  } else {
+    Q.fimi_action = 0;
+  }   
+  
+  
+   if (Q.fomi_action && Q.foreign_minister_party == "DVP") {Q.uk_relation += 4*(fomi_ea); Q.france_relation += 4*(fomi_ea);}
      
-     
-     
-     
-     
-     
-     
-     
+   if (Q.fomi_action && Q.foreign_minister_party == "Z") {Q.uk_relation += 4*(fomi_ea); Q.france_relation += 4*(fomi_ea);}  
+  
      
      
      
@@ -55,7 +70,9 @@ const cdt = Math.random();
 
 
 
-[? if fomi_action == 1: Test ?] ([+ fomi_ea +])
+[? if fomi_action == 1: Foreign Minister [+ foreign_minister +] has improved relations with the West [? if fomi_ea < 0.3: without much success ?] ?]
+
+[+ fimi_ea +] - [+ jumi_ea +]
 
 
 
