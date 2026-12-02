@@ -4,20 +4,20 @@ new-page: true
 priority: 1
 on-arrival: {!
      
-const cdt = Math.random();
-  if (cdt < 0.5) {
+const r = Math.random();
+  if (r < 0.5) {
     Q.cabinet_dawn_timer = 7;
-  } else if (cdt < 0.3) {
+  } else if (r < 0.3) {
     Q.cabinet_dawn_timer = 6;
   } else {
      Q.cabinet_dawn_timer = 5;
   }
 
 
- const fomi_a = Math.random();
-  if (fomi_a < 0.6) {
+ const r = Math.random();
+  if (r < 0.6) {
     Q.fomi_action = 1;
- const fomi_ea = Math.random();
+ Q.fomi_ea = Math.random();
   } else {
     Q.fomi_action = 0;
   } 
@@ -55,7 +55,7 @@ const cdt = Math.random();
 
 
 
-[? if fomi_action == 1: Test ?] ([+ fomi_ea +]
+[? if fomi_action == 1: Test ?] ([+ fomi_ea +])
 
 
 
