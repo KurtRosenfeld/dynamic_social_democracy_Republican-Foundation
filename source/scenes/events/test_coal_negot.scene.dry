@@ -8,6 +8,7 @@ Q.national_dvp = 0; Q.national_bvp = 0; Q.national_vrp = 0; Q.national_other = 0
 Q.national_csvd = 0; Q.national_cnbl = 0; Q.national_dnvp = 0; Q.national_kvp = 0; Q.national_rlb = 0; 
 Q.national_dnf = 0; Q.national_dvfp = 0; Q.national_dtsp = 0; Q.national_nsdap = 0; Q.national_nsfb = 0;
 
+Q.kpd_leverage = 0; Q.sapd_leverage = 0; Q.uspd_leverage = 0; Q.aspd_leverage = 0; Q.ddp_leverage = 0; Q.dbp_leverage = 0; Q.z_leverage = 0; Q.bvp_leverage = 0; Q.dvp_leverage = 0; Q.wp_leverage = 0; Q.csvd_leverage = 0; Q.kvp_leverage = 0; Q.cnbl_leverage = 0; Q.dnvp_leverage = 0;
 
  Q.coalition_r = Q.spd_r;
 Q.spd_leverage = Q.spd_r;
