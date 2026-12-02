@@ -1078,3 +1078,20 @@ go-to: ministry_assignment
 view-if: not dvp_leader == "Stresemann"
 on-arrival: chancellor = "Jarres"
 go-to: ministry_assignment
+
+
+
+
+@try_again
+
+
+
+Welcome to the placeholder
+
+
+
+
+@give_up
+
+Holds my place
+
