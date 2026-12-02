@@ -17,7 +17,7 @@ const cdt = Math.random();
  const fomi_a = Math.random();
   if (fomi_a < 0.6) {
     Q.fomi_action = 1;
- const Q.fomi_ea = Math.random();
+ Q.fomi_ea = Math.random();
   } else {
     Q.fomi_action = 0;
   } 
