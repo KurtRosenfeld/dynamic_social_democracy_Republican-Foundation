@@ -1,0 +1,1075 @@
+title: Coalition Negot
+view-if: your_mother == "President of America"
+on-arrival: {!
+
+Q.national_spd = 1; Q.national_kpd = 0; Q.national_uspd = 0; Q.national_sapd = 0; Q.national_aspd = 0;
+Q.national_ddp = 0; Q.national_z = 0; Q.national_dbp = 0; Q.national_dhp = 0; Q.national_lvp = 0; 
+Q.national_dvp = 0; Q.national_bvp = 0; Q.national_vrp = 0; Q.national_other = 0; Q.national_wp = 0; 
+Q.national_csvd = 0; Q.national_cnbl = 0; Q.national_dnvp = 0; Q.national_kvp = 0; Q.national_rlb = 0; 
+Q.national_dnf = 0; Q.national_dvfp = 0; Q.national_dtsp = 0; Q.national_nsdap = 0; Q.national_nsfb = 0;
+
+
+ Q.coalition_r = Q.spd_r;
+Q.spd_leverage = Q.spd_r;
+Q.z_leverage = 0;
+Q.dvp_leverage = 0;
+Q.total_bourgeois_leverage = 0;
+
+Q.ddp_coal_points = Q.ddp_relation;
+if (Q.ideology == "reformist") Q.ddp_coal_points += 15;
+if (Q.bourgeois_coalition_r < 50) Q.ddp_coal_points += 20;
+if (Q.left_split) Q.ddp_coal_points += 15;
+
+Q.z_coal_points = Q.z_minus_bvp_r;
+if (Q.ideology == "reformist") Q.z_coal_points += 10;
+if (Q.bourgeois_coalition_r < 50) Q.z_coal_points += 10;
+if (Q.right_coalition_r < 50) Q.z_coal_points += 10;
+if (Q.spd_r < 20) Q.z_coal_points += 15;
+if (Q.left_split) Q.z_coal_points += 15;
+if (Q.z_leader == "Joos") Q.z_coal_points += 20;
+if (Q.z_leader == "Kaiser") Q.z_coal_points += 20;
+
+Q.bvp_coal_points = Q.bvp_relation;
+if (Q.ideology == "reformist") Q.bvp_coal_points += 10;
+if (Q.bourgeois_coalition_r < 50) Q.bvp_coal_points += 10;
+if (Q.right_coalition_r < 50) Q.bvp_coal_points += 10;
+if (Q.spd_r < 20) Q.bvp_coal_points += 5;
+if (Q.left_split) Q.bvp_coal_points += 15;
+if (Q.bavria_bvp == 0 && Q.bavaria_spd == 1) Q.bvp_coal_points -= 40;
+if (Q.bavaria_gov == "Social-Catholic") Q.bvp_coal_points += 10;
+
+Q.dvp_coal_points = Q.dvp_relation;
+if (Q.ideology == "reformist") Q.dvp_coal_points += 10;
+if (Q.bourgeois_coalition_r < 50) Q.dvp_coal_points += 10;
+if (Q.right_coalition_r < 50) Q.dvp_coal_points += 10;
+if (Q.spd_r < 20) Q.dvp_coal_points += 15;
+if (Q.left_split) Q.dvp_coal_points += 15;
+
+Q.dhp_coal_points = 0;
+if (Q.ideology == "reformist") Q.dhp_coal_points += 10;
+if (Q.bourgeois_coalition_r < 50) Q.dhp_coal_points += 5;
+if (Q.right_coalition_r < 50) Q.dhp_coal_points += 5;
+
+Q.dbp_coal_points = 0;
+if (Q.bavaria_gov == "Social-Agrarian") Q.dbp_points += 60;
+if (Q.bavaria_dbp == 1 && Q.bavaria_spd == 1) Q.dbp_points += 30;
+
+Q.wp_coal_points = Q.dvp_relation / 2;
+if (Q.ideology == "reformist") Q.wp_coal_points += 5;
+if (Q.bourgeois_coalition_r < 50) Q.wp_coal_points += 10;
+if (Q.right_coalition_r < 50) Q.wp_coal_points += 10;
+if (Q.spd_r < 10) Q.wp_coal_points += 20;             
+if (Q.left_split) Q.wp_coal_points += 20;            
+
+Q.kvp_coal_points = Q.kvp_realation;
+if (Q.ideology == "reformist") Q.kvp_coal_points += 5;
+if (Q.bourgeois_coalition_r < 50) Q.kvp_coal_points += 5;
+if (Q.right_coalition_r < 50) Q.kvp_coal_points += 10;
+if (Q.spd_r < 10) Q.kvp_coal_points += 10;  
+if (Q.left_split) Q.kvp_coal_points += 20;
+
+Q.csvd_coal_points = 0;
+if (Q.ideology == "reformist") Q.csvdcoal_points += 15;
+if (Q.bourgeois_coalition_r < 50) Q.csvd_coal_points += 5;
+if (Q.right_coalition_r < 50) Q.csvd_coal_points += 15;
+if (Q.spd_r < 15) Q.csvd_coal_points += 10;
+if (Q.spd_r < 10) Q.csvd_coal_points += 10; 
+if (Q.spd_r < 5) Q.csvd_coal_points += 20;   
+if (Q.left_split) Q.csvd_coal_points += 20;
+
+Q.dnvp_coal_points = Q.dnvp_realation;
+if (Q.ideology == "reformist") Q.dnvp_coal_points += 5;
+if (Q.right_coalition_r < 50) Q.dnvp_coal_points += 5;
+if (Q.spd_r < 10) Q.dnvp_coal_points += 10;  
+if (Q.left_split) Q.dnvp_coal_points += 10;
+
+Q.cnbl_coal_points = Q.dnvp_realation * 0.8;
+if (Q.ideology == "reformist") Q.cnbl_coal_points += 5;
+if (Q.right_coalition_r < 50) Q.cnbl_coal_points += 5;
+if (Q.spd_r < 10) Q.cnbl_coal_points += 10;  
+if (Q.left_split) Q.cnbl_coal_points += 10;
+
+Q.uspd_coal_points = Q.uspd_relation;
+if (Q.uspd_leader == "Crispien") Q.uspd_coal_points += 15;
+if (Q.uspd_leader == "Breitscheid") Q.uspd_coal_points += 15;
+if (Q.nsdap_r >= 20) Q.uspd_coal_points += 10;
+if (Q.nsdap_r >= 25) Q.uspd_coal_points += 10;
+if (Q.nsdap_r >= 30) Q.uspd_coal_points += 10;
+if (Q.ideology == "left") Q.uspd_coal_points += 20;
+if (Q.ideology == "labor") Q.uspd_coal_points += 10;
+if (Q.ideology == "center") Q.uspd_coal_points += 15;
+
+Q.aspd_coal_points = Q.aspd_relation;
+if (Q.ideology = "reformist") Q.aspd_coal_points += 20;
+if (Q.aspd_r > spd_r) Q.aspd_coal_points += 10;
+if (Q.nsdap_r >= 20) Q.aspd_coal_points += 10;
+if (Q.nsdap_r >= 25) Q.aspd_coal_points += 20;
+if (Q.nsdap_r >= 30) Q.aspd_coal_points += 20;
+
+Q.sapd_coal_points = Q.sapd_relation;
+if (Q.sapd_leader == "Breitscheid") Q.sapd_coal_points += 15;
+if (Q.nsdap_r >= 20) Q.sapd_coal_points += 10;
+if (Q.nsdap_r >= 25) Q.sapd_coal_points += 10;
+if (Q.nsdap_r >= 30) Q.sapd_coal_points += 10;
+if (Q.ideology == "left") Q.sapd_coal_points += 20;
+if (Q.ideology == "labor") Q.sapd_coal_points += 10;
+if (Q.ideology == "center") Q.sapd_coal_points += 15;
+if (Q.kpd_relation >= 55) Q.sapd_coal_points += 15;
+
+Q.kpd_coal_points = Q.kpd_relation;
+if (Q.ideology == "left") Q.kpd_coal_points += 20;
+if (Q.nsdap_r >= 30) Q.kpd_coal_points += 15;
+if (Q.kpd_strategy == "United Front") Q.kpd_coal_points += 15;
+if (Q.kpd_strategy == "United Front from below") Q.kpd_coal_points -= 10;
+
+!}
+
+Whether a party decides to enter the coalition or not depends on your relations, ideology, other options and which parties are invited as well.
+
+
+- @return_to_coalopt: Negotiate a coalition agreement
+  
+  @return_to_coalopt
+on-arrival: {!
+  
+
+if (Q.ddp_auto_drop == 1 && Q.national_ddp == 0) Q.ddp_auto_drop = 0;
+if (Q.ddp_coal_points <= 55 && Q.national_ddp > 0) {Q.ddp_auto_drop = 1; Q.national_ddp = 0; Q.coalition_r = Q.coalition_r -= Q.ddp_r;
+Q.kpd_coal_points += 50;
+if (!Q.mogged_by_ddp) {Q.dhp_coal_points -= 10; Q.z_coal_points -= 10; Q.dvp_coal_points -= 15;}} 
+
+if (Q.dbp_auto_drop == 1 && Q.national_dbp == 0) Q.dbp_auto_drop = 0; 
+if (Q.dbp_coal_points <= 60 && Q.national_dbp > 0) {Q.dbp_auto_drop = 1; Q.national_dbp = 0; Q.coalition_r = Q.coalition_r -= Q.dbp_r; Q.kpd_coal_points += 50; sapd_coal_points += 30; uspd_coal_points += 10;}
+
+if (Q.dhp_auto_drop == 1 && Q.national_dhp == 0) Q.dhp_auto_drop = 0; 
+if (Q.dhp_coal_points <= 60 && Q.national_dhp > 0) {Q.dhp_auto_drop = 1; Q.national_dhp = 0; Q.coalition_r = Q.coalition_r -= Q.dhp_r; Q.kpd_coal_points += 50; sapd_coal_points += 30; uspd_coal_points += 10;}
+
+if (Q.z_auto_drop == 1 && Q.national_z == 0) Q.z_auto_drop = 0;
+if (Q.z_coal_points <= 65 && Q.national_z > 0) {Q.z_auto_drop = 1; Q.national_z = 0; Q.coalition_r = Q.coalition_r -= Q.z_minus_bvp_r; 
+Q.kpd_coal_points += 50;
+if (!Q.mogged_by_z) {Q.dhp_coal_points -= 30; Q.ddp_coal_points -= 10; Q.dvp_coal_points -= 15; Q.dbp_coal_points -= 10; Q.bvp_coal_points -= 35;}} 
+
+if (Q.bvp_auto_drop == 1 && Q.national_bvp == 0) Q.bvp_auto_drop = 0;
+if (Q.bvp_coal_points <= 90 && Q.national_bvp > 0) {Q.bvp_auto_drop = 1; Q.national_bvp = 0; Q.coalition_r = Q.coalition_r -= Q.bvp_r;
+Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 80;
+if (!Q.mogged_by_bvp) {Q.dhp_coal_points -= 10; Q.dbp_coal_points -= 40;}} 
+
+if (Q.dvp_auto_drop == 1 && Q.national_dvp == 0) Q.dvp_auto_drop = 0;
+if (Q.dvp_coal_points <= 90 && Q.national_dvp > 0) {Q.dvp_auto_drop = 1; Q.national_dvp = 0; Q.coalition_r = Q.coalition_r -= Q.dvp_r;
+Q.kpd_coal_points += 150;  sapd_coal_points += 120; uspd_coal_points += 80;
+if (!Q.mogged_by_dvp) {Q.kvp_coal_points -= 10; Q.wp_coal_points -= 15; Q.dnvp_coal_points -= 15 Q.bvp_coal_points -= 25;;}} 
+
+if (Q.vrp_auto_drop == 1 && Q.national_vrp == 0) Q.vrp_auto_drop = 0;
+if (Q.dvp_coal_points < 120 || Q.bouge_count < 6 && Q.national_vrp > 0) {Q.vrp_auto_drop = 1; Q.national_vrp = 0; Q.coalition_r = Q.coalition_r -= Q.vrp_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+
+if (Q.other_auto_drop == 1 && Q.national_other == 0) Q.other_auto_drop = 0;
+if (Q.dvp_coal_points < 150 || Q.bouge_count < 6 && Q.national_other > 0) {Q.other_auto_drop = 1; Q.national_other = 0; Q.coalition_r = Q.coalition_r -= Q.true_other_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+
+if (Q.wp_auto_drop == 1 && Q.national_wp == 0) Q.wp_auto_drop = 0;
+if (Q.wp_coal_points <= 130 && Q.national_wp > 0) {Q.wp_auto_drop = 1; Q.national_wp = 0; Q.coalition_r = Q.coalition_r -= Q.wp_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+
+if (Q.kvp_auto_drop == 1 && Q.national_kvp == 0) Q.kvp_auto_drop = 0;
+if (Q.kvp_coal_points <= 110 && Q.national_kvp > 0) {Q.kvp_auto_drop = 1; Q.national_kvp = 0; Q.coalition_r = Q.coalition_r -= Q.kvp_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+
+if (Q.csvd_auto_drop == 1 && Q.national_csvd == 0) Q.csvd_auto_drop = 0;
+if (Q.csvd_coal_points <= 110 && Q.national_csvd > 0) {Q.csvd_auto_drop = 1; Q.national_csvd = 0; Q.coalition_r = Q.coalition_r -= Q.csvd_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+
+if (Q.cnbl_auto_drop == 1 && Q.national_cnbl == 0) Q.cnbl_auto_drop = 0;
+if (Q.cnbl_coal_points <= 120 && Q.national_cnbl > 0) {Q.cnbl_auto_drop = 1; Q.national_cnbl = 0; Q.coalition_r = Q.coalition_r -= Q.cnbl_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 100;}
+
+if (Q.dnvp_auto_drop == 1 && Q.national_dnvp == 0) Q.dnvp_auto_drop = 0;
+if (Q.dnvp_coal_points <= 100 && Q.national_dnvp > 0) {Q.dnvp_auto_drop = 1; Q.national_dnvp = 0; Q.coalition_r = Q.coalition_r -= Q.dnvp_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 100;}
+
+if (Q.aspd_auto_drop == 1 && Q.national_aspd == 0) Q.aspd_auto_drop = 0;
+if (Q.aspd_coal_points <= 55 && Q.national_aspd > 0) {Q.aspd_auto_drop = 1; Q.national_aspd = 0; Q.coalition_r = Q.coalition_r -= Q.aspd_r Q.kpd_coal_points += 30;;
+if (!Q.mogged_by_aspd) {Q.ddp_coal_points -= 10; Q.z_coal_points -= 10; Q.dvp_coal_points -= 5;}}
+
+if (Q.uspd_auto_drop == 1 && Q.national_uspd == 0) Q.uspd_auto_drop = 0;
+if (Q.uspd_coal_points <= 55 && Q.national_uspd > 0) {Q.uspd_auto_drop = 1; Q.national_uspd = 0; Q.coalition_r = Q.coalition_r -= Q.uspd_r;
+Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 100; Q.dvp_coal_points += 70; Q.bvp_coal_points += 80; Q.z_coal_points += 20; Q.ddp_coal_points += 20
+if (!Q.mogged_by_uspd) {Q.kpd_coal_points -= 10;}}
+
+if (Q.sapd_auto_drop == 1 && Q.national_sapd == 0) Q.sapd_auto_drop = 0;
+if (Q.sapd_coal_points <= 55 && Q.national_sapd > 0) {Q.sapd_auto_drop = 1; Q.national_sapd = 0; Q.coalition_r = Q.coalition_r -= Q.sapd_r;
+Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 100; Q.dvp_coal_points += 100; Q.bvp_coal_points += 100; Q.z_coal_points += 30; Q.ddp_coal_points += 30
+if (!Q.mogged_by_sapd) {Q.kpd_coal_points -= 15;}}
+
+if (Q.kpd_auto_drop == 1 && Q.national_kpd == 0) Q.kpd_auto_drop = 0;
+if (Q.kpd_coal_points <= 55 && Q.national_kpd > 0) {Q.kpd_auto_drop = 1; Q.national_kpd = 0; Q.coalition_r = Q.coalition_r -= Q.kpd_r; 
+Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 150; Q.dvp_coal_points += 150; Q.bvp_coal_points += 150; Q.z_coal_points += 60; Q.ddp_coal_points += 60
+if (!Q.mogged_by_kpd) {Q.uspd_coal_points -= 10; Q.sapd_coal_points -= 20;}}
+
+             !}
+
+[? if kpd_auto_drop = 1: The KPD has left the coalition talks. ?][? if sapd_auto_drop = 1: The SAPD has left the coalition talks. ?][? if ddp_auto_drop = 1: The USPD has left the coalition talks. ?][? if aspd_auto_drop = 1: The ASPD has left the coalition talks. ?]
+[? if ddp_auto_drop = 1: The DDP has left the coalition talks. ?][? if dbp_auto_drop = 1: The DBP has left the coalition talks. ?][? if dhp_auto_drop = 1: The DHP has left the coalition talks. ?][? if lvp_auto_drop = 1: The LVP has left the coalition talks. ?][? if z_auto_drop = 1: The Z has left the coalition talks. ?]
+[? if dvp_auto_drop = 1: The DVP has left the coalition talks. ?][? if bvp_auto_drop = 1: The BVP has left the coalition talks. ?][? if wp_auto_drop = 1: The WP has left the coalition talks. ?][? if vrp_auto_drop = 1: The VRP has left the coalition talks. ?][? if other_auto_drop = 1: The Others have left the coalition talks. ?]
+[? if kvp_auto_drop = 1: The KVP has left the coalition talks. ?][? if csvd_auto_drop = 1: The CSVD has left the coalition talks. ?][? if cnbl_auto_drop = 1: The CNBL has left the coalition talks. ?][? if dnvp_auto_drop = 1: The DNVP has left the coalition talks. ?]
+
+Current support: [+ coalition_r +]%
+
+<svg
+   width="500"
+   height="50"
+   viewBox="0 0 132.29166 13.229166"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   sodipodi:docname="autismbar.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.62"
+     inkscape:cx="242.59259"
+     inkscape:cy="136.7284"
+     inkscape:window-width="1920"
+     inkscape:window-height="1057"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient1"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#dc2d44;stop-opacity:1;"
+         offset="0.4623656"
+         id="stop1" />
+      <stop
+         style="stop-color:#f61397;stop-opacity:0;"
+         offset="1"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1"
+       id="linearGradient2"
+       x1="0"
+       y1="6.9197528"
+       x2="112.02376"
+       y2="6.9197528"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-0.49475923,-0.15525284)" />
+  </defs>
+  <g
+     inkscape:label="Ebene 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="opacity:0.826516;fill:url(#linearGradient2);stroke:#000106;stroke-width:0.8;stroke-opacity:1"
+       id="rect1"
+       width="100"
+       height="6"
+       x="11.0"
+       y="3.5" />
+    <rect
+       style="opacity:0.826516;fill:#f3f3e3;fill-opacity:1;stroke:none;stroke-width:0.8;stroke-opacity:1"
+       id="rect1-5"
+       width="[+ 100 - coalition_r +]"
+       height="6"
+       x="[+ 11 + coalition_r +]"
+       y="3.5" />
+    <rect
+       style="opacity:0.826516;fill:none;stroke:#000106;stroke-width:0.8;stroke-opacity:1"
+       id="rect1-4"
+       width="100"
+       height="6"
+       x="11.0"
+       y="3.5" />
+    <path
+       style="opacity:0.826516;fill:#000000;fill-opacity:1;stroke:#000106;stroke-width:0.8;stroke-opacity:1"
+       d="M 61.0,3.5 V 9.5429526 Z"
+       id="path2" />
+  </g>
+</svg>
+
+
+  
+
+
+- @invite_kpd: Invite the <span style="color: [+ kpd_colour +];">**KPD**</span>
+- @beg_kpd: Beg the <span style="color: [+ kpd_colour +];">**KPD**</span>
+- @invite_sapd: Invite the <span style="color: [+ sapd_colour +];">**SAPD**</span>
+- @beg_sapd: Beg the <span style="color: [+ sapd_colour +];">**SAPD**</span>
+- @invite_uspd: Invite the <span style="color: [+ uspd_colour +];">**USPD**</span>
+- @beg_uspd: Beg the <span style="color: [+ uspd_colour +];">**USPD**</span>
+- @invite_aspd: Invite the <span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span>
+- @beg_aspd: Beg the <span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span>
+- @invite_ddp: Invite the <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>
+- @beg_ddp: Beg the <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>
+- @invite_dbp: Invite the <span style="color: #38C538;">**[+ dbp_name +]**</span>
+- @invite_z: Invite the <span style="color: [+ z_colour +];">[+ z_party_name +]</span>
+- @beg_z: Beg the <span style="color: [+ z_colour +];">[+ z_party_name +]</span>
+- @invite_dhp: Invite the <span style="color: #63C489;">**DHP**</span>
+- @invite_bvp: Invite the <span style="color: [+ bvp_colour +];">**BVP**</span>
+- @beg_bvp: Beg the <span style="color: [+ bvp_colour +];">**BVP**</span>
+- @invite_dvp: Invite the <span style="color: [+ dvp_colour +];">**DVP**</span>
+- @beg_dvp: Beg the <span style="color: [+ dvp_colour +];">**DVP**</span>
+- @invite_vrp: Invite the <span style="color: #0075EB;">**VRP**</span>
+- @invite_wp: Invite the <span style="color: #b8996f;">**WP**</span>
+- @invite_others: Invite the **Others**
+- @invite_kvp: Invite the <span style="color: [+ kvp_colour +];">**KVP**</span>
+- @invite_csvd: Invite the <span style="color: #8ED8E4;">**CSVD**</span>
+- @invite_cnbl: Invite the <span style="color: #006400;">**CNBL**</span>
+- @invite_dnvp: Invite the <span style="color: [+ dnvp_colour +];">**DNVP**</span>
+- @apply_coalition: Can we sign a deal?
+- @drop_kpd: Drop the <span style="color: [+ kpd_colour +];">**KPD**</span>
+- @drop_sapd: Drop the <span style="color: [+ sapd_colour +];">**SAPD**</span>
+- @drop_uspd: Drop the <span style="color: [+ uspd_colour +];">**USPD**</span>
+- @drop_aspd: Drop the <span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span>
+- @drop_ddp: Drop the <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>
+- @beg_drop_ddp: Drop the <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>
+- @drop_dbp: Drop the <span style="color: #38C538;">**[+ dbp_name +]**</span>
+- @drop_z: Drop the <span style="color: [+ z_colour +];">[+ z_party_name +]</span>
+- @beg_drop_z: Drop the <span style="color: [+ z_colour +];">[+ z_party_name +]</span>
+- @drop_dhp: Drop the <span style="color: #63C489;">**DHP**</span>
+- @drop_bvp: Drop the <span style="color: [+ bvp_colour +];">**BVP**</span>
+- @beg_drop_bvp: Drop the <span style="color: [+ bvp_colour +];">**BVP**</span>
+- @drop_dvp: Drop the <span style="color: [+ dvp_colour +];">**DVP**</span>
+- @beg_drop_dvp: Drop the <span style="color: [+ dvp_colour +];">**DVP**</span>
+- @drop_vrp: Drop the <span style="color: #0075EB;">**VRP**</span>
+- @drop_wp: Drop the <span style="color: #b8996f;">**WP**</span>
+- @drop_others: Drop the **Others**
+- @drop_kvp: Drop the <span style="color: [+ kvp_colour +];">**KVP**</span>
+- @drop_csvd: Drop the <span style="color: #8ED8E4;">**CSVD**</span>
+- @drop_cnbl: Drop the <span style="color: #006400;">**CNBL**</span>
+- @drop_dnvp: Drop the <span style="color: [+ dnvp_colour +];">**DNVP**</span>
+
+
+@invite_kpd
+view-if: kpd_r > 0 and national_kpd == 0
+choose-if: kpd_coal_points > 100
+on-arrival: national_kpd = 1; coalition_r = coalition_r += kpd_r; sapd_coal_points += 20; uspd_coal_points += 10; dnvp_coal_points -= 150; kvp_coal_points -= 150; cnbl_coal_points -= 150; wp_coal_points -= 150; dvp_coal_points -= 150; bvp_coal_points -= 150; z_coal_points -= 60; ddp_coal_points -= 60
+subtitle: [? if ddp_r >= 1: The KPD will demand a ministry. ?]
+unavailable-subtitle: The Communists are not interested.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ kpd_colour +];">**KPD**</span> to join the government.
+
+@beg_kpd
+view-if: kpd_coal_points <= 100 and kpd_coal_points >= 85 and ddp_r > 0 and national_ddp == 0
+choose-if: kpd_coal_points > 90
+on-arrival: national_kpd = 1; coalition_r = coalition_r += kpd_r; bouge_count += 1; mogged_by_kpd = 1; dnvp_coal_points -= 150; kvp_coal_points -= 150; cnbl_coal_points -= 150; wp_coal_points -= 150; dvp_coal_points -= 150; bvp_coal_points -= 150; z_coal_points -= 60; ddp_coal_points -= 60
+subtitle: This will give additional leverage to the KPD
+unavailable-subtitle: No chance.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ kpd_colour +];">**KPD**</span> to join the government but they will make harsher demands.
+
+@invite_sapd
+view-if: sapd_r > 0 and national_sapd == 0
+choose-if: sapd_coal_points > 70
+on-arrival: national_sapd = 1; coalition_r = coalition_r += sapd_r; kpd_coal_points += 15; dnvp_coal_points -= 150; kvp_coal_points -= 150; cnbl_coal_points -= 150; wp_coal_points -= 150; dvp_coal_points -= 100; bvp_coal_points -= 100; z_coal_points -= 30; ddp_coal_points -= 30
+subtitle: [? if ddp_r >= 1: The SAPD will demand a ministry. ?]
+unavailable-subtitle: The Socialists are not interested.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ sapd_colour +];">**SAPD**</span> to join the government.
+
+@beg_sapd
+view-if: sapd_coal_points <= 70 and sapd_coal_points >= 55 and ddp_r > 0 and national_ddp == 0
+choose-if: sapd_coal_points > 60
+on-arrival: national_sapd = 1; coalition_r = coalition_r += sapd_r; bouge_count += 1; mogged_by_sapd = 1; dnvp_coal_points -= 150; kvp_coal_points -= 150; cnbl_coal_points -= 150; wp_coal_points -= 150; dvp_coal_points -= 100; bvp_coal_points -= 100; z_coal_points -= 30; ddp_coal_points -= 30
+subtitle: This will give additional leverage to the SAPD
+unavailable-subtitle: No chance.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ sapd_colour +];">**SAPD**</span> to join the government but they will make harsher demands.
+
+@invite_uspd
+view-if: uspd_r > 0 and national_uspd == 0
+choose-if: uspd_coal_points > 60
+on-arrival: national_uspd = 1; coalition_r = coalition_r += uspd_r; kpd_coal_points += 10; dnvp_coal_points -= 150; kvp_coal_points -= 150; cnbl_coal_points -= 150; wp_coal_points -= 100; dvp_coal_points -= 70; bvp_coal_points -= 80; z_coal_points -= 20; ddp_coal_points -= 20
+subtitle: [? if ddp_r >= 1: The USPD will demand a ministry. ?]
+unavailable-subtitle: The Socialists are not interested.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ uspd_colour +];">**USPD**</span> to join the government.
+
+@beg_uspd
+view-if: uspd_coal_points <= 60 and uspd_coal_points >= 45 and ddp_r > 0 and national_ddp == 0
+choose-if: uspd_coal_points > 50
+on-arrival: national_uspd = 1; coalition_r = coalition_r += uspd_r; bouge_count += 1; mogged_by_uspd = 1; kpd_coal_points += 10; dnvp_coal_points -= 150; kvp_coal_points -= 150; cnbl_coal_points -= 150; wp_coal_points -= 100; dvp_coal_points -= 70; bvp_coal_points -= 80; z_coal_points -= 20; ddp_coal_points -= 20
+subtitle: This will give additional leverage to the USPD
+unavailable-subtitle: No chance.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ uspd_colour +];">**USPD**</span> to join the government but they will make harsher demands.
+
+@invite_aspd
+view-if: aspd_r > 0 and national_aspd == 0
+choose-if: aspd_coal_points > 60
+on-arrival: national_aspd = 1; coalition_r = coalition_r += aspd_r; ddp_coal_points += 10; z_coal_points += 10; dvp_coal_points += 5; kpd_coal_points -= 30
+subtitle: [? if ddp_r >= 1: The ASPD will demand a ministry. ?]
+unavailable-subtitle: The Social Democrats are not interested.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span> to join the government.
+
+@beg_aspd
+view-if: aspd_coal_points <= 60 and aspd_coal_points >= 45 and ddp_r > 0 and national_ddp == 0
+choose-if: aspd_coal_points > 50
+on-arrival: national_aspd = 1; coalition_r = coalition_r += aspd_r; bouge_count += 1; mogged_by_aspd = 1; kpd_coal_points -= 30
+subtitle: This will give additional leverage to the ASPD
+unavailable-subtitle: No chance.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span> to join the government but they will make harsher demands.
+
+@invite_ddp
+view-if: lvp_formed == 0 and ddp_r > 0 and national_ddp == 0
+choose-if: ddp_coal_points > 60
+on-arrival: national_ddp = 1; coalition_r = coalition_r += ddp_r; bouge_count += 1; dhp_coal_points += 10; z_coal_points += 10; dvp_coal_points += 15; kpd_coal_points -= 50
+subtitle: [? if ddp_r >= 1: The DDP will demand a ministry. ?]
+unavailable-subtitle: The Liberals are not interested.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span> to join the government.
+
+@beg_ddp
+view-if: ddp_coal_points <= 60 and ddp_coal_points >= 50 and ddp_r > 0 and national_ddp == 0
+choose-if: ddp_coal_points > 55
+on-arrival: national_ddp = 1; coalition_r = coalition_r += ddp_r; bouge_count += 1; mogged_by_ddp = 1; kpd_coal_points -= 50
+subtitle: This will give additional leverage to the DDP
+unavailable-subtitle: No chance.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span> to join the government but they will make harsher demands.
+
+@invite_z
+view-if: z_minus_bvp_r > 0 and national_z == 0
+choose-if: z_coal_points > 70
+on-arrival: national_z = 1; coalition_r = coalition_r += z_minus_bvp_r; bouge_count += 1; dhp_coal_points += 30; dbp_coal_points += 20; dvp_coal_points += 15; ddp_coal_points += 10; bvp_coal_points += 35; kpd_coal_points -= 50
+subtitle: [? if z_minus_bvp_r >= 1: The **[+ z_party_name +]** will demand a ministry. ?]
+unavailable-subtitle: The Centrists are not interested.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ z_colour +];">[+ z_party_name +]</span> to join the government.
+  
+@beg_z
+view-if: z_coal_points <= 70 and z_coal_points >= 60 and z_minus_bvp_r > 0 and national_z == 0
+choose-if: z_coal_points > 65
+on-arrival: national_z = 1; coalition_r = coalition_r += z_minus_bvp_r; bouge_count += 1; mogged_by_z = 1; kpd_coal_points -= 50
+subtitle: This will give additional leverage to the Centrists
+unavailable-subtitle: No chance.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ z_colour +];">[+ z_party_name +]</span> to join the government but they will make harsher demands.
+  
+@invite_dbp
+view-if: dbp_r > 0 and national_dbp == 0
+choose-if: dbp_coal_points > 60
+on-arrival: national_dbp = 1; coalition_r = coalition_r += dbp_r; bouge_count += 1; kpd_coal_points -= 50; sapd_coal_points -= 30; uspd_coal_points -= 10
+subtitle: [? if dbp_r >= 1: The **[+ dbp_name +]** will demand a ministry. ?]
+unavailable-subtitle: The Farmers are not interested.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: #38C538;">**[+ dbp_name +]**</span> to join the government.
+  
+@invite_dhp
+view-if: dhp_r > 0 and national_dhp == 0
+choose-if: dhp_coal_points > 60
+on-arrival: national_dhp = 2; coalition_r = coalition_r += dhp_r; bouge_count += 1; kpd_coal_points -= 50; sapd_coal_points -= 30; uspd_coal_points -= 10
+subtitle: The DHP is willing to tolerate this government.
+unavailable-subtitle: The Guelphs are not interested.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: #63C489;">**DHP**</span> to join the government.
+  
+@invite_bvp
+view-if: bvp_r > 0 and national_bvp == 0
+choose-if: bvp_coal_points > 100
+on-arrival: national_bvp = 1; coalition_r = coalition_r += bvp_r; bouge_count += 1; dhp_coal_points += 10; dbp_coal_points += 50; kpd_coal_points -= 150; sapd_coal_points -= 120; uspd_coal_points -= 80
+subtitle: [? if bvp_r >= 1: The **BVP** will demand a ministry. ?]
+unavailable-subtitle: The Bavarians are not interested.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ bvp_colour +];">**BVP**</span> to join the government.
+  
+@beg_bvp
+view-if: bvp_coal_points <= 100 and bvp_coal_points >= 85 and bvp_r > 0 and national_bvp == 0
+choose-if: bvp_coal_points > 90
+on-arrival: national_bvp = 1; coalition_r = coalition_r += bvp_r; bouge_count += 1; mogged_by_bvp = 1; kpd_coal_points -= 150; sapd_coal_points -= 120; uspd_coal_points -= 80
+subtitle: This will give additional leverage to the BVP
+unavailable-subtitle: No chance.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ bvp_colour +];">**BVP**</span> to join the government but they will make harsher demands.
+ 
+@invite_dvp
+view-if: lvp_formed == 0 and dvp_r > 0 and national_dvp == 0
+choose-if: dvp_coal_points > 100
+on-arrival: national_dvp = 1; coalition_r = coalition_r += dvp_r; bouge_count += 1; wp_coal_points += 15; kvp_coal_points += 10; dnvp_coal_points += 10; bvp_coal_points += 25; kpd_coal_points -= 150; sapd_coal_points -= 120; uspd_coal_points -= 80
+subtitle: [? if dvp_r >= 1: The **DVP** will demand a ministry. ?]
+unavailable-subtitle: The Liberals are not interested.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ dvp_colour +];">**DVP**</span> to join the government.
+  
+@beg_dvp
+view-if: dvp_coal_points <= 100 and dvp_coal_points >= 85 and dvp_r > 0 and national_dvp == 0
+choose-if: dvp_coal_points > 90
+on-arrival: national_dvp = 1; coalition_r = coalition_r += dvp_r; bouge_count += 1; mogged_by_dvp = 1; kpd_coal_points -= 150; sapd_coal_points -= 120; uspd_coal_points -= 80
+subtitle: This will give additional leverage to the DVP
+unavailable-subtitle: No chance.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: [+ dvp_colour +];">**DVP**</span> to join the government but they will make harsher demands.
+ 
+@invite_vrp
+view-if: vrp_r > 0 and national_vrp == 0
+choose-if: bouge_count >= 6 and dvp_coal_points >= 120
+on-arrival:  national_vrp = 2; coalition_r = coalition_r += vrp_r; bouge_count += 1; kpd_coal_points -= 150; sapd_coal_points -= 120; uspd_coal_points -= 90
+subtitle: The VRP is willing to tolerate this government.
+unavailable-subtitle: The Savers are not interested.
+go-to: return_to_coalopt
+
+We have convinced the <span style="color: #0075EB;">**VRP**</span> to join the government.
+  
+@invite_others
+view-if: true_other_r > 0 and national_other == 0
+choose-if: bouge_count >= 6 and dvp_coal_points >= 150
+on-arrival:  national_other = 2; coalition_r = coalition_r += true_other_r; bouge_count += 1; kpd_coal_points -= 150; sapd_coal_points -= 120; uspd_coal_points -= 90
+subtitle: The Others are willing to tolerate this government.
+unavailable-subtitle: The Others are not interested.
+go-to: return_to_coalopt
+
+
+We have convinced the **Others** to join the government.
+  
+@invite_wp
+view-if: wp_r > 0 and national_wp == 0
+choose-if: wp_coal_points > 130
+on-arrival: national_wp = 1; coalition_r = coalition_r += wp_r; bouge_count += 1; kpd_coal_points -= 150; sapd_coal_points -= 120; uspd_coal_points -= 90
+subtitle: [? if wp_r >= 1: The **WP** will demand a ministry. ?]
+unavailable-subtitle: The Owners are not interested.
+go-to: return_to_coalopt
+
+Somehow we have convinced the <span style="color: #b8996f;">**WP**</span> to join the government.
+  
+@invite_kvp
+view-if: kvp_r > 0 and national_kvp == 0
+choose-if: kvp_coal_points > 110
+on-arrival: national_kvp = 1; coalition_r = coalition_r += kvp_r; bouge_count += 1; kpd_coal_points -= 150; sapd_coal_points -= 120; uspd_coal_points -= 90
+subtitle: [? if kvp_r >= 1: The **KVP** will demand a ministry. ?]
+unavailable-subtitle: The Conservatives are not interested.
+go-to: return_to_coalopt
+
+Somehow we have convinced the <span style="color: [+ kvp_colour +];">**KVP**</span> to join the government.
+  
+@invite_csvd
+view-if: csvd_r > 0 and national_csvd == 0
+choose-if: csvd_coal_points > 110
+on-arrival: national_csvd = 1; coalition_r = coalition_r += csvd_r; bouge_count += 1; kpd_coal_points -= 150; sapd_coal_points -= 120; uspd_coal_points -= 90
+subtitle: [? if csvd_r >= 1: The **CSVD** will demand a ministry. ?]
+unavailable-subtitle: The Christians are not interested.
+go-to: return_to_coalopt
+
+Somehow we have convinced the <span style="color: #8ED8E4;">**CSVD**</span> to join the government.
+  
+@invite_cnbl
+view-if: cnbl_r > 0 and national_cnbl == 0
+choose-if: cnbl_coal_points > 120
+on-arrival: national_cnbl = 1; coalition_r = coalition_r += cnbl_r; bouge_count += 1; kpd_coal_points -= 150; sapd_coal_points -= 120; uspd_coal_points -= 100
+subtitle: [? if cnbl_r >= 1: The **CNBL** will demand a ministry. ?]
+unavailable-subtitle: The Rural Folks are not interested.
+go-to: return_to_coalopt
+
+Somehow we have convinced the <span style="color: #006400;">**CNBL**</span> to join the government.
+  
+@invite_dnvp
+view-if: dnvp_r > 0 and national_dnvp == 0
+choose-if: dnvp_coal_points > 100
+on-arrival: national_dnvp = 1; coalition_r = coalition_r += dnvp_r; bouge_count += 1; kpd_coal_points -= 150; sapd_coal_points -= 120; uspd_coal_points -= 100
+subtitle: [? if dnvvp_r >= 1: The **DNVP** will demand a ministry. ?]
+unavailable-subtitle: The Nationalists are not interested.
+go-to: return_to_coalopt
+
+Somehow we have convinced the fucking <span style="color: [+ dnvp_colour +];">**DNVP**</span> to join the government.
+  
+
+  
+
+@drop_kpd
+view-if: kpd_r > 0 and national_kpd == 1
+on-arrival: national_kpd = 0; coalition_r = coalition_r -= kpd_r; sapd_coal_points -= 20 if not mogged_by_kpd; uspd_coal_points -= 10 if not mogged_by_kpd; dnvp_coal_points += 150; kvp_coal_points += 150; cnbl_coal_points += 150; wp_coal_points += 150; dvp_coal_points += 150; bvp_coal_points += 150; z_coal_points += 60; ddp_coal_points += 60
+go-to: return_to_coalopt
+
+We have excluded the KPD from our negotiations.
+
+@drop_sapd
+view-if: sapd_r > 0 and national_sapd == 1
+on-arrival: national_sapd = 0; coalition_r = coalition_r -= sapd_r; kpd_coal_points -= 15 if not mogged_by_sapd; dnvp_coal_points += 150; kvp_coal_points += 150; cnbl_coal_points += 150; wp_coal_points += 150; dvp_coal_points += 100; bvp_coal_points += 100; z_coal_points += 30; ddp_coal_points += 30
+go-to: return_to_coalopt
+
+We have excluded the SAPD from our negotiations.
+
+@drop_uspd
+view-if: uspd_r > 0 and national_uspd == 1
+on-arrival: national_uspd = 0; coalition_r = coalition_r -= uspd_r; kpd_coal_points -= 10 if not mogged_by_uspd; dnvp_coal_points += 150; kvp_coal_points += 150; cnbl_coal_points += 150; wp_coal_points += 100; dvp_coal_points += 70; bvp_coal_points += 80; z_coal_points += 20; ddp_coal_points += 20
+go-to: return_to_coalopt
+
+We have excluded the USPD from our negotiations.
+
+@drop_aspd
+view-if: aspd_r > 0 and national_aspd == 1
+on-arrival: national_aspd = 0; coalition_r = coalition_r -= aspd_r; ddp_coal_points -= 10 if not mogged_by_aspd; z_coal_points -= 10 if not mogged_by_aspd; dvp_coal_points -= 5 if not mogged_by_aspd; kpd_coal_points += 30
+go-to: return_to_coalopt
+
+We have excluded the ASPD from our negotiations.
+
+@drop_ddp
+view-if: ddp_r > 0 and national_ddp == 1
+on-arrival: national_ddp = 0; coalition_r = coalition_r -= ddp_r; bouge_count -= 1; dhp_coal_points -= 10; z_coal_points -= 10; dvp_coal_points -= 15; kpd_coal_points += 50
+go-to: return_to_coalopt
+
+We have excluded the DDP from our negotiations.
+
+@beg_drop_ddp
+view-if: mogged_by_ddp == 1 and national_ddp == 1
+on-arrival: national_ddp = 0; coalition_r = coalition_r -= ddp_r; bouge_count -= 1; mogged_by_ddp = 0; kpd_coal_points += 50
+go-to: return_to_coalopt
+
+We have excluded the DDP from our negotiations.
+
+@drop_z
+view-if: z_minus_bvp_r > 0 and national_z == 1
+on-arrival: national_z = 0; coalition_r = coalition_r -= z_minus_bvp_r; bouge_count -= 1; dhp_coal_points -= 30; dbp_coal_points -= 20; dvp_coal_points -= 15; ddp_coal_points -= 10; bvp_coal_points -= 35; kpd_coal_points += 50
+go-to: return_to_coalopt
+
+We have excluded the <span style="color: [+ z_colour +];">[+ z_party_name +]</span> from our negotiations.
+  
+@beg_drop_z
+view-if: mogged_by_z and national_z == 1
+on-arrival: national_z = 0; coalition_r = coalition_r -= z_minus_bvp_r; bouge_count -= 1; mogged_by_z = 0; kpd_coal_points += 50
+subtitle: This will give additional leverage to the Centrists
+unavailable-subtitle: No chance.
+go-to: return_to_coalopt
+
+We have excluded the <span style="color: [+ z_colour +];">[+ z_party_name +]</span> from our negotiations.
+  
+@drop_dbp
+view-if: dbp_r > 0 and national_dbp == 1
+on-arrival: national_dbp = 0; coalition_r = coalition_r -= dbp_r; bouge_count -= 1; kpd_coal_points += 50; sapd_coal_points += 30; uspd_coal_points += 10
+go-to: return_to_coalopt
+
+We have excluded the DBP from our negotiations.
+  
+@drop_dhp
+view-if: dhp_r > 0 and national_dhp == 2
+on-arrival: national_dhp = 0; coalition_r = coalition_r -= dhp_r; bouge_count -= 1; kpd_coal_points += 50; sapd_coal_points += 30; uspd_coal_points += 10
+go-to: return_to_coalopt
+
+We have excluded the DHP from our negotiations.
+  
+@drop_bvp
+view-if: bvp_r > 0 and national_bvp == 1
+on-arrival: national_bvp = 0; coalition_r = coalition_r -= bvp_r; bouge_count -= 1; dhp_coal_points -= 10; dbp_coal_points -= 50; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 80
+go-to: return_to_coalopt
+
+We have excluded the BVP from our negotiations.
+  
+@beg_drop_bvp
+view-if: mogged_by_bvp == 1 and national_bvp == 1
+on-arrival: national_bvp = 0; coalition_r = coalition_r -= bvp_r; bouge_count -= 1; mogged_by_bvp = 0; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 80
+go-to: return_to_coalopt
+
+We have excluded the BVP from our negotiations.
+
+@drop_dvp
+view-if: dvp_r > 0 and national_dvp == 1
+on-arrival: national_dvp = 0; coalition_r = coalition_r -= dvp_r; bouge_count -= 1; wp_coal_points -= 15; kvp_coal_points -= 10; dnvp_coal_points -= 10; bvp_coal_points -= 25; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 80
+go-to: return_to_coalopt
+
+We have excluded the DVP from our negotiations.
+  
+@beg_drop_dvp
+view-if: mogged_by_dvp == 1 and national_dvp == 0
+on-arrival: national_dvp = 0; coalition_r = coalition_r -= dvp_r; bouge_count -= 1; mogged_by_dvp = 0; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 80
+go-to: return_to_coalopt
+
+We have excluded the DVP from our negotiations.
+ 
+@drop_vrp
+view-if: vrp_r > 0 and national_vrp == 2
+on-arrival:  national_vrp = 0; coalition_r = coalition_r -= vrp_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90
+go-to: return_to_coalopt
+
+We have excluded the VRP from our negotiations.
+  
+@drop_others
+view-if: true_other_r > 0 and national_other == 2
+on-arrival:  national_other = 0; coalition_r = coalition_r -= true_other_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90
+go-to: return_to_coalopt
+
+We have excluded the Others from our negotiations.
+  
+@drop_wp
+view-if: wp_r > 0 and national_wp == 1
+on-arrival: national_wp = 0; coalition_r = coalition_r -= wp_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90
+go-to: return_to_coalopt
+
+We have excluded the WP from our negotiations.
+  
+@drop_kvp
+view-if: kvp_r > 0 and national_kvp == 1
+on-arrival: national_kvp = 0; coalition_r = coalition_r -= kvp_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90
+go-to: return_to_coalopt
+
+We have excluded the KVP from our negotiations.
+  
+@drop_csvd
+view-if: csvd_r > 0 and national_csvd == 1
+on-arrival: national_csvd = 0; coalition_r = coalition_r -= csvd_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90
+go-to: return_to_coalopt
+
+We have excluded the CSVD from our negotiations.
+  
+@drop_cnbl
+view-if: cnbl_r > 0 and national_cnbl == 1
+on-arrival: national_cnbl = 0; coalition_r = coalition_r -= cnbl_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 100
+go-to: return_to_coalopt
+
+We have excluded the KVP from our negotiations.
+  
+@drop_dnvp
+view-if: dnvp_r > 0 and national_dnvp == 1
+on-arrival: national_dnvp = 0; coalition_r = coalition_r -= dnvp_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 100
+go-to: return_to_coalopt
+
+We have excluded the DNVP from our negotiations.
+
+
+
+
+
+
+
+
+@apply_coalition
+on-arrival: {!
+  
+
+if (Q.ddp_auto_drop == 1 && Q.national_ddp == 0) Q.ddp_auto_drop = 0;
+if (Q.ddp_coal_points <= 55 && Q.national_ddp > 0) {Q.ddp_auto_drop = 1; Q.national_ddp = 0; Q.coalition_r = Q.coalition_r -= Q.ddp_r;
+Q.kpd_coal_points += 50;
+if (!Q.mogged_by_ddp) {Q.dhp_coal_points -= 10; Q.z_coal_points -= 10; Q.dvp_coal_points -= 15;}} 
+
+if (Q.dbp_auto_drop == 1 && Q.national_dbp == 0) Q.dbp_auto_drop = 0; 
+if (Q.dbp_coal_points <= 60 && Q.national_dbp > 0) {Q.dbp_auto_drop = 1; Q.national_dbp = 0; Q.coalition_r = Q.coalition_r -= Q.dbp_r; Q.kpd_coal_points += 50; sapd_coal_points += 30; uspd_coal_points += 10;}
+
+if (Q.dhp_auto_drop == 1 && Q.national_dhp == 0) Q.dhp_auto_drop = 0; 
+if (Q.dhp_coal_points <= 60 && Q.national_dhp > 0) {Q.dhp_auto_drop = 1; Q.national_dhp = 0; Q.coalition_r = Q.coalition_r -= Q.dhp_r; Q.kpd_coal_points += 50; sapd_coal_points += 30; uspd_coal_points += 10;}
+
+if (Q.z_auto_drop == 1 && Q.national_z == 0) Q.z_auto_drop = 0;
+if (Q.z_coal_points <= 65 && Q.national_z > 0) {Q.z_auto_drop = 1; Q.national_z = 0; Q.coalition_r = Q.coalition_r -= Q.z_minus_bvp_r; 
+Q.kpd_coal_points += 50;
+if (!Q.mogged_by_z) {Q.dhp_coal_points -= 30; Q.ddp_coal_points -= 10; Q.dvp_coal_points -= 15; Q.dbp_coal_points -= 10; Q.bvp_coal_points -= 35;}} 
+
+if (Q.bvp_auto_drop == 1 && Q.national_bvp == 0) Q.bvp_auto_drop = 0;
+if (Q.bvp_coal_points <= 90 && Q.national_bvp > 0) {Q.bvp_auto_drop = 1; Q.national_bvp = 0; Q.coalition_r = Q.coalition_r -= Q.bvp_r;
+Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 80;
+if (!Q.mogged_by_bvp) {Q.dhp_coal_points -= 10; Q.dbp_coal_points -= 40;}} 
+
+if (Q.dvp_auto_drop == 1 && Q.national_dvp == 0) Q.dvp_auto_drop = 0;
+if (Q.dvp_coal_points <= 90 && Q.national_dvp > 0) {Q.dvp_auto_drop = 1; Q.national_dvp = 0; Q.coalition_r = Q.coalition_r -= Q.dvp_r;
+Q.kpd_coal_points += 150;  sapd_coal_points += 120; uspd_coal_points += 80;
+if (!Q.mogged_by_dvp) {Q.kvp_coal_points -= 10; Q.wp_coal_points -= 15; Q.dnvp_coal_points -= 15 Q.bvp_coal_points -= 25;;}} 
+
+if (Q.vrp_auto_drop == 1 && Q.national_vrp == 0) Q.vrp_auto_drop = 0;
+if (Q.dvp_coal_points < 120 || Q.bouge_count < 6 && Q.national_vrp > 0) {Q.vrp_auto_drop = 1; Q.national_vrp = 0; Q.coalition_r = Q.coalition_r -= Q.vrp_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+
+if (Q.other_auto_drop == 1 && Q.national_other == 0) Q.other_auto_drop = 0;
+if (Q.dvp_coal_points < 150 || Q.bouge_count < 6 && Q.national_other > 0) {Q.other_auto_drop = 1; Q.national_other = 0; Q.coalition_r = Q.coalition_r -= Q.true_other_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+
+if (Q.wp_auto_drop == 1 && Q.national_wp == 0) Q.wp_auto_drop = 0;
+if (Q.wp_coal_points <= 130 && Q.national_wp > 0) {Q.wp_auto_drop = 1; Q.national_wp = 0; Q.coalition_r = Q.coalition_r -= Q.wp_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+
+if (Q.kvp_auto_drop == 1 && Q.national_kvp == 0) Q.kvp_auto_drop = 0;
+if (Q.kvp_coal_points <= 110 && Q.national_kvp > 0) {Q.kvp_auto_drop = 1; Q.national_kvp = 0; Q.coalition_r = Q.coalition_r -= Q.kvp_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+
+if (Q.csvd_auto_drop == 1 && Q.national_csvd == 0) Q.csvd_auto_drop = 0;
+if (Q.csvd_coal_points <= 110 && Q.national_csvd > 0) {Q.csvd_auto_drop = 1; Q.national_csvd = 0; Q.coalition_r = Q.coalition_r -= Q.csvd_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+
+if (Q.cnbl_auto_drop == 1 && Q.national_cnbl == 0) Q.cnbl_auto_drop = 0;
+if (Q.cnbl_coal_points <= 120 && Q.national_cnbl > 0) {Q.cnbl_auto_drop = 1; Q.national_cnbl = 0; Q.coalition_r = Q.coalition_r -= Q.cnbl_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 100;}
+
+if (Q.dnvp_auto_drop == 1 && Q.national_dnvp == 0) Q.dnvp_auto_drop = 0;
+if (Q.dnvp_coal_points <= 100 && Q.national_dnvp > 0) {Q.dnvp_auto_drop = 1; Q.national_dnvp = 0; Q.coalition_r = Q.coalition_r -= Q.dnvp_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 100;}
+
+if (Q.aspd_auto_drop == 1 && Q.national_aspd == 0) Q.aspd_auto_drop = 0;
+if (Q.aspd_coal_points <= 55 && Q.national_aspd > 0) {Q.aspd_auto_drop = 1; Q.national_aspd = 0; Q.coalition_r = Q.coalition_r -= Q.aspd_r Q.kpd_coal_points += 30;;
+if (!Q.mogged_by_aspd) {Q.ddp_coal_points -= 10; Q.z_coal_points -= 10; Q.dvp_coal_points -= 5;}}
+
+if (Q.uspd_auto_drop == 1 && Q.national_uspd == 0) Q.uspd_auto_drop = 0;
+if (Q.uspd_coal_points <= 55 && Q.national_uspd > 0) {Q.uspd_auto_drop = 1; Q.national_uspd = 0; Q.coalition_r = Q.coalition_r -= Q.uspd_r;
+Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 100; Q.dvp_coal_points += 70; Q.bvp_coal_points += 80; Q.z_coal_points += 20; Q.ddp_coal_points += 20
+if (!Q.mogged_by_uspd) {Q.kpd_coal_points -= 10;}}
+
+if (Q.sapd_auto_drop == 1 && Q.national_sapd == 0) Q.sapd_auto_drop = 0;
+if (Q.sapd_coal_points <= 55 && Q.national_sapd > 0) {Q.sapd_auto_drop = 1; Q.national_sapd = 0; Q.coalition_r = Q.coalition_r -= Q.sapd_r;
+Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 100; Q.dvp_coal_points += 100; Q.bvp_coal_points += 100; Q.z_coal_points += 30; Q.ddp_coal_points += 30
+if (!Q.mogged_by_sapd) {Q.kpd_coal_points -= 15;}}
+
+if (Q.kpd_auto_drop == 1 && Q.national_kpd == 0) Q.kpd_auto_drop = 0;
+if (Q.kpd_coal_points <= 55 && Q.national_kpd > 0) {Q.kpd_auto_drop = 1; Q.national_kpd = 0; Q.coalition_r = Q.coalition_r -= Q.kpd_r; 
+Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 150; Q.dvp_coal_points += 150; Q.bvp_coal_points += 150; Q.z_coal_points += 60; Q.ddp_coal_points += 60
+if (!Q.mogged_by_kpd) {Q.uspd_coal_points -= 10; Q.sapd_coal_points -= 20;}}
+
+if (Q.coalition_r >= 50) {
+
+if (Q.national_kpd == 1 && Q.national_z == 0 && Q.national_ddp == 0) {
+   Q.national_gov = "Left"; Q.disp_ngov = "Left";
+} else if (Q.national_kpd == 1 && Q.national_z == 1 || Q.national_ddp == 1) {
+   Q.national_gov = "Popular Front"; Q.disp_ngov = "Popular Front";
+} else if (Q.national_uspd == 1 &&  Q.national_ddp == 1 && Q.national_kpd == 0) {
+   Q.national_gov = "Popular Front"; Q.disp_ngov = "Progressive";
+} else if (Q.national_kpd == 0 && Q.national_uspd == 1 || Q.national_sapd == 1 || Q.national_aspd == 1) {
+   Q.national_gov = "Social-Democratic"; Q.disp_ngov = "Social-Democratic";
+} else if (Q.national_ddp == 1 && Q.national_z == 0 && Q.national_dnvp == 0 && Q.national_dbp == 0 Q.national_kvp == 0) {
+   Q.national_gov = "Social-Liberal"; Q.disp_ngov = "Social-Liberal";
+} else if (Q.national_dvp == 1 && Q.national_z == 0 && Q.national_dnvp == 0 && Q.national_dbp == 0 Q.national_kvp == 0) {
+   Q.national_gov = "Social-Liberal"; Q.disp_ngov = "Social-Liberal";
+} else if (Q.national_z == 1 && Q.national_ddp == 0 && Q.national_dvp == 0 && Q.national_dnvp == 0 && Q.national_cnbl == 0) {
+   Q.national_gov = "Social-Catholic"; Q.disp_ngov = "Social-Catholic";
+} else if (Q.national_ddp == 1 && Q.national_z == 1 && Q.national_dvp == 0 && Q.national_dnvp == 0 && Q.national_bvp == 0 && Q.national_uspd == 0) {
+   Q.national_gov = "Weimar"; Q.disp_ngov = "Weimar";
+} else if (Q.national_ddp == 1 && Q.national_z == 1 && Q.national_dvp == 0 && Q.national_dnvp == 0 && Q.national_bvp == 0 && Q.national_uspd == 1) {
+   Q.national_gov = "Weimar"; Q.disp_ngov = "Buff-Weimar";
+} else if (Q.national_dbp == 1 && Q.national_dvp == 0 && Q.national_ddp == 0) {
+   Q.national_gov = "Social-Catholic"; Q.disp_ngov = "Social-Agrarian";
+} else if (Q.national_dvp == 1 || Q.national_wp == 1 || Q.national_kvp == 1) {
+   Q.national_gov = "Grand"; Q.disp_ngov = "Grand";
+} else if (Q.national_dnvp == 1 && Q.national_z == 0 && Q.national_ddp == 0 && Q.national_dbp == 0 && Q.national_dvp == 0) {
+   Q.national_gov = "Grand"; Q.disp_ngov = "Social-Monarchist";
+} else if (Q.national_dnvp == 1) {
+   Q.national_gov = "Grand"; Q.disp_ngov = "Very Grand";
+} else { Q.national_gov = "Grand"; Q.disp_ngov = "Odd?";}
+
+}
+
+             !}
+
+
+[? if kpd_auto_drop = 1: The KPD has left the coalition talks. ?][? if sapd_auto_drop = 1: The SAPD has left the coalition talks. ?][? if ddp_auto_drop = 1: The USPD has left the coalition talks. ?][? if aspd_auto_drop = 1: The ASPD has left the coalition talks. ?]
+[? if ddp_auto_drop = 1: The DDP has left the coalition talks. ?][? if dbp_auto_drop = 1: The DBP has left the coalition talks. ?][? if dhp_auto_drop = 1: The DHP has left the coalition talks. ?][? if lvp_auto_drop = 1: The LVP has left the coalition talks. ?][? if z_auto_drop = 1: The Z has left the coalition talks. ?]
+[? if dvp_auto_drop = 1: The DVP has left the coalition talks. ?][? if bvp_auto_drop = 1: The BVP has left the coalition talks. ?][? if wp_auto_drop = 1: The WP has left the coalition talks. ?][? if vrp_auto_drop = 1: The VRP has left the coalition talks. ?][? if other_auto_drop = 1: The Others have left the coalition talks. ?]
+[? if kvp_auto_drop = 1: The KVP has left the coalition talks. ?][? if csvd_auto_drop = 1: The CSVD has left the coalition talks. ?][? if cnbl_auto_drop = 1: The CNBL has left the coalition talks. ?][? if dnvp_auto_drop = 1: The DNVP has left the coalition talks. ?]
+
+[? coalition_r >= 50: There is a majority for a [+ disp_ngov +] Coalition ?][? coalition_r < 50: No. This arrangement is not suitable. ?] ([+ coalition_r +]%)
+
+
+- @try_again: Try again...
+- @give_up: Give up.
+- @who_will_be_the_chancellor_bourgeois: Who will be chancellor?
+
+
+
+
+
+@who_will_be_the_chancellor_bourgeois
+view-if: national_kpd == 0 or bouge_count >= 1
+on-arrival: {!
+if (bouge_count > 2 && Q.national_uspd == 1) Q.national_uspd = 2;
+if (Q.national_sapd > 0) Q.national_sapd = 2; if (Q.national_kpd > 0)  Q.national_kpd = 2;
+
+if (Q.aspd_r < 1) Q.national_aspd = 2;
+if (Q.ddp_r < 1) Q.national_ddp = 2;
+if (Q.dbp_r < 1) Q.national_dbp = 2;
+if (Q.z_minus_bvp_r < 1) Q.national_z = 2;
+if (Q.bvp_r < 1) Q.national_bvp = 2;
+if (Q.dvp_r < 1) Q.national_dvp = 2;
+if (Q.wp_r < 1) Q.national_wp = 2;
+if (Q.kvp_r < 1) Q.national_kvp = 2;
+if (Q.csvd_r < 1) Q.national_csvd = 2;
+if (Q.cnbl_r < 1) Q.national_cnbl = 2;
+if (Q.dnvp_r < 1) Q.national_dnvp = 2;
+
+
+if (Q.national_uspd == 2) Q.spd_leverage += Q.uspd_r;
+if (Q.national_uspd == 1) Q.uspd_leverage = Q.uspd_r;
+if (Q.national_sapd > 0) Q.spd_leverage += Q.sapd_r;
+if (Q.national_kpd > 0) Q.spd_leverage += Q.kpd_r;
+
+if (Q.national_aspd == 1) { Q.aspd_leverage += Q.aspd_r;
+if (Q.mogged_by_aspd == 1) Q.aspd_leverage += 3.5; }
+if (Q.national_ddp == 1) { Q.ddp_leverage += Q.ddp_r;
+if (Q.mogged_by_ddp == 1) Q.ddp_leverage += 3.5; }
+if (Q.national_dbp == 1) Q.dbp_leverage += Q.dbp_r;
+if (Q.national_z == 1) { Q.z_leverage += Q.z_minus_bvp_r;
+if (Q.national_dhp == 2) Q.z_leverage += Q.dhp_r;
+if (Q.national_ddp == 2) Q.z_leverage += Q.ddp_r;
+if (Q.national_dbp == 2) Q.z_leverage += Q.dbp_r
+if (Q.national_csvd == 2) Q.z_leverage += Q.csvd_r;;
+if (Q.national_aspd == 2) Q.z_leverage += Q.aspd_r;
+if (Q.mogged_by_z == 1) Q.z_leverage += 5;}
+
+if (Q.national_bvp == 1) { Q.bvp_leverage += Q.bvp_r;
+if (Q.mogged_by_bvp == 1) Q.bvp_leverage += 4; }
+if (Q.national_dvp == 1) {Q.dvp_leverage += Q.dvp_r;
+if (Q.national_vrp == 2) Q.dvp_leverage += Q.vrp_r;
+if (Q.national_other == 2) Q.dvp_leverage += Q.true_other_r;
+if (Q.national_wp == 2) Q.dvp_leverage += Q.wp_r;
+if (Q.national_bvp == 2) Q.dvp_leverage += Q.bvp_r;
+if (Q.national_kvp == 2) Q.dvp_leverage += Q.kvp_r;
+if (Q.national_dnvp == 2) Q.dvp_leverage += Q.dnvp_r;
+if (Q.national_cnbl == 2) Q.dvp_leverage += Q.cnbl_r;
+if (Q.mogged_by_dvp == 1) Q.dvp_leverage += 5;}
+if (Q.national_wp == 1) Q.wp_leverage += Q.wp_r;
+if (Q.national_kvp == 1) Q.kvp_leverage += Q.kvp_r;
+if (Q.national_dnvp == 1) Q.dnvp_leverage += Q.dnvp_r;
+if (Q.national_csvd == 1) Q.csvd_leverage += Q.csvd_r;
+if (Q.national_cnbl == 1) Q.cnbl_leverage += Q.cnbl_r;
+
+
+
+Q.total_bourgeois_leverage = Q.z_leverage + Q.dvp_leverage + Q.ddp_leverage + Q.dbp_leverage + Q.bvp_leverage + Q.wp_leverage + Q.kvp_leverage + Q.csvd_leverage + Q.cnbl_leverage + Q.dnvp_leverage;
+
+!}
+
+[? if bouge_count > 2 and national_uspd == 2 and uspd_r >= 1: The USPD decided to tolerate the government instead of participating directly despite having enough leverage to demand a ministry. They will support our demands to stregnthen the voice of the working class without having to justify particpation in a bourgeois cabinet to their base. ?]
+
+[? if national_kpd == 2: The KPD supports our claims instead of participating directly in the government. ?][? if national_sapd == 2: The SAPD supports our claims instead of participating directly in the government. ?]
+
+[? if spd_leverage >= total_bourgeois_leverage: We have a decent claim on the chancellorship. ?] // text
+
+- @get_chancellor_spd: Demand the chancellorship
+- @appoint_aspd_chan: Influence our partners to accept a chancellor from the ASPD
+- @appoint_z_chan: Give the chancellorship to the <span style="color: [+ z_colour +];">[+ z_party_name +]</span>
+- @appoint_dvp_chan: Give the chancellorship to the DVP
+
+
+@get_chancellor_spd
+choose-if: spd_leverage >= 10 and not (bourgeois_united_front > 5 and total_bourgeois_leverage > spd_leverage)
+unavailable-subtitle: [? if spd_leverage < 10: We barely have leverage to get ministries in this coalition, how could we demande chancellorship? ?][? if bourgeois_united_front > 5 and total_bourgeois_leverage > spd_leverage: The bourgeois would prefer a less *controversial* chancellor. ?]
+
+- @muller
+- @braun
+- @wels
+
+
+@muller
+title: Hermann Müller for Chancellor
+view-if: muller_dead = 0 and muller_in == "SPD"
+subtitle: Müller is popular within the party, and is the preferred candidate of the [? if not national_gov == "Social-Liberal": [? if z_party_name != "CVP": <span style="color: #000000;">Center</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?]?][? if national_gov == "Social-Liberal": [? if not lvp_formed: <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>?][? if lvp_formed:<span style="color: #FFCC00;">**LVP**</span>?]?] and other parties.
+on-arrival: spd_in_government = 1; chancellor = "Müller"; chancellor_party = muller_in; spd_leverage += 5 if (prussia_gov == "Grand" and national_gov == "Grand")
+go-to: big_time_ministries
+
+Müller's appointment as chancellor is approved by all our potential allies.
+
+@wels
+title: Otto Wels for Chancellor
+view-if: muller_dead = 1 and wels_in == "SPD"
+subtitle: Otto Wels is a party leader, but can he also be chancellor?
+on-arrival: spd_in_government = 1; chancellor = "Wels"; chancellor_party = wels_in; spd_leverage += 5 if (prussia_gov == "Grand" and national_gov == "Grand")
+go-to: big_time_ministries
+
+Otto Wels's appointment as chancellor is approved by our potential allies.
+
+@braun
+title: Otto Braun for Chancellor
+view-if: not historical_mode or prussia_leader != "Braun"
+subtitle: [? if prussia_leader == "Braun": Braun is currently the Minister-President of Prussia, and is one of our most popular leaders. However, other parties may have qualms about concentrating too much power in one man. ?][? if prussia_leader != "Braun": Braun, the long-time Minister-President of Prussia, remains one of our most popular leaders. ?]
+go-to: braun_2 if prussia_leader == "Braun"; braun_4 if prussia_leader != "Braun"
+
+
+@braun_2
+
+The [? if not national_gov == "Social-Liberal": [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?]?][? if national_gov == "Social-Liberal": [? if not lvp_formed: <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>?][? if lvp_formed:<span style="color: #FFCC00;">**LVP**</span>?]?] has significant qualms about appointing Braun as chancellor, given that he is already Minister-President of Prussia. They ask for either more cabinet positions, or for Braun to resign his state government role. The latter is completely unacceptable.
+
+- @muller
+- @wels
+- @braun_3: Let the [? if not national_gov == "Social-Liberal": [? if z_party_name != "CVP": <span style="color: #000000;">Center</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?]?][? if national_gov == "Social-Liberal": [? if not lvp_formed: <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>?][? if lvp_formed:<span style="color: #FFCC00;">**LVP**</span>?]?] have their cabinet positions.
+
+@braun_3
+subtitle: Otto Braun will be Chancellor.
+view-if: not historical_mode
+on-arrival: spd_in_government = 1; chancellor = "Braun"; chancellor_party = braun_in; spd_leverage -= 10; spd_leverage += 5 if (prussia_gov == "Grand" and national_gov == "Grand"); hindenburg_angry += 10
+go-to: big_time_ministries
+
+We have promised to let the [? if not national_gov == "Social-Liberal": [? if z_party_name != "CVP": <span style="color: #000000;">Center</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?]?][? if national_gov == "Social-Liberal": [? if not lvp_formed: <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>?][? if lvp_formed:<span style="color: #FFCC00;">**LVP**</span>?]?] have more influence in the government in response to the appointment of Braun as chancellor.
+
+@braun_4
+on-arrival: spd_in_government = 1; chancellor = "Braun"; chancellor_party = braun_in; spd_leverage += 5 if (prussia_gov == "Grand" and national_gov == "Grand")
+go-to: big_time_ministries
+
+Braun's appointment as chancellor is approved by all our potential allies.
+
+
+@appoint_aspd_chan
+subtitle: This might hurt our own leverage.
+choose-if: spd_leverage >= 5 and cannabis == "legalized"
+view-if: national_aspd == 1
+unavailable-subtitle: We don't have enough leverage. Also this is WIP... 
+on-arrival: aspd_leverage -= 10; chancellor_party = aspd_name; chancellor = "depends"
+go-to: ministry_assignment
+
+(if you can see the word "cannabis", this is not coded yet)
+
+@appoint_z_chan
+subtitle: We'd better hope having good relations to them.
+view-if: national_z == 1
+choose-if: z_leverage >= 5
+unavailable-subtitle: The catholics don't have much leverage here.
+on-arrival: z_leverage -= 10: chancellor_party = z_party_name
+
+- @marx_chance: The Center nominates Wilhelm Marx.
+- @bruning_chance: The Center nominates Heinrich Brüning.
+- @steger_chance: The Center nominates Adam Stegerwald.
+- @wirth_chance: Influence the Centrists to appoint Joseph Wirth.
+
+@wirth_chance
+choose-if: spd_leverage >= 3 and z_relation >= 67
+on-arrival: chancellor = "Wirth"; spd_leverage -= 3; z_leverage += 2
+unavailable-subtitle: We can't pull this off.
+
+@marx_chance
+view-if: year <= 1927 and not president == "Marx"
+on-arrival: chancellor = "Marx"
+go-to: ministry_assignment
+
+@bruning_chance
+view-if: (year > 1927 and not president == "Brüning") or president == "Marx"
+on-arrival: chancellor = "Brüning"
+go-to: ministry_assignment
+
+@steger_chance
+view-if: year > 1927 and president == "Brüning"
+on-arrival: chancellor = "Stegerwald"
+go-to: ministry_assignment
+
+
+@appoint_dvp_chan
+subtitle: We'd better hope having good relations to them.
+view-if: national_dvp == 1
+choose-if: dvp_leverage >= 5
+unavailable-subtitle: The DVP can't afford this.
+on-arrival: dvp_leverage -= 10: chancellor_party = "DVP"
+
+
+- @stressy_chance: The DVP nominates Gustav Stresemann.
+- @jarres_chance: The DVP nominates Karl Jarres.
+
+@stressy_chance
+view-if: dvp_leader == "Stresemann"
+on-arrival: chancellor = "Stresemann"
+go-to: ministry_assignment
+
+@jarres_chance
+view-if: not dvp_leader == "Stresemann"
+on-arrival: chancellor = "Jarres"
+go-to: ministry_assignment
