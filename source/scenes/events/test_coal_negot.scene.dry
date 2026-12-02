@@ -140,10 +140,10 @@ Q.kpd_coal_points += 50;
 if (!Q.mogged_by_ddp) {Q.dhp_coal_points -= 10; Q.z_coal_points -= 10; Q.dvp_coal_points -= 15;}} 
 
 if (Q.dbp_auto_drop == 1 && Q.national_dbp == 0) Q.dbp_auto_drop = 0; 
-if (Q.dbp_coal_points <= 60 && Q.national_dbp > 0) {Q.dbp_auto_drop = 1; Q.national_dbp = 0; Q.coalition_r = Q.coalition_r -= Q.dbp_r; Q.kpd_coal_points += 50; Qsapd_coal_points += 30; Q.uspd_coal_points += 10;}
+if (Q.dbp_coal_points <= 60 && Q.national_dbp > 0) {Q.dbp_auto_drop = 1; Q.national_dbp = 0; Q.coalition_r = Q.coalition_r -= Q.dbp_r; Q.kpd_coal_points += 50; Q.sapd_coal_points += 30; Q.uspd_coal_points += 10;}
 
 if (Q.dhp_auto_drop == 1 && Q.national_dhp == 0) Q.dhp_auto_drop = 0; 
-if (Q.dhp_coal_points <= 60 && Q.national_dhp > 0) {Q.dhp_auto_drop = 1; Q.national_dhp = 0; Q.coalition_r = Q.coalition_r -= Q.dhp_r; Q.kpd_coal_points += 50; Qsapd_coal_points += 30; Q.uspd_coal_points += 10;}
+if (Q.dhp_coal_points <= 60 && Q.national_dhp > 0) {Q.dhp_auto_drop = 1; Q.national_dhp = 0; Q.coalition_r = Q.coalition_r -= Q.dhp_r; Q.kpd_coal_points += 50; Q.sapd_coal_points += 30; Q.uspd_coal_points += 10;}
 
 if (Q.z_auto_drop == 1 && Q.national_z == 0) Q.z_auto_drop = 0;
 if (Q.z_coal_points <= 65 && Q.national_z > 0) {Q.z_auto_drop = 1; Q.national_z = 0; Q.coalition_r = Q.coalition_r -= Q.z_minus_bvp_r; 
@@ -152,52 +152,52 @@ if (!Q.mogged_by_z) {Q.dhp_coal_points -= 30; Q.ddp_coal_points -= 10; Q.dvp_coa
 
 if (Q.bvp_auto_drop == 1 && Q.national_bvp == 0) Q.bvp_auto_drop = 0;
 if (Q.bvp_coal_points <= 90 && Q.national_bvp > 0) {Q.bvp_auto_drop = 1; Q.national_bvp = 0; Q.coalition_r = Q.coalition_r -= Q.bvp_r;
-Q.kpd_coal_points += 150; Qsapd_coal_points += 120; Q.uspd_coal_points += 80;
+Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 80;
 if (!Q.mogged_by_bvp) {Q.dhp_coal_points -= 10; Q.dbp_coal_points -= 40;}} 
 
 if (Q.dvp_auto_drop == 1 && Q.national_dvp == 0) Q.dvp_auto_drop = 0;
 if (Q.dvp_coal_points <= 90 && Q.national_dvp > 0) {Q.dvp_auto_drop = 1; Q.national_dvp = 0; Q.coalition_r = Q.coalition_r -= Q.dvp_r;
-Q.kpd_coal_points += 150;  Qsapd_coal_points += 120; Q.uspd_coal_points += 80;
-if (!Q.mogged_by_dvp) {Q.kvp_coal_points -= 10; Q.wp_coal_points -= 15; Q.dnvp_coal_points -= 15 Q.bvp_coal_points -= 25;;}} 
+Q.kpd_coal_points += 150;  Q.sapd_coal_points += 120; Q.uspd_coal_points += 80;
+if (!Q.mogged_by_dvp) {Q.kvp_coal_points -= 10; Q.wp_coal_points -= 15; Q.dnvp_coal_points -= 15; Q.bvp_coal_points -= 25;}} 
 
 if (Q.vrp_auto_drop == 1 && Q.national_vrp == 0) Q.vrp_auto_drop = 0;
-if (Q.dvp_coal_points < 120 || Q.bouge_count < 6 && Q.national_vrp > 0) {Q.vrp_auto_drop = 1; Q.national_vrp = 0; Q.coalition_r = Q.coalition_r -= Q.vrp_r; Q.kpd_coal_points += 150; Qsapd_coal_points += 120; Q.uspd_coal_points += 90;}
+if ((Q.dvp_coal_points < 120 || Q.bouge_count < 6) && Q.national_vrp > 0) {Q.vrp_auto_drop = 1; Q.national_vrp = 0; Q.coalition_r = Q.coalition_r -= Q.vrp_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.other_auto_drop == 1 && Q.national_other == 0) Q.other_auto_drop = 0;
-if (Q.dvp_coal_points < 150 || Q.bouge_count < 6 && Q.national_other > 0) {Q.other_auto_drop = 1; Q.national_other = 0; Q.coalition_r = Q.coalition_r -= Q.true_other_r; Q.kpd_coal_points += 150; Qsapd_coal_points += 120; Q.uspd_coal_points += 90;}
+if (Q.dvp_coal_points < 150 || Q.bouge_count < 6 && Q.national_other > 0) {Q.other_auto_drop = 1; Q.national_other = 0; Q.coalition_r = Q.coalition_r -= Q.true_other_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.wp_auto_drop == 1 && Q.national_wp == 0) Q.wp_auto_drop = 0;
-if (Q.wp_coal_points <= 130 && Q.national_wp > 0) {Q.wp_auto_drop = 1; Q.national_wp = 0; Q.coalition_r = Q.coalition_r -= Q.wp_r; Q.kpd_coal_points += 150; Qsapd_coal_points += 120; Q.uspd_coal_points += 90;}
+if (Q.wp_coal_points <= 130 && Q.national_wp > 0) {Q.wp_auto_drop = 1; Q.national_wp = 0; Q.coalition_r = Q.coalition_r -= Q.wp_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.kvp_auto_drop == 1 && Q.national_kvp == 0) Q.kvp_auto_drop = 0;
-if (Q.kvp_coal_points <= 110 && Q.national_kvp > 0) {Q.kvp_auto_drop = 1; Q.national_kvp = 0; Q.coalition_r = Q.coalition_r -= Q.kvp_r; Q.kpd_coal_points += 150; Qsapd_coal_points += 120; Q.uspd_coal_points += 90;}
+if (Q.kvp_coal_points <= 110 && Q.national_kvp > 0) {Q.kvp_auto_drop = 1; Q.national_kvp = 0; Q.coalition_r = Q.coalition_r -= Q.kvp_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.csvd_auto_drop == 1 && Q.national_csvd == 0) Q.csvd_auto_drop = 0;
-if (Q.csvd_coal_points <= 110 && Q.national_csvd > 0) {Q.csvd_auto_drop = 1; Q.national_csvd = 0; Q.coalition_r = Q.coalition_r -= Q.csvd_r; Q.kpd_coal_points += 150; Qsapd_coal_points += 120; Q.uspd_coal_points += 90;}
+if (Q.csvd_coal_points <= 110 && Q.national_csvd > 0) {Q.csvd_auto_drop = 1; Q.national_csvd = 0; Q.coalition_r = Q.coalition_r -= Q.csvd_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.cnbl_auto_drop == 1 && Q.national_cnbl == 0) Q.cnbl_auto_drop = 0;
-if (Q.cnbl_coal_points <= 120 && Q.national_cnbl > 0) {Q.cnbl_auto_drop = 1; Q.national_cnbl = 0; Q.coalition_r = Q.coalition_r -= Q.cnbl_r; Q.kpd_coal_points += 150; Qsapd_coal_points += 120; Q.uspd_coal_points += 100;}
+if (Q.cnbl_coal_points <= 120 && Q.national_cnbl > 0) {Q.cnbl_auto_drop = 1; Q.national_cnbl = 0; Q.coalition_r = Q.coalition_r -= Q.cnbl_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 100;}
 
 if (Q.dnvp_auto_drop == 1 && Q.national_dnvp == 0) Q.dnvp_auto_drop = 0;
-if (Q.dnvp_coal_points <= 100 && Q.national_dnvp > 0) {Q.dnvp_auto_drop = 1; Q.national_dnvp = 0; Q.coalition_r = Q.coalition_r -= Q.dnvp_r; Q.kpd_coal_points += 150; Qsapd_coal_points += 120; Q.uspd_coal_points += 100;}
+if (Q.dnvp_coal_points <= 100 && Q.national_dnvp > 0) {Q.dnvp_auto_drop = 1; Q.national_dnvp = 0; Q.coalition_r = Q.coalition_r -= Q.dnvp_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 100;}
 
 if (Q.aspd_auto_drop == 1 && Q.national_aspd == 0) Q.aspd_auto_drop = 0;
-if (Q.aspd_coal_points <= 55 && Q.national_aspd > 0) {Q.aspd_auto_drop = 1; Q.national_aspd = 0; Q.coalition_r = Q.coalition_r -= Q.aspd_r Q.kpd_coal_points += 30;;
+if (Q.aspd_coal_points <= 55 && Q.national_aspd > 0) {Q.aspd_auto_drop = 1; Q.national_aspd = 0; Q.coalition_r = Q.coalition_r -= Q.aspd_r; Q.kpd_coal_points += 30;
 if (!Q.mogged_by_aspd) {Q.ddp_coal_points -= 10; Q.z_coal_points -= 10; Q.dvp_coal_points -= 5;}}
 
 if (Q.uspd_auto_drop == 1 && Q.national_uspd == 0) Q.uspd_auto_drop = 0;
 if (Q.uspd_coal_points <= 55 && Q.national_uspd > 0) {Q.uspd_auto_drop = 1; Q.national_uspd = 0; Q.coalition_r = Q.coalition_r -= Q.uspd_r;
-Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 100; Q.dvp_coal_points += 70; Q.bvp_coal_points += 80; Q.z_coal_points += 20; Q.ddp_coal_points += 20
+Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 100; Q.dvp_coal_points += 70; Q.bvp_coal_points += 80; Q.z_coal_points += 20; Q.ddp_coal_points += 20;
 if (!Q.mogged_by_uspd) {Q.kpd_coal_points -= 10;}}
 
 if (Q.sapd_auto_drop == 1 && Q.national_sapd == 0) Q.sapd_auto_drop = 0;
 if (Q.sapd_coal_points <= 55 && Q.national_sapd > 0) {Q.sapd_auto_drop = 1; Q.national_sapd = 0; Q.coalition_r = Q.coalition_r -= Q.sapd_r;
-Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 100; Q.dvp_coal_points += 100; Q.bvp_coal_points += 100; Q.z_coal_points += 30; Q.ddp_coal_points += 30
+Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 100; Q.dvp_coal_points += 100; Q.bvp_coal_points += 100; Q.z_coal_points += 30; Q.ddp_coal_points += 30;
 if (!Q.mogged_by_sapd) {Q.kpd_coal_points -= 15;}}
 
 if (Q.kpd_auto_drop == 1 && Q.national_kpd == 0) Q.kpd_auto_drop = 0;
 if (Q.kpd_coal_points <= 55 && Q.national_kpd > 0) {Q.kpd_auto_drop = 1; Q.national_kpd = 0; Q.coalition_r = Q.coalition_r -= Q.kpd_r; 
-Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 150; Q.dvp_coal_points += 150; Q.bvp_coal_points += 150; Q.z_coal_points += 60; Q.ddp_coal_points += 60
+Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 150; Q.dvp_coal_points += 150; Q.bvp_coal_points += 150; Q.z_coal_points += 60; Q.ddp_coal_points += 60;
 if (!Q.mogged_by_kpd) {Q.uspd_coal_points -= 10; Q.sapd_coal_points -= 20;}}
 
 !}
@@ -771,10 +771,10 @@ Q.kpd_coal_points += 50;
 if (!Q.mogged_by_ddp) {Q.dhp_coal_points -= 10; Q.z_coal_points -= 10; Q.dvp_coal_points -= 15;}} 
 
 if (Q.dbp_auto_drop == 1 && Q.national_dbp == 0) Q.dbp_auto_drop = 0; 
-if (Q.dbp_coal_points <= 60 && Q.national_dbp > 0) {Q.dbp_auto_drop = 1; Q.national_dbp = 0; Q.coalition_r = Q.coalition_r -= Q.dbp_r; Q.kpd_coal_points += 50; sapd_coal_points += 30; uspd_coal_points += 10;}
+if (Q.dbp_coal_points <= 60 && Q.national_dbp > 0) {Q.dbp_auto_drop = 1; Q.national_dbp = 0; Q.coalition_r = Q.coalition_r -= Q.dbp_r; Q.kpd_coal_points += 50; Q.sapd_coal_points += 30; Q.uspd_coal_points += 10;}
 
 if (Q.dhp_auto_drop == 1 && Q.national_dhp == 0) Q.dhp_auto_drop = 0; 
-if (Q.dhp_coal_points <= 60 && Q.national_dhp > 0) {Q.dhp_auto_drop = 1; Q.national_dhp = 0; Q.coalition_r = Q.coalition_r -= Q.dhp_r; Q.kpd_coal_points += 50; sapd_coal_points += 30; uspd_coal_points += 10;}
+if (Q.dhp_coal_points <= 60 && Q.national_dhp > 0) {Q.dhp_auto_drop = 1; Q.national_dhp = 0; Q.coalition_r = Q.coalition_r -= Q.dhp_r; Q.kpd_coal_points += 50; Q.sapd_coal_points += 30; Q.uspd_coal_points += 10;}
 
 if (Q.z_auto_drop == 1 && Q.national_z == 0) Q.z_auto_drop = 0;
 if (Q.z_coal_points <= 65 && Q.national_z > 0) {Q.z_auto_drop = 1; Q.national_z = 0; Q.coalition_r = Q.coalition_r -= Q.z_minus_bvp_r; 
@@ -783,53 +783,54 @@ if (!Q.mogged_by_z) {Q.dhp_coal_points -= 30; Q.ddp_coal_points -= 10; Q.dvp_coa
 
 if (Q.bvp_auto_drop == 1 && Q.national_bvp == 0) Q.bvp_auto_drop = 0;
 if (Q.bvp_coal_points <= 90 && Q.national_bvp > 0) {Q.bvp_auto_drop = 1; Q.national_bvp = 0; Q.coalition_r = Q.coalition_r -= Q.bvp_r;
-Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 80;
+Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 80;
 if (!Q.mogged_by_bvp) {Q.dhp_coal_points -= 10; Q.dbp_coal_points -= 40;}} 
 
 if (Q.dvp_auto_drop == 1 && Q.national_dvp == 0) Q.dvp_auto_drop = 0;
 if (Q.dvp_coal_points <= 90 && Q.national_dvp > 0) {Q.dvp_auto_drop = 1; Q.national_dvp = 0; Q.coalition_r = Q.coalition_r -= Q.dvp_r;
-Q.kpd_coal_points += 150;  sapd_coal_points += 120; uspd_coal_points += 80;
-if (!Q.mogged_by_dvp) {Q.kvp_coal_points -= 10; Q.wp_coal_points -= 15; Q.dnvp_coal_points -= 15 Q.bvp_coal_points -= 25;;}} 
+Q.kpd_coal_points += 150;  Q.sapd_coal_points += 120; Q.uspd_coal_points += 80;
+if (!Q.mogged_by_dvp) {Q.kvp_coal_points -= 10; Q.wp_coal_points -= 15; Q.dnvp_coal_points -= 15; Q.bvp_coal_points -= 25;}} 
 
 if (Q.vrp_auto_drop == 1 && Q.national_vrp == 0) Q.vrp_auto_drop = 0;
-if (Q.dvp_coal_points < 120 || Q.bouge_count < 6 && Q.national_vrp > 0) {Q.vrp_auto_drop = 1; Q.national_vrp = 0; Q.coalition_r = Q.coalition_r -= Q.vrp_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+if ((Q.dvp_coal_points < 120 || Q.bouge_count < 6) && Q.national_vrp > 0) {Q.vrp_auto_drop = 1; Q.national_vrp = 0; Q.coalition_r = Q.coalition_r -= Q.vrp_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.other_auto_drop == 1 && Q.national_other == 0) Q.other_auto_drop = 0;
-if (Q.dvp_coal_points < 150 || Q.bouge_count < 6 && Q.national_other > 0) {Q.other_auto_drop = 1; Q.national_other = 0; Q.coalition_r = Q.coalition_r -= Q.true_other_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+if (Q.dvp_coal_points < 150 || Q.bouge_count < 6 && Q.national_other > 0) {Q.other_auto_drop = 1; Q.national_other = 0; Q.coalition_r = Q.coalition_r -= Q.true_other_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.wp_auto_drop == 1 && Q.national_wp == 0) Q.wp_auto_drop = 0;
-if (Q.wp_coal_points <= 130 && Q.national_wp > 0) {Q.wp_auto_drop = 1; Q.national_wp = 0; Q.coalition_r = Q.coalition_r -= Q.wp_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+if (Q.wp_coal_points <= 130 && Q.national_wp > 0) {Q.wp_auto_drop = 1; Q.national_wp = 0; Q.coalition_r = Q.coalition_r -= Q.wp_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.kvp_auto_drop == 1 && Q.national_kvp == 0) Q.kvp_auto_drop = 0;
-if (Q.kvp_coal_points <= 110 && Q.national_kvp > 0) {Q.kvp_auto_drop = 1; Q.national_kvp = 0; Q.coalition_r = Q.coalition_r -= Q.kvp_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+if (Q.kvp_coal_points <= 110 && Q.national_kvp > 0) {Q.kvp_auto_drop = 1; Q.national_kvp = 0; Q.coalition_r = Q.coalition_r -= Q.kvp_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.csvd_auto_drop == 1 && Q.national_csvd == 0) Q.csvd_auto_drop = 0;
-if (Q.csvd_coal_points <= 110 && Q.national_csvd > 0) {Q.csvd_auto_drop = 1; Q.national_csvd = 0; Q.coalition_r = Q.coalition_r -= Q.csvd_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90;}
+if (Q.csvd_coal_points <= 110 && Q.national_csvd > 0) {Q.csvd_auto_drop = 1; Q.national_csvd = 0; Q.coalition_r = Q.coalition_r -= Q.csvd_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.cnbl_auto_drop == 1 && Q.national_cnbl == 0) Q.cnbl_auto_drop = 0;
-if (Q.cnbl_coal_points <= 120 && Q.national_cnbl > 0) {Q.cnbl_auto_drop = 1; Q.national_cnbl = 0; Q.coalition_r = Q.coalition_r -= Q.cnbl_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 100;}
+if (Q.cnbl_coal_points <= 120 && Q.national_cnbl > 0) {Q.cnbl_auto_drop = 1; Q.national_cnbl = 0; Q.coalition_r = Q.coalition_r -= Q.cnbl_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 100;}
 
 if (Q.dnvp_auto_drop == 1 && Q.national_dnvp == 0) Q.dnvp_auto_drop = 0;
-if (Q.dnvp_coal_points <= 100 && Q.national_dnvp > 0) {Q.dnvp_auto_drop = 1; Q.national_dnvp = 0; Q.coalition_r = Q.coalition_r -= Q.dnvp_r; Q.kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 100;}
+if (Q.dnvp_coal_points <= 100 && Q.national_dnvp > 0) {Q.dnvp_auto_drop = 1; Q.national_dnvp = 0; Q.coalition_r = Q.coalition_r -= Q.dnvp_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 100;}
 
 if (Q.aspd_auto_drop == 1 && Q.national_aspd == 0) Q.aspd_auto_drop = 0;
-if (Q.aspd_coal_points <= 55 && Q.national_aspd > 0) {Q.aspd_auto_drop = 1; Q.national_aspd = 0; Q.coalition_r = Q.coalition_r -= Q.aspd_r Q.kpd_coal_points += 30;;
+if (Q.aspd_coal_points <= 55 && Q.national_aspd > 0) {Q.aspd_auto_drop = 1; Q.national_aspd = 0; Q.coalition_r = Q.coalition_r -= Q.aspd_r; Q.kpd_coal_points += 30;
 if (!Q.mogged_by_aspd) {Q.ddp_coal_points -= 10; Q.z_coal_points -= 10; Q.dvp_coal_points -= 5;}}
 
 if (Q.uspd_auto_drop == 1 && Q.national_uspd == 0) Q.uspd_auto_drop = 0;
 if (Q.uspd_coal_points <= 55 && Q.national_uspd > 0) {Q.uspd_auto_drop = 1; Q.national_uspd = 0; Q.coalition_r = Q.coalition_r -= Q.uspd_r;
-Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 100; Q.dvp_coal_points += 70; Q.bvp_coal_points += 80; Q.z_coal_points += 20; Q.ddp_coal_points += 20
+Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 100; Q.dvp_coal_points += 70; Q.bvp_coal_points += 80; Q.z_coal_points += 20; Q.ddp_coal_points += 20;
 if (!Q.mogged_by_uspd) {Q.kpd_coal_points -= 10;}}
 
 if (Q.sapd_auto_drop == 1 && Q.national_sapd == 0) Q.sapd_auto_drop = 0;
 if (Q.sapd_coal_points <= 55 && Q.national_sapd > 0) {Q.sapd_auto_drop = 1; Q.national_sapd = 0; Q.coalition_r = Q.coalition_r -= Q.sapd_r;
-Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 100; Q.dvp_coal_points += 100; Q.bvp_coal_points += 100; Q.z_coal_points += 30; Q.ddp_coal_points += 30
+Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 100; Q.dvp_coal_points += 100; Q.bvp_coal_points += 100; Q.z_coal_points += 30; Q.ddp_coal_points += 30;
 if (!Q.mogged_by_sapd) {Q.kpd_coal_points -= 15;}}
 
 if (Q.kpd_auto_drop == 1 && Q.national_kpd == 0) Q.kpd_auto_drop = 0;
 if (Q.kpd_coal_points <= 55 && Q.national_kpd > 0) {Q.kpd_auto_drop = 1; Q.national_kpd = 0; Q.coalition_r = Q.coalition_r -= Q.kpd_r; 
-Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 150; Q.dvp_coal_points += 150; Q.bvp_coal_points += 150; Q.z_coal_points += 60; Q.ddp_coal_points += 60
+Q.dnvp_coal_points += 150; Q.kvp_coal_points += 150; Q.cnbl_coal_points += 150; Q.wp_coal_points += 150; Q.dvp_coal_points += 150; Q.bvp_coal_points += 150; Q.z_coal_points += 60; Q.ddp_coal_points += 60;
 if (!Q.mogged_by_kpd) {Q.uspd_coal_points -= 10; Q.sapd_coal_points -= 20;}}
+
 
 if (Q.coalition_r >= 50) {
 
