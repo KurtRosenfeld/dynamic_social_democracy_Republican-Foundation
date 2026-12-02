@@ -164,7 +164,7 @@ if (Q.vrp_auto_drop == 1 && Q.national_vrp == 0) Q.vrp_auto_drop = 0;
 if ((Q.dvp_coal_points < 120 || Q.bouge_count < 6) && Q.national_vrp > 0) {Q.vrp_auto_drop = 1; Q.national_vrp = 0; Q.coalition_r = Q.coalition_r -= Q.vrp_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.other_auto_drop == 1 && Q.national_other == 0) Q.other_auto_drop = 0;
-if (Q.dvp_coal_points < 150 || Q.bouge_count < 6 && Q.national_other > 0) {Q.other_auto_drop = 1; Q.national_other = 0; Q.coalition_r = Q.coalition_r -= Q.true_other_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
+if ((Q.dvp_coal_points < 150 || Q.bouge_count < 6) && Q.national_other > 0) {Q.other_auto_drop = 1; Q.national_other = 0; Q.coalition_r = Q.coalition_r -= Q.true_other_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.wp_auto_drop == 1 && Q.national_wp == 0) Q.wp_auto_drop = 0;
 if (Q.wp_coal_points <= 130 && Q.national_wp > 0) {Q.wp_auto_drop = 1; Q.national_wp = 0; Q.coalition_r = Q.coalition_r -= Q.wp_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
@@ -796,7 +796,7 @@ if (Q.vrp_auto_drop == 1 && Q.national_vrp == 0) Q.vrp_auto_drop = 0;
 if ((Q.dvp_coal_points < 120 || Q.bouge_count < 6) && Q.national_vrp > 0) {Q.vrp_auto_drop = 1; Q.national_vrp = 0; Q.coalition_r = Q.coalition_r -= Q.vrp_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.other_auto_drop == 1 && Q.national_other == 0) Q.other_auto_drop = 0;
-if (Q.dvp_coal_points < 150 || Q.bouge_count < 6 && Q.national_other > 0) {Q.other_auto_drop = 1; Q.national_other = 0; Q.coalition_r = Q.coalition_r -= Q.true_other_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
+if ((Q.dvp_coal_points < 150 || Q.bouge_count < 6) && Q.national_other > 0) {Q.other_auto_drop = 1; Q.national_other = 0; Q.coalition_r = Q.coalition_r -= Q.true_other_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
 
 if (Q.wp_auto_drop == 1 && Q.national_wp == 0) Q.wp_auto_drop = 0;
 if (Q.wp_coal_points <= 130 && Q.national_wp > 0) {Q.wp_auto_drop = 1; Q.national_wp = 0; Q.coalition_r = Q.coalition_r -= Q.wp_r; Q.kpd_coal_points += 150; Q.sapd_coal_points += 120; Q.uspd_coal_points += 90;}
@@ -887,7 +887,7 @@ That would be a [+ disp_ngov +] Coalition ([+ coalition_r +]%)
 
 
 @who_will_be_the_chancellor_bourgeois
-view-if: national_kpd == 0 or bouge_count >= 1
+view-if: coalition_r >= 50 and bouge_count >= 1
 on-arrival: {!
 if (bouge_count > 2 && Q.national_uspd == 1) Q.national_uspd = 2;
 if (Q.national_sapd > 0) Q.national_sapd = 2; if (Q.national_kpd > 0)  Q.national_kpd = 2;
