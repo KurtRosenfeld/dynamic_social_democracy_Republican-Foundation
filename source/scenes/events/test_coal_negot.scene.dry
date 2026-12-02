@@ -873,7 +873,7 @@ if (Q.national_kpd == 1 && Q.national_z == 0 && Q.national_ddp == 0) {
 [? if dvp_auto_drop = 1: The DVP has left the coalition talks. ?][? if bvp_auto_drop = 1: The BVP has left the coalition talks. ?][? if wp_auto_drop = 1: The WP has left the coalition talks. ?][? if vrp_auto_drop = 1: The VRP has left the coalition talks. ?][? if other_auto_drop = 1: The Others have left the coalition talks. ?]
 [? if kvp_auto_drop = 1: The KVP has left the coalition talks. ?][? if csvd_auto_drop = 1: The CSVD has left the coalition talks. ?][? if cnbl_auto_drop = 1: The CNBL has left the coalition talks. ?][? if dnvp_auto_drop = 1: The DNVP has left the coalition talks. ?]
 
-That would be a [+ disp_ngo +] Coalition ([+ coalition_r +]%)
+That would be a [+ disp_ngov +] Coalition ([+ coalition_r +]%)
 
 [? coalition_r >= 50: There is a majority! ?][? coalition_r < 50: No. This arrangement is not suitable. ?]
 
