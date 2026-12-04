@@ -921,7 +921,7 @@ if (Q.national_cnbl == 1) Q.cnbl_leverage += Q.cnbl_r;
 
 
 
-Q.total_bourgeois_leverage = Q.z_leverage + Q.dvp_leverage + Q.ddp_leverage + Q.dbp_leverage + Q.bvp_leverage + Q.wp_leverage + Q.kvp_leverage + Q.csvd_leverage + Q.cnbl_leverage + Q.dnvp_leverage;
+Q.total_bourgeois_leverage = (Q.z_leverage + Q.dvp_leverage + Q.ddp_leverage + Q.dbp_leverage + Q.bvp_leverage + Q.wp_leverage + Q.kvp_leverage + Q.csvd_leverage + Q.cnbl_leverage + Q.dnvp_leverage);
 
              !}
 
