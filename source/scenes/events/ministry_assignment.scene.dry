@@ -163,7 +163,7 @@ Justice: [+ justice_minister +] ([+ justice_minister_party +])
 
 Economic: [+ economic_minister +] ([+ economic_minister_party +])
 
-Labour: [+ labour_minister +] ([+ labour_minister_party +])
+Labour: [+ labor_minister +] ([+ labor_minister_party +])
 
 Agriculture: [+ agriculture_minister +] ([+ agriculture_minister_party +])
 
