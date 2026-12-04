@@ -10,7 +10,7 @@ view-if: cheatvisor_hidden == 0
 
 The Cheatvisor is just a tool to make testing the mod easier, nothing special
 
-- @bufff
+- @sandbox
 - @make_nsfb
 - @kill_nsfb
 - @stuulll
@@ -19,18 +19,11 @@ The Cheatvisor is just a tool to make testing the mod easier, nothing special
 - @new_chancellor
 - @new_president
 - @scene_testing_shortcuts
-- @assemble_reichsrat
-- @party_assembly
-- @give_absurd_other
 - @media_shit
 - @hide
 - @root: Return to main
 
 
-@bufff
-title: Little Cheat
-subtitle: It has gotten so hard to test this stuff
-on-arrival: rural_spd += 10; catholics_spd += 9; new_middle_spd += 2
 
 @scene_testing_shortcuts
 title: Scene Testing shortcuts
@@ -149,361 +142,7 @@ on-arrival: cheatvisor_hidden = 1
 
 
 
-@assemble_reichsrat
-title: Reichsrat (Test)
-on-arrival: {!
 
-// Initialize Reichsrat seat counts
-Q.kpd_r_reichsrat = 0;
-Q.left_r_reichsrat = 0;
-Q.socdem_r_reichsrat = 0;
-Q.spd_r_reichsrat = 0;
-Q.popular_front_r_reichsrat = 0;
-Q.weimar_r_reichsrat = 0;
-Q.soc_lib_r_reichsrat = 0;
-Q.soc_christ_r_reichsrat = 0;
-Q.grand_r_reichsrat = 0;
-Q.bourgeois_r_reichsrat = 0;
-Q.bourgeois_right_r_reichsrat = 0;
-Q.nsdap_r_reichsrat = 0;
-Q.bvp_r_reichsrat = 0;
-Q.anti_bvp_r_reichsrat = 0;
-
-// Prussia (26 seats) - 13 from the central government, 13 from local ones (but a few had roughly always the same arrangement)
-if (Q.in_left_coalition_prussia) Q.left_r_reichsrat = (Q.left_r_reichsrat + 16);
-if (Q.in_socdem_coalition_prussia) Q.socdem_r_reichsrat = (Q.socdem_r_reichsrat + 16);
-if (Q.prussia_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 16);
-if (Q.prussia_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 16);
-if (Q.prussia_gov == "Grand") Q.grand_r_reichsrat = (Q.grand_r_reichsrat + 16);
-if (Q.prussia_gov == "Popular-Front") Q.popular_front_r_reichsrat = (Q.popular_front_r_reichsrat + 16);
-if (Q.prussia_gov == "Social-Catholic") Q.soc_christ_r_reichsrat = (Q.soc_christ_r_reichsrat + 16);
-if (Q.prussia_gov == "Right") Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 16);
-if (Q.prussia_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 16);
-
-// Berlin
-if (Q.kpd_relation >= 55) Q.left_r_reichsrat = (Q.left_r_reichsrat + 1);
-if (Q.kpd_relation < 55)  Q.grand_r_reichsrat = (Q.grand_r_reichsrat + 1);
-
-// East Prussia
-if (Q.dnvp_votes >= 16) Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 1);
-if (Q.dnvp_votes < 16 && Q.dnvp_votes >= 7)  Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
-if (Q.dnvp_votes < 7 && Q.spd_votes >= 60) Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
-
-// Deaply Catholic Provinces
-if (Q.prussia_gov == "Social-Catholic") Q.soc_christ_r_reichsrat = (Q.soc_christ_r_reichsrat + 3);
-if (!Q.prussia_gov == "Social-Catholic" && Q.z_relation < 55) Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 3);
-if (!Q.prussia_gov == "Social-Catholic" && Q.z_relation >= 55) Q.soc_christ_r_reichsrat = (Q.soc_christ_r_reichsrat + 3);
-
-// Prussian Saxony
-if (Q.spd_votes >= 40) Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
-if (Q.spd_votes < 40 && Q.spd_votes >= 35 && Q.kpd_relation >= 55) Q.left_r_reichsrat = (Q.left_r_reichsrat + 1);
-if (Q.spd_votes < 40 && Q.dvp_relation >= 40) Q.grand_r_reichsrat = (Q.grand_r_reichsrat + 1);
-if (Q.spd_votes < 40 && Q.dvp_relation < 40 && Q.kpd_relation < 55) Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
-
-// others
-if (Q.nsdap_votes < 15) Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 4);
-if (Q.nsdap_votes >= 15 && Q.nsdap_votes < 30) Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 4);
-if (Q.nsdap_votes >= 30) Q.nsdap_r_reichsrat = (Q.nsdap_r_reichsrat + 4);
-
-
-// Bavaria (11 seats)
-if (Q.bavaria_gov == "Right") Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 11);
-if (Q.bavaria_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 11);
-if (Q.bavaria_gov == "BVP") Q.bvp_r_reichsrat = (Q.bvp_r_reichsrat + 11);
-if (Q.bavaria_gov == "Anti-BVP") Q.anti_bvp_r_reichsrat = (Q.anti_bvp_r_reichsrat + 11);
-if (Q.bavaria_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 11);
-if (Q.bavaria_gov == "Left") Q.left_r_reichsrat = (Q.left_r_reichsrat + 11);
-
-// Saxony (7 seats)
-if (Q.saxony_gov == "Left") Q.left_r_reichsrat = (Q.left_r_reichsrat + 7);
-if (Q.saxony_gov == "Social-Democratic") Q.socdem_r_reichsrat = (Q.socdem_r_reichsrat + 7);
-if (Q.saxony_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 7);
-if (Q.saxony_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 7);
-if (Q.saxony_gov == "Social-Liberal") Q.soc_lib_r_reichsrat = (Q.soc_lib_r_reichsrat + 7);
-if (Q.saxony_gov == "Grand") Q.grand_r_reichsrat = (Q.grand_r_reichsrat + 7);
-if (Q.saxony_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 7);
-if (Q.saxony_gov == "Right") Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 7);
-
-// Württemberg (4 seats)
-if (Q.wurttemberg_gov == "Left") Q.left_r_reichsrat = (Q.left_r_reichsrat + 4);
-if (Q.wurttemberg_gov == "Social-Democratic") Q.socdem_r_reichsrat = (Q.socdem_r_reichsrat + 4);
-if (Q.wurttemberg_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 4);
-if (Q.wurttemberg_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 4);
-if (Q.wurttemberg_gov == "Social-Catholic") Q.soc_christ_r_reichsrat = (Q.soc_christ_r_reichsrat + 4);
-if (Q.wurttemberg_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 4);
-if (Q.wurttemberg_gov == "Right") Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 4);
-
-// Baden (3 seats)
-if (Q.baden_gov == "Left") Q.left_r_reichsrat = (Q.left_r_reichsrat + 3);
-if (Q.baden_gov == "Social-Democratic") Q.socdem_r_reichsrat = (Q.socdem_r_reichsrat + 3);
-if (Q.baden_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 3);
-if (Q.baden_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 3);
-if (Q.baden_gov == "Social-Catholic") Q.soc_christ_r_reichsrat = (Q.soc_christ_r_reichsrat + 3);
-if (Q.baden_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 3);
-if (Q.baden_gov == "Right") Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 3);
-
-// Thuringia (2 seats)
-if (Q.thuringia_gov == "Left") Q.left_r_reichsrat = (Q.left_r_reichsrat + 2);
-if (Q.thuringia_gov == "Social-Democratic") Q.socdem_r_reichsrat = (Q.socdem_r_reichsrat + 2);
-if (Q.thuringia_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 2);
-if (Q.thuringia_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 2);
-if (Q.thuringia_gov == "Social-Liberal") Q.soc_lib_r_reichsrat = (Q.soc_lib_r_reichsrat + 2);
-if (Q.thuringia_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 2);
-if (Q.thuringia_gov == "Right") Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 2);
-
-// Hesse (2 seats)
-if (Q.hesse_gov == "Left") Q.left_r_reichsrat = (Q.left_r_reichsrat + 2);
-if (Q.hesse_gov == "Social-Democratic") Q.socdem_r_reichsrat = (Q.socdem_r_reichsrat + 2);
-if (Q.hesse_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 2);
-if (Q.hesse_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 2);
-if (Q.hesse_gov == "Social-Catholic") Q.soc_christ_r_reichsrat = (Q.soc_christ_r_reichsrat + 2);
-if (Q.hesse_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 2);
-if (Q.hesse_gov == "Right") Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 2);
-
-// Hamburg (2 seats)
-if (Q.hamburg_gov == "KPD") Q.kpd_r_reichsrat = (Q.kpd_r_reichsrat + 2);
-if (Q.hamburg_gov == "Social-Democratic") Q.socdem_r_reichsrat = (Q.socdem_r_reichsrat + 2);
-if (Q.hamburg_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 2);
-if (Q.hamburg_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 2);
-if (Q.hamburg_gov == "Grand") Q.grand_r_reichsrat = (Q.grand_r_reichsrat + 2);
-if (Q.hamburg_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 2);
-
-// Bremen (1 seat)
-if (Q.bremen_gov == "Left") Q.left_r_reichsrat = (Q.left_r_reichsrat + 1);
-if (Q.bremen_gov == "Social-Democratic") Q.socdem_r_reichsrat = (Q.socdem_r_reichsrat + 1);
-if (Q.bremen_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
-if (Q.bremen_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 1);
-if (Q.bremen_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
-
-// Anhalt
-if (Q.anhalt_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
-if (Q.anhalt_gov == "Social-Liberal") Q.soc_lib_r_reichsrat = (Q.soc_lib_r_reichsrat + 1);
-if (Q.anhalt_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 1);
-if (Q.anhalt_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
-
-// Brunswick
-if (Q.brunswick_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
-if (Q.brunswick_gov == "Social-Liberal") Q.soc_lib_r_reichsrat = (Q.soc_lib_r_reichsrat + 1);
-if (Q.brunswick_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 1);
-if (Q.brunswick_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
-
-// Lippe
-if (Q.lippe_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
-if (Q.lippe_gov == "Social-Liberal") Q.soc_lib_r_reichsrat = (Q.soc_lib_r_reichsrat + 1);
-if (Q.lippe_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 1);
-if (Q.lippe_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
-
-// Lübeck
-if (Q.luebekc_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
-if (Q.luebekc_gov == "Social-Liberal") Q.soc_lib_r_reichsrat = (Q.soc_lib_r_reichsrat + 1);
-if (Q.luebekc_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 1);
-if (Q.luebekc_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
-
-// Mecklenburg-Schwerin
-if (Q.meck_schwe_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
-if (Q.meck_schwe_gov == "Social-Liberal") Q.soc_lib_r_reichsrat = (Q.soc_lib_r_reichsrat + 1);
-if (Q.meck_schwe_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 1);
-if (Q.meck_schwe_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
-
-// Mecklenburg-Strelitz
-if (Q.meck_stre_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
-if (Q.meck_stre_gov == "Social-Liberal") Q.soc_lib_r_reichsrat = (Q.soc_lib_r_reichsrat + 1);
-if (Q.meck_stre_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 1);
-if (Q.meck_stre_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
-
-// Oldenburg
-if (Q.oldenburg_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
-if (Q.oldenburg_gov == "Social-Liberal") Q.soc_lib_r_reichsrat = (Q.soc_lib_r_reichsrat + 1);
-if (Q.oldenburg_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 1);
-if (Q.oldenburg_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
-
-// Schaumburg-Lippe
-if (Q.schaum_lippe_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
-if (Q.schaum_lippe_gov == "Social-Liberal") Q.soc_lib_r_reichsrat = (Q.soc_lib_r_reichsrat + 1);
-if (Q.schaum_lippe_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 1);
-if (Q.schaum_lippe_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
-
-// Waldeck
-if (Q.waldeck_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
-if (Q.waldeck_gov == "Social-Liberal") Q.soc_lib_r_reichsrat = (Q.soc_lib_r_reichsrat + 1);
-if (Q.waldeck_gov == "Popular-Front") Q.popular_front_r_reichsrat = (Q.popular_front_r_reichsrat + 1);
-if (Q.waldeck_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
-if (Q.waldeck_gov == "Right") Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 1);
-
-
-
-
-// Calculate total Reichsrat seats
-Q.total_reichsrat_seats = Q.kpd_r_reichsrat + Q.left_r_reichsrat + Q.socdem_r_reichsrat + 
-                          Q.spd_r_reichsrat + Q.popular_front_r_reichsrat + Q.weimar_r_reichsrat + 
-                          Q.soc_lib_r_reichsrat + Q.soc_christ_r_reichsrat + Q.grand_r_reichsrat + 
-                          Q.bourgeois_r_reichsrat + Q.bourgeois_right_r_reichsrat + Q.nsdap_r_reichsrat + 
-                          Q.bvp_r_reichsrat + Q.anti_bvp_r_reichsrat;
-
-// Coalition totals (for reference)
-Q.left_coalition_reichsrat = Q.left_r_reichsrat + Q.kpd_r_reichsrat;
-Q.socdem_coalition_reichsrat = Q.socdem_r_reichsrat + Q.spd_r_reichsrat;
-Q.weimar_coalition_reichsrat = Q.weimar_r_reichsrat;
-Q.grand_coalition_reichsrat = Q.grand_r_reichsrat;
-Q.popular_front_coalition_reichsrat = Q.popular_front_r_reichsrat;
-Q.bourgeois_coalition_reichsrat = Q.bourgeois_r_reichsrat + Q.bvp_r_reichsrat;
-Q.right_coalition_reichsrat = Q.bourgeois_right_r_reichsrat + Q.nsdap_r_reichsrat;
-
-!}
-on-display: {!
-// Prepare data for visualization
-data = [];
-
-if (Q.kpd_r_reichsrat > 0) {
-    data.push({
-        "id": "kpd",
-        "legend": "KPD",
-        "name": "KPD",
-        "seats": Q.kpd_r_reichsrat,
-    });
-}
-
-if (Q.left_r_reichsrat > 0) {
-    data.push({
-        "id": "pcf",
-        "legend": "Left",
-        "name": "Left",
-        "seats": Q.left_r_reichsrat,
-    });
-}
-
-if (Q.socdem_r_reichsrat > 0) {
-    data.push({
-        "id": "socdem",
-        "legend": "Socdem",
-        "name": "Socdem",
-        "seats": Q.socdem_r_reichsrat,
-    });
-}
-
-if (Q.spd_r_reichsrat > 0) {
-    data.push({
-        "id": "spd",
-        "legend": "SPD",
-        "name": "SPD",
-        "seats": Q.spd_r_reichsrat,
-    });
-}
-
-if (Q.popular_front_r_reichsrat > 0) {
-    data.push({
-        "id": "popfront",
-        "legend": "Popular Front",
-        "name": "Popular Front",
-        "seats": Q.popular_front_r_reichsrat,
-    });
-}
-
-if (Q.weimar_r_reichsrat > 0) {
-    data.push({
-        "id": "weimar",
-        "legend": "Weimar Coalition",
-        "name": "Weimar Coalition",
-        "seats": Q.weimar_r_reichsrat,
-    });
-}
-
-if (Q.soc_lib_r_reichsrat > 0) {
-    data.push({
-        "id": "soclib",
-        "legend": "Social-Liberal",
-        "name": "Social-Liberal",
-        "seats": Q.soc_lib_r_reichsrat,
-    });
-}
-
-if (Q.soc_christ_r_reichsrat > 0) {
-    data.push({
-        "id": "socsath",
-        "legend": "Social-Christian",
-        "name": "Social-Christian",
-        "seats": Q.soc_christ_r_reichsrat,
-    });
-}
-
-if (Q.anti_bvp_r_reichsrat > 0) {
-    data.push({
-        "id": "notbvp",
-        "legend": "Anti-BVP",
-        "name": "Anti-BVP",
-        "seats": Q.anti_bvp_r_reichsrat,
-    });
-}
-
-if (Q.grand_r_reichsrat > 0) {
-    data.push({
-        "id": "grand",
-        "legend": "Grand Coalition",
-        "name": "Grand Coalition",
-        "seats": Q.grand_r_reichsrat,
-    });
-}
-
-if (Q.bourgeois_r_reichsrat > 0) {
-    data.push({
-        "id": "other",
-        "legend": "Bourgeois",
-        "name": "Bourgeois",
-        "seats": Q.bourgeois_r_reichsrat,
-    });
-}
-
-if (Q.bvp_r_reichsrat > 0) {
-    data.push({
-        "id": "bvp",
-        "legend": "BVP",
-        "name": "BVP",
-        "seats": Q.bvp_r_reichsrat,
-    });
-}
-
-if (Q.bourgeois_right_r_reichsrat > 0) {
-    data.push({
-        "id": "bourgeois_right",
-        "legend": "Right",
-        "name": "Right",
-        "seats": Q.bourgeois_right_r_reichsrat,
-    });
-}
-
-if (Q.nsdap_r_reichsrat > 0) {
-    data.push({
-        "id": "nsdap",
-        "legend": "NSDAP",
-        "name": "NSDAP",
-        "seats": Q.nsdap_r_reichsrat,
-    });
-}
-
-// Visualization setup
-if (window && d3) {
-    var width = 500;
-    var height = 500;
-    var screenWidth = document.getElementById('content').offsetWidth;
-    if (screenWidth < width - 50) {
-        width = screenWidth - 50;
-        height = width;
-        document.getElementById("reichsrat_viz").style.height = screenWidth/2 + "px";
-    }
-    var parliament = d3.parliament();
-    parliament.width(width).height(height).innerRadiusCoef(0.4);
-    parliament.enter.fromCenter(true).smallToBig(true);
-    parliament.exit.toCenter(false).bigToSmall(true);
-    d3.select("#reichsrat_viz").datum(data).call(parliament);
-}
-!}
-
-{!<svg id="reichsrat_viz" style="width: 500px; height: 250px;"> </svg>!}
-
-
-@give_absurd_other
-title: give absurd support to others
-on-arrival: rural_other += 7; new_middle_other += 7; old_middle_other += 8; catholics_other += 6; workers_other += 4
 
 @media_shit
 title: Media Shit
@@ -532,223 +171,80 @@ title: Increase Liberal
 on-arrival: liberal_media += 3
 
 
+@sandbox
+title: Kinda Sandbox*ish, I guess
 
-@party_assembly
-title: Show hypothetical Parteitag
-on-arrival: {!
+- @vote_share: Increase Vote Shares
+- @change_seats: Change Seats
+- @relation_boss: Boost relations
 
-Q.parteitag_seats = 415; 
+@relation_boss
 
-Q.neorev_spd_r = 0.5; Q.socpat_strength = 1; Q.socpat_spd_r = 0.5;
-
-Q.left_pas = 0;
-Q.center_pas = 0;
-Q.labor_pas = 0;
-Q.reformist_pas = 0;
-Q.neorev_pas = 0;
-Q.socpat_pas = 0;
-Q.other_pas = 0;
-Q.non_inscrit_pas = 0;
+- @kpd_rel: KPD
+- @ddp_rel: DDP
+- @dvp_rel: DVP
+- @bvp_rel: BVP
+- @z_rel: Z
+- @dnvp_rel: DNVP
 
 
-Q.left_pas = (Q.left_strength + Q.left_spd_r)*((100-Q.left_dissent)/100);
-Q.center_pas = (Q.center_strength + Q.center_spd_r)*((100-Q.center_dissent)/100);
-Q.labor_pas = (Q.labor_strength + Q.labor_spd_r)*((100-Q.labor_dissent)/100);
-Q.reformist_pas = (Q.reformist_strength + Q.reformist_spd_r)*((100-Q.reformist_dissent)/100);
-Q.neorev_pas = (Q.neorev_strength + Q.neorev_spd_r)*((100-Q.neorev_dissent)/100);
-Q.socpat_pas = (Q.socpat_strength + Q.socpat_spd_r)*((100-Q.socpat_dissent)/100);
+@kpd_rel
+on-arrival: kpd_relation += 55
 
-Q.other_pas = 2;
-if (Q.neorevisionism == 0) Q.other_pas += Q.neorev_pas;
-if (Q.social_patriot == 0) Q.other_pas += Q.socpat_pas;
+@ddp_rel
+on-arrival: ddp_relation += 55
 
-Q.non_inscrit_pas = 4;
-if (Q.left_pas < 5) Q.non_inscrit_pas += 1;
-if (Q.labor_pas < 6) Q.non_inscrit_pas += 3;
-if (Q.center_pas < 10) Q.non_inscrit_pas += 1.5;
-if (Q.reformist_pas < 8) Q.non_inscrit_pas += 1;
-if (Q.left_split) Q.non_inscrit_pas += 0.5;
-if (Q.centrists_resign) Q.non_inscrit_pas += 0.5;
-if (Q.unions_independent ) Q.non_inscrit_pas += 0.5;
-if (Q.reformists_resigned ) Q.non_inscrit_pas += 0.5;
+@dvp_rel
+on-arrival: dvp_relation += 55
 
-Q.left_pas_r = Q.left_pas;
-Q.center_pas_r = Q.center_pas;
-Q.labor_pas_r = Q.labor_pas;
-Q.reformist_pas_r = Q.reformist_pas;
-Q.neorev_pas_r = Q.neorev_pas;
-Q.socpat_pas_r = Q.socpat_pas;
-Q.other_pas_r = Q.other_pas;
-Q.non_inscrit_pas_r = Q.non_inscrit_pas;
+@bvp_rel
+on-arrival: bvp_relation += 55
+
+@z_rel
+on-arrival: z_relation += 55
+
+@dnvp_rel
+on-arrival: dnvp_relation += 35
 
 
-function allocateSeats(percentages, totalSeats = 415) {
-    const exactSeats = {};
-    const flooredSeats = {};
-    const remainders = [];
+@change_seats
 
-    let totalFlooredSeats = 0;
-    for (const party in percentages) {
-        const exact = (percentages[party] * totalSeats) / 100;
-        const floored = Math.floor(exact);
-        const remainder = exact - floored;
+- @dnvp_z: Turn DNVP into Z and BVP
+- @dvp_dhp: Turn DVP into DHP
+- @ddp_dbp: Turn DDP into DBP
 
-        exactSeats[party] = exact;
-        flooredSeats[party] = floored;
-        totalFlooredSeats += floored;
+@dnvp_z
+on-arrival: dnvp_r -= 5; z_r += 5
 
-        remainders.push({ party, remainder });
-    }
+@dvp_dhp
+on-arrival: dvp_r -= 4; dhp_r += 4
 
-    const seatsToDistribute = totalSeats - totalFlooredSeats;
-    remainders.sort((a, b) => b.remainder - a.remainder);
+@ddp_dbp
+on-arrival: ddp_r -= 3; dbp += 3
 
-    for (let i = 0; i < seatsToDistribute; i++) {
-        flooredSeats[remainders[i].party]++;
-    }
 
-    return flooredSeats;
-}
+@vote_share
 
-const inputPercentages = {
-    left_pas_r: Q.left_pas_r,
-    center_pas_r: Q.center_pas_r,
-    labor_pas_r: Q.labor_pas_r,
-    reformist_pas_r: Q.reformist_pas_r,
-    neorev_pas_r: Q.neorev_pas_r,
-    socpat_pas_r: Q.socpat_pas_r,
-    other_pas_r: Q.other_pas_r,
-    non_inscrit_pas_r: Q.non_inscrit_pas_r
-};
+- @spd_prol: SPD workers
+- @spd_bour: SPD others
+- @z_prol: Z workers
 
-const allocatedSeats = allocateSeats(inputPercentages);
 
-for (const party in allocatedSeats) {
-    Q[party] = parseFloat(((allocatedSeats[party] * 100) / 415).toFixed(1));
-}
+@spd_prol
+on-arrival: workers_spd += 9; unemployed_spd += 9
 
-!}
-on-display: {!
-// Calculate seats using your allocation function
-const inputPercentages = {
-    left_pas_r: Q.left_pas_r,
-    center_pas_r: Q.center_pas_r,
-    labor_pas_r: Q.labor_pas_r,
-    reformist_pas_r: Q.reformist_pas_r,
-    neorev_pas_r: Q.neorev_pas_r,
-    socpat_pas_r: Q.socpat_pas_r,
-    other_pas_r: Q.other_pas_r,
-    non_inscrit_pas_r: Q.non_inscrit_pas_r
-};
 
-// Build the data array directly
-var data = [];
+@spd_bour
+on-arrival: rural_spd += 8; new_middle_spd += 8; old_middle_spd += 8; catholics_spd += 8
 
-if (Q.left_pas_r > 0) {
-    data.push({
-        "id": "left_pas",
-        "legend": "Left",
-        "name": "Left",
-        "seats": Math.round(Q.left_pas_r * 4.15)
-    });
-}
 
-if (Q.center_pas_r > 0) {
-    data.push({
-        "id": "center_pas",
-        "legend": "Center",
-        "name": "Center",
-        "seats": Math.round(Q.center_pas_r * 4.15)
-    });
-}
+@z_prol
+on-arrival: workers_z += 9; unemployed_z += 9
 
-if (Q.non_inscrit_pas_r > 0) {
-    data.push({
-        "id": "non_inscrit_pas",
-        "legend": "NI",
-        "name": "NI",
-        "seats": Math.round(Q.non_inscrit_pas_r * 4.15)
-    });
-}
 
-if (Q.labor_pas_r > 0) {
-    data.push({
-        "id": "labor_pas",
-        "legend": "Labor",
-        "name": "Labor",
-        "seats": Math.round(Q.labor_pas_r * 4.15)
-    });
-}
 
-if (Q.reformist_pas_r > 0) {
-    data.push({
-        "id": "reformist_pas",
-        "legend": "Reformist",
-        "name": "Reformist",
-        "seats": Math.round(Q.reformist_pas_r * 4.15)
-    });
-}
 
-if (Q.other_pas_r > 0) {
-    data.push({
-        "id": "other_pas",
-        "legend": "Other",
-        "name": "Other",
-        "seats": Math.round(Q.other_pas_r * 4.15)
-    });
-}
 
-if (Q.neorev_pas_r > 0) {
-    data.push({
-        "id": "neorev_pas",
-        "legend": "Neorevison",
-        "name": "Neo",
-        "seats": Math.round(Q.neorev_pas_r * 4.15)
-    });
-}
-
-if (Q.socpat_pas_r > 0) {
-    data.push({
-        "id": "socpat_pas",
-        "legend": "Patriot",
-        "name": "Patriot",
-        "seats": Math.round(Q.socpat_pas_r * 4.15)
-    });
-}
-
-// Render the parliament chart
-if (window && d3 && data.length > 0) {
-    // Clear previous chart
-    var container = document.getElementById('kiel_parteitag');
-    if (container) {
-        while (container.firstChild) {
-            container.removeChild(container.firstChild);
-        }
-        
-        var width = 500;
-        var height = 250;
-        var screenWidth = document.getElementById('content').offsetWidth;
-        if (screenWidth < width - 50) {
-            width = screenWidth - 50;
-            height = width / 2;
-        }
-        
-        var svg = d3.select(container)
-            .append('svg')
-            .attr('width', width)
-            .attr('height', height);
-        
-        var parliament = d3.parliament();
-        parliament.width(width).height(height).innerRadiusCoef(0.4);
-        parliament.enter.fromCenter(true).smallToBig(true);
-        parliament.exit.toCenter(false).bigToSmall(true);
-        
-        svg.datum(data).call(parliament);
-    }
-}
-!}
-
-<svg id="kiel_parteitag" style="width: 500px; height: 250px;"> </svg>
 
 
 
