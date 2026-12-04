@@ -897,8 +897,8 @@ if (Q.national_dbp == 1) Q.dbp_leverage += Q.dbp_r;
 if (Q.national_z == 1) { Q.z_leverage += Q.z_minus_bvp_r;
 if (Q.national_dhp == 2) Q.z_leverage += Q.dhp_r;
 if (Q.national_ddp == 2) Q.z_leverage += Q.ddp_r;
-if (Q.national_dbp == 2) Q.z_leverage += Q.dbp_r
-if (Q.national_csvd == 2) Q.z_leverage += Q.csvd_r;;
+if (Q.national_dbp == 2) Q.z_leverage += Q.dbp_r;
+if (Q.national_csvd == 2) Q.z_leverage += Q.csvd_r;
 if (Q.national_aspd == 2) Q.z_leverage += Q.aspd_r;
 if (Q.mogged_by_z == 1) Q.z_leverage += 5;}
 
