@@ -67,14 +67,14 @@ if (Q.national_kvp == 1 && Q.kvp_leverage >= 1) {
 
 
 if (Q.national_csvd == 1 && Q.csvd_leverage >= 1) {
-      Q.labour_minister_party = "CSVD"; Q.labour_minister = "Hennes"; Q.csvd_leverage -= 5;
+      Q.labor_minister_party = "CSVD"; Q.labor_minister = "Hennes"; Q.csvd_leverage -= 5;
 } else if (Q.national_spd == 1 && Q.spd_leverage >= 4) {
-      Q.labour_minister_party = "SPD"; Q.labour_minister = "Wissel"; Q.spd_leverage -= 5;
+      Q.labor_minister_party = "SPD"; Q.labor_minister = "Wissel"; Q.spd_leverage -= 5;
 } else if (Q.national_aspd == 1 && Q.aspd_leverage >= 1) {
-      Q.labour_minister_party = "ASPD"; Q.labour_minister = "Elsner"; Q.aspd_leverage -= 5;
+      Q.labor_minister_party = "ASPD"; Q.labor_minister = "Elsner"; Q.aspd_leverage -= 5;
 } else if (Q.national_z == 1 && Q.z_leverage >= 1) {
-      Q.labour_minister_party = "Z"; Q.labour_minister = "Brauns"; Q.z_leverage -= 5;
-} else {Q.labour_minister_party = "I"; Q.labour_minister = "Herr Eppstein";}
+      Q.labor_minister_party = "Z"; Q.labor_minister = "Brauns"; Q.z_leverage -= 5;
+} else {Q.labor_minister_party = "I"; Q.labor_minister = "Herr Eppstein";}
 
 
 if (Q.national_dvp == 1 && Q.dvp_leverage >= 1 && !Q.stresemann_dead) {
