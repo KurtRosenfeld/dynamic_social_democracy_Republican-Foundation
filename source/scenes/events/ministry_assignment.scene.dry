@@ -14,7 +14,7 @@ if (Q.year < 1928) {Q.reichswehr_minister_party = "DDP"; Q.reichswehr_minister =
 } else {Q.reichswehr_minister_party = "I"; Q.reichswehr_minister = "Groener";}
 
 
-if (Q.national_dbp == 1 && Q.dbp_leverage >= 1) { Q.agriculture_minister_party = dbp_name; Q.agriculture_minister = "Fehr"; Q.dbp_leverage -= 5;
+if (Q.national_dbp == 1 && Q.dbp_leverage >= 1) { Q.agriculture_minister_party = Q.dbp_name; Q.agriculture_minister = "Fehr"; Q.dbp_leverage -= 5;
 } else if (national_cnbl == 1 && Q.cnbl_leverage >= 1) {
       Q.agriculture_minister_party = "CNBL"; Q.agriculture_minister = "Schiele"; Q.cnbl_leverage -= 5;
 } else if (national_kvp == 1 && Q.kvp_leverage >= 1) {
