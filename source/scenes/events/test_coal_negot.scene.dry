@@ -868,7 +868,7 @@ if (Q.national_kpd == 1 && Q.national_z == 0 && Q.national_ddp == 0) {
 
 
 
-if (bouge_count > 2 && Q.national_uspd == 1) Q.national_uspd = 2;
+if (Q.bouge_count > 2 && Q.national_uspd == 1) Q.national_uspd = 2;
 if (Q.national_sapd > 0) Q.national_sapd = 2; if (Q.national_kpd > 0)  Q.national_kpd = 2;
 
 if (Q.aspd_r < 1) Q.national_aspd = 2;
