@@ -389,7 +389,7 @@ if (Q.chancellor_party == "I") Q.chancellor_colour = Q.i_colour;
 if (Q.chancellor_party == "DVFP") Q.chancellor_colour = '#3D3D3D';
 if (Q.chancellor_party == "DNEF") Q.chancellor_colour = Q.i_colour; // who cares anyway
 
-if (Q.interior_minister_party == "SPD") Q.inmi_colour = Q.spd_colour;
+if (Q.interior_minister_party == "SPD") Q.inmi_colour = Q.spd_colour; // I did nothing wrong
 if (Q.interior_minister_party == "KPD") Q.inmi_colour = Q.kpd_colour;
 if (Q.interior_minister_party == "SAPD") Q.inmi_colour = Q.sapd_colour;
 if (Q.interior_minister_party == "SB") Q.inmi_colour = Q.sb_colour;
