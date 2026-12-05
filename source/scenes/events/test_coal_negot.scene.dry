@@ -1042,6 +1042,7 @@ on-arrival: z_leverage -= 10; chancellor_party = z_party_name
 choose-if: spd_leverage >= 3 and z_relation >= 67
 on-arrival: chancellor = "Wirth"; spd_leverage -= 3; z_leverage += 2
 unavailable-subtitle: We can't pull this off.
+go-to: ministry_assignment
 
 @marx_chance
 view-if: year <= 1927 and not president == "Marx"
