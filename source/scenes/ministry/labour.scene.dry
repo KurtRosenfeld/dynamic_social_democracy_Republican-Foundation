@@ -1,0 +1,43 @@
+title: Labour Ministry
+subtitle: <span style="color: [+ lami_colour +];">**[+ labor_minister_party +]**</span>
+new-page: true
+is-special: true
+
+= Labour Ministry
+
+- @wissel_lami: Rudolf Wissel (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @brauns_lami: Heinrich Brauns (<span style="color: [+ z_colour +];">**[+ z_party_name +]**</span>)
+- @elsner_lami: Georg Elsner (<span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span>)
+- @hennes_lami: Friedrich Wilhelm Hennes (CSVD)
+
+
+@wissel_lami
+view-if: wissel_in == "SPD"
+choose-if: spd_leverage >= 5
+on-arrival: z_leverage += 5 if labor_minister_party = z_party_name; aspd_leverage += 5 if labor_minister_party = aspd_name; csvd_leverage += 5 if labor_minister_party = "CSVD"; spd_leverage -= 5; labor_minister_party = "SPD"; labor_minister = "Wissel"
+
+@brauns_lami
+view-if: national_z == 1
+on-arrival: spd_leverage += 5 if labor_minister_party = "SPD"; aspd_leverage += 5 if labor_minister_party = aspd_name; csvd_leverage += 5 if labor_minister_party = "CSVD"; spd_leverage -= 5; z_leverage -= 5; labor_minister_party = z_party_name; labor_minister = "Brauns"
+
+@elsner_lami
+view-if: national_aspd == 1
+on-arrival: z_leverage += 5 if labor_minister_party = z_party_name; spd_leverage += 5 if labor_minister_party = "SPD"; csvd_leverage += 5 if labor_minister_party = "CSVD"; spd_leverage -= 5; aspd_leverage -= 5; labor_minister_party = aspd_name; labor_minister = "Elsner"
+
+@hennes_lam
+view-if: national_csvd == 1
+on-arrival: z_leverage += 5 if labor_minister_party = z_party_name; aspd_leverage += 5 if labor_minister_party = aspd_name; spd_leverage += 5 if labor_minister_party = "SPD"; spd_leverage -= 5; csvd_leverage -= 5; labor_minister_party = "CSVD"; labor_minister = "Hennes"
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
