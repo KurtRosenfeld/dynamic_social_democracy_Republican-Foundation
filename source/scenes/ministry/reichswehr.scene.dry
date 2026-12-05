@@ -21,4 +21,4 @@ on-arrival: spd_leverage += 15 if reichswehr_minister_party == "SPD"; ddp_levera
   
 @groener_remi
 view-if: year >= 1928
-on-arrival:on-arrival: spd_leverage += 15 if reichswehr_minister_party == "SPD"; reichswehr_minister_party = "I"; reichswehr_minister = "Groener"
+on-arrival: spd_leverage += 15 if reichswehr_minister_party == "SPD"; reichswehr_minister_party = "I"; reichswehr_minister = "Groener"
