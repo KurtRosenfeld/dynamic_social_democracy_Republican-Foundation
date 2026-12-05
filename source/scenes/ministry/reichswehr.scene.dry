@@ -1,0 +1,24 @@
+title: Reichswehr Ministry
+subtitle: <span style="color: [+ remi_colour +];">**[+ reichswehr_minister_party +]**</span>
+new-page: true
+is-special: true
+
+= Labour Ministry
+
+- @leber_remi: Julius Leber (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @gessler_remi: Otto Gessler (<span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>)
+- @groener_remi: Wilhelm Groener (I)
+
+
+@leber_remi
+view-if: leber_in == "SPD"
+choose-if: spd_leverage >= 15
+on-arrival: ddp_leverage += 5 if reichswehr_minister_party = ddp_name; spd_leverage -= 15; reichswehr_minister_party = "SPD"; reichswehr_minister = "Leber"
+
+@gessler_remi
+view-if: year < 1928
+on-arrival: on-arrival: spd_leverage += 15 if reichswehr_minister_party == "SPD"; ddp_leverage -= 5 if national_ddp == 1; reichswehr_minister_party = "DDP"; reichswehr_minister = "Gessler"
+  
+@groener_remi
+view-if: year >= 1928
+on-arrival:on-arrival: spd_leverage += 15 if reichswehr_minister_party == "SPD"; reichswehr_minister_party = "I"; reichswehr_minister = "Groener"
