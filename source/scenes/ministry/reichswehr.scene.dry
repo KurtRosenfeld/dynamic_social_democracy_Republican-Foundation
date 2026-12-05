@@ -13,11 +13,11 @@ is-special: true
 @leber_remi
 view-if: leber_in == "SPD"
 choose-if: spd_leverage >= 15
-on-arrival: ddp_leverage += 5 if reichswehr_minister_party = ddp_name; spd_leverage -= 15; reichswehr_minister_party = "SPD"; reichswehr_minister = "Leber"
+on-arrival: ddp_leverage += 5 if reichswehr_minister_party == ddp_name; spd_leverage -= 15; reichswehr_minister_party = "SPD"; reichswehr_minister = "Leber"
 
 @gessler_remi
 view-if: year < 1928
-on-arrival: on-arrival: spd_leverage += 15 if reichswehr_minister_party == "SPD"; ddp_leverage -= 5 if national_ddp == 1; reichswehr_minister_party = "DDP"; reichswehr_minister = "Gessler"
+on-arrival: spd_leverage += 15 if reichswehr_minister_party == "SPD"; ddp_leverage -= 5 if national_ddp == 1; reichswehr_minister_party = "DDP"; reichswehr_minister = "Gessler"
   
 @groener_remi
 view-if: year >= 1928
