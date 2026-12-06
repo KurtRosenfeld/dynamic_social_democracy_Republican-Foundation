@@ -1,0 +1,34 @@
+title: Transport Ministry
+subtitle: <span style="color: [+ trmi_colour +];">**[+ transport_minister_party +]**</span>
+new-page: true
+is-special: true
+
+= Transport Ministry
+
+- @schmidt_trmi: Robert Schmidt (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @guerard_trmi: Theodor von Guérard (<span style="color: [+ z_colour +];">**[+ z_party_name +]**</span>)
+- @oeser_trmi: Rudolf Oeser (<span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>)
+- @schatzel_trmi: Georg Schätzel (<span style="color: [+ bvp_colour +];">**BVP**</span>)
+- @groener_trmi: Wilhelm Groener (**I**)
+
+
+@schmidt_trmi
+choose-if: spd_leverage >= 10
+on-arrival: z_leverage += 5 if transport_minister_party == z_party_name; ddp_leverage += 5 if transport_minister_party == ddp_name; bvp_leverage += 5 if transport_minister_party == "BVP"; spd_leverage -= 10; transport_minister_party = "SPD"; postal_minister = "Schmidt"
+unavailable-subtitle: We do not have enough leverage.
+
+@guerard_trmi
+view-if: national_z == 1
+on-arrival: spd_leverage += 10 if transport_minister_party == "SPD"; ddp_leverage += 5 if transport_minister_party == ddp_name; bvp_leverage += 5 if transport_minister_party == "BVP"; z_leverage -= 5; transport_minister_party = "Z"; transport_minister = "von Guérard"
+
+
+@oeser_trmi
+view-if: national_ddp == 1
+on-arrival: spd_leverage += 10 if transport_minister_party == "SPD"; z_leverage += 5 if transport_minister_party == z_party_name; bvp_leverage += 5 if transport_minister_party == "BVP"; ddp_leverage -= 5; transport_minister_party = "DDP"; transport_minister = "Oeser"
+
+@schatzel_trmi
+view-if: national_bvp == 1
+on-arrival: spd_leverage += 10 if transport_minister_party == "SPD"; z_leverage += 5 if transport_minister_party == z_party_name; ddp_leverage += 5 if transport_minister_party == ddp_name; bvp_leverage -= 5; transport_minister_party = "BVP"; transport_minister = "Schätzel"
+
+@groener_trmi
+on-arrival: spd_leverage += 10 if transport_minister_party == "SPD"; z_leverage += 5 if transport_minister_party == z_party_name; ddp_leverage += 5 if transport_minister_party == ddp_name; bvp_leverage += 5 if transport_minister_party == "BVP" transport_minister_party = "I"; transport_minister = "Groener"
