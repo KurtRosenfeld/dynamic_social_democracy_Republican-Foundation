@@ -23,7 +23,7 @@ on-arrival: spd_leverage += 10 if postal_minister_party == "SPD"; ddp_leverage +
 
 @oeser_pomi
 view-if: national_ddp == 1
-on-arrival: spd_leverage += 10 if postal_minister_party == "SPD"; z_leverage += 5 if postal_minister_party == z_party_name; bvp_leverage += 5 if postal_minister_party == "BVP"; z_leverage -= 5; postal_minister_party = "DDP"; postal_minister = "Oeser"
+on-arrival: spd_leverage += 10 if postal_minister_party == "SPD"; z_leverage += 5 if postal_minister_party == z_party_name; bvp_leverage += 5 if postal_minister_party == "BVP"; ddp_leverage -= 5; postal_minister_party = "DDP"; postal_minister = "Oeser"
 
 
 @schatzel_pomi
