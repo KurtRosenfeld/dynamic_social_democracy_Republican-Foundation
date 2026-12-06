@@ -1,0 +1,43 @@
+title: Postal Ministry
+subtitle: <span style="color: [+ pomi_colour +];">**[+ postal_minister_party +]**</span>
+new-page: true
+is-special: true
+
+= Postal Ministry
+
+- @schmidt_pomi: Robert Schmidt (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @hofle_pomi: Anton Höfle (<span style="color: [+ z_colour +];">**[+ z_party_name +]**</span>)
+- @oeser_pomi: Rudolf Oeser (<span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>)
+- @schatzel_pomi: Georg Schätzel (<span style="color: [+ bvp_colour +];">**BVP**</span>)
+
+
+@schmidt_pomi
+choose-if: spd_leverage >= 10
+on-arrival: z_leverage += 5 if postal_minister_party == z_party_name; ddp_leverage += 5 if postal_minister_party == ddp_name; bvp_leverage += 5 if postal_minister_party == "BVP"; spd_leverage -= 10; postal_minister_party = "SPD"; postal_minister = "Schmidt"
+unavailable-subtitle: We do not have enough leverage.
+
+@hofle_pomi
+view-if: national_z == 1
+on-arrival: spd_leverage += 10 if postal_minister_party == "SPD"; ddp_leverage += 5 if postal_minister_party == ddp_name; bvp_leverage += 5 if postal_minister_party == "BVP"; z_leverage -= 5; postal_minister_party = "Z"; postal_minister = "Höfle"
+
+
+@oeser_pomi
+view-if: national_ddp == 1
+on-arrival: spd_leverage += 10 if postal_minister_party == "SPD"; z_leverage += 5 if postal_minister_party == z_party_name; bvp_leverage += 5 if postal_minister_party == "BVP"; z_leverage -= 5; postal_minister_party = "DDP"; postal_minister = "Oeser"
+
+
+@schatzel_pomi
+view-if: national_dbp == 1
+on-arrival: spd_leverage += 10 if postal_minister_party == "SPD"; ddp_leverage += 5 if postal_minister_party == ddp_name; z_leverage += 5 if postal_minister_party == z_party_name; bvp_leverage -= 5; postal_minister_party = "BVP"; postal_minister = "Schätzel"
+
+
+
+
+
+
+
+
+
+
+
+  
