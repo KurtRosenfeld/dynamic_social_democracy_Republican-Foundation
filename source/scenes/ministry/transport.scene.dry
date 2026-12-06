@@ -31,4 +31,4 @@ view-if: national_bvp == 1
 on-arrival: spd_leverage += 10 if transport_minister_party == "SPD"; z_leverage += 5 if transport_minister_party == z_party_name; ddp_leverage += 5 if transport_minister_party == ddp_name; bvp_leverage -= 5; transport_minister_party = "BVP"; transport_minister = "Schätzel"
 
 @groener_trmi
-on-arrival: spd_leverage += 10 if transport_minister_party == "SPD"; z_leverage += 5 if transport_minister_party == z_party_name; ddp_leverage += 5 if transport_minister_party == ddp_name; bvp_leverage += 5 if transport_minister_party == "BVP" transport_minister_party = "I"; transport_minister = "Groener"
+on-arrival: spd_leverage += 10 if transport_minister_party == "SPD"; z_leverage += 5 if transport_minister_party == z_party_name; ddp_leverage += 5 if transport_minister_party == ddp_name; bvp_leverage += 5 if transport_minister_party == "BVP"; transport_minister_party = "I"; transport_minister = "Groener"
