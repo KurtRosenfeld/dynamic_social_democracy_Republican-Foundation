@@ -1,0 +1,70 @@
+title: Economic Ministry
+subtitle: <span style="color: [+ ecmi_colour +];">**[+ economic_minister_party +]**</span>
+new-page: true
+is-special: true
+
+= Economic Ministry
+
+- @schmidt_ecmi: Robert Schmidt (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @tarnow_ecmi: Fritz Tarnow (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @hilferding_ecmi: Rudolf Hilferding (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @sender_ecmi: Toni Sender (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @hilferding_ecmi: Rudolf Hilferding (<span style="color: [+ uspd_colour +];">**USPD**</span>)
+- @sender_ecmi: Toni Sender (<span style="color: [+ sapd_colour +];">**SAPD**</span>)
+- @ddp_ecmi: Trendlenberg (<span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>)
+- @dvp_ecmi: Julius Curtius (<span style="color: [+ dvp_colour +];">**DVP**</span>)
+- @wp_ecmi: Viktor Bredt (<span style="color: [+ spd_colour +];">**WP**</span>)
+- @dnvp_ecmi: Neuhaus (<span style="color: [+ dnvp_colour +];">**DNVP**</span>)
+  
+
+@schmidt_ecmi
+choose-if: spd_leverage >= 10
+on-arrival: uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 10; economic_minister_party = "SPD"; economic_minister = "Schmidt"
+unavailable-subtitle: We do not have enough leverage.
+
+@schmidt_ecmi
+view-if: tarnow_in == "SPD"
+choose-if: spd_leverage >= 10
+on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 10; economic_minister_party = "SPD"; economic_minister = "Tarnow"
+unavailable-subtitle: We do not have enough leverage.
+
+@hilferding_ecmi
+view-if: hilferding_in == "SPD"
+choose-if: spd_leverage >= 10
+on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 10; economic_minister_party = "SPD"; economic_minister = "Hilferding"
+unavailable-subtitle: We do not have enough leverage.
+
+@sender_ecmi
+view-if: sender_in == "SPD"
+choose-if: spd_leverage >= 15
+on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 15; economic_minister_party = "SPD"; economic_minister = "Sender"
+unavailable-subtitle: We do not have enough leverage.
+  
+@hilferding_ecmi
+view-if: hilferding_in == "USPD"
+choose-if: uspd_leverage >= 5
+on-arrival: spd_leverage += 10 if economic_minister_party == "SPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 5; economic_minister_party = "USPD"; economic_minister = "Hilferding"
+unavailable-subtitle: We do not have enough leverage.
+
+@sender_ecmi
+view-if: sender_in == "SAPD"
+choose-if: sapd_leverage >= 5
+on-arrival: spd_leverage += 10 if economic_minister_party == "SPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 5; economic_minister_party = "SAPD"; economic_minister = "Sender"
+unavailable-subtitle: We do not have enough leverage.
+
+  
+@ddp_ecmi
+view-if: national_ddp == 1
+on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; spd_leverage += 10 if economic_minister_party == "SPD"; spd_leverage += 5 if economic_minister == "Sender"; wp_leverage += 5 if economic_minister_party == "WP"; z_leverage += 5 if economic_minister_party == z_party_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; ddp_leverage -= 5; economic_minister_party = "DDP"; economic_minister = "Trendlenberg"
+
+@dvp_ecmi
+view-if: national_dvp == 1
+on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; spd_leverage += 10 if economic_minister_party == "SPD"; spd_leverage += 5 if economic_minister == "Sender"; wp_leverage += 5 if economic_minister_party == "WP"; z_leverage += 5 if economic_minister_party == z_party_name; ddp_leverage += 5 if economic_minister_party == ddp_name; dnvp_leverage += 5 if economic_minister_party == "DNVP"; dvp_leverage -= 5; economic_minister_party = "DVP"; economic_minister = "Curtius"
+
+@dnvp_ecmi
+view-if: national_dnvp == 1
+on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; spd_leverage += 10 if economic_minister_party == "SPD"; spd_leverage += 5 if economic_minister == "Sender"; wp_leverage += 5 if economic_minister_party == "WP"; z_leverage += 5 if economic_minister_party == z_party_name; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage -= 5; economic_minister_party = "DNVP"; economic_minister = "Neuhaus"
+  
+@wp_ecmi
+view-if: national_wp == 1
+on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; spd_leverage += 10 if economic_minister_party == "SPD"; spd_leverage += 5 if economic_minister == "Sender"; dvp_leverage += 5 if economic_minister_party == "DVP"; z_leverage += 5 if economic_minister_party == z_party_name; ddp_leverage += 5 if economic_minister_party == ddp_name; dnvp_leverage += 5 if economic_minister_party == "DNVP"; wp_leverage -= 5; economic_minister_party = "WP"; economic_minister = "Ladendorff"
