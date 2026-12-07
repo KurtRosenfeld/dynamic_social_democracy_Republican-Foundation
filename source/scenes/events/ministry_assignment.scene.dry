@@ -46,7 +46,7 @@ if (Q.national_wp == 1 && Q.wp_leverage >= 1) {
       Q.justice_minister_party = "Z"; Q.justice_minister = "von Guérad"; Q.z_leverage -= 5;
 } else if (Q.national_dvp == 1 && Q.dvp_leverage >= 1) {
       Q.justice_minister_party = "DVP"; Q.justice_minister = "Heinze"; Q.dvp_leverage -= 5;
-} else if (Q.national_spd == 1 && Q.spd_leverage >= 1) {
+} else if (Q.national_spd == 1 && Q.spd_leverage >= 8) {
       Q.justice_minister_party = "SPD"; Q.justice_minister = "Radbruch"; Q.spd_leverage -= 10;
 } else { Q.justice_minister_party = "I"; Q.justice_minister = "Joel"; }
 
