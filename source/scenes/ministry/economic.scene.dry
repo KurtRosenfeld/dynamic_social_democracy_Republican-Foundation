@@ -22,7 +22,7 @@ choose-if: spd_leverage >= 10
 on-arrival: uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 10; economic_minister_party = "SPD"; economic_minister = "Schmidt"
 unavailable-subtitle: We do not have enough leverage.
 
-@schmidt_ecmi
+@tarnow_ecmi
 view-if: tarnow_in == "SPD"
 choose-if: spd_leverage >= 10
 on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 10; economic_minister_party = "SPD"; economic_minister = "Tarnow"
