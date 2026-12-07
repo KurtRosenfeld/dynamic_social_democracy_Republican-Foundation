@@ -3,6 +3,7 @@ subtitle: Our partners won't call a Reichsexekution on Bavaria.
 tags: event
 is-card: true
 priority: 1
+max-visits: 1
 on-arrival: workers_kpd += 2; rural_dvfp += 2; left_dissent += 7; labor_dissent += 5; center_dissent += 3; reformist_dissent += 2
 face-image: img/Freiberg_Bloodbath.jpg
 view-if: freiberg_bloodbath_seen == 1 and spd_in_government and ((month >= 11 and year == 1923) or (year == 1924 and month <= 6))
