@@ -1,0 +1,41 @@
+title: Justice Ministry
+subtitle: <span style="color: [+ jumi_colour +];">**[+ justice_minister_party +]**</span>
+new-page: true
+is-special: true
+
+= Justice Ministry
+
+- @spd_jumi: Gustav Radbruch (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @z_jumi: Theodor von Guérard (<span style="color: [+ z_colour +];">**[+ z_party_name +]**</span>)
+- @ddp_jumi: Erich Koch-Weser (<span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>)
+- @dvp_jumi: Rudolf Heinze (<span style="color: [+ dvp_colour +];">**DVP**</span>)
+- @bvp_jumi: Erich Emminger (<span style="color: [+ bvp_colour +];">**BVP**</span>)
+- @wp_jumi: Viktor Bredt (<span style="color: [+ spd_colour +];">**WP**</span>)
+
+  
+
+@spd_jumi
+view-if: radbruch_in == "SPD"
+choose-if: spd_leverage >= 10
+on-arrival: z_leverage += 5 if justice_minister_party == z_party_name; wp_leverage += 5 if justice_minister_party == "WP"; ddp_leverage += 5 if justice_minister_party == ddp_name; dvp_leverage += 5 if justice_minister_party == "DVP"; bvp_leverage += 5 if justice_minister_party == "BVP"; spd_leverage -= 10; justice_minister_party = "SPD"; justice_minister = "Radbruch"
+unavailable-subtitle: We do not have enough leverage.
+
+@z_jumi
+view-if: national_z == 1
+on-arrival: spd_leverage += 10 if justice_minister_party == "SPD"; wp_leverage += 5 if justice_minister_party == "WP"; ddp_leverage += 5 if justice_minister_party == ddp_name; dvp_leverage += 5 if justice_minister_party == "DVP"; bvp_leverage += 5 if justice_minister_party == "BVP"; z_leverage -= 5; justice_minister_party = "Z"; justice_minister = "von Guérard"
+
+@ddp_jumi
+view-if: national_ddp == 1
+on-arrival: spd_leverage += 10 if justice_minister_party == "SPD"; wp_leverage += 5 if justice_minister_party == "WP"; z_leverage += 5 if justice_minister_party == z_party_name; dvp_leverage += 5 if justice_minister_party == "DVP"; bvp_leverage += 5 if justice_minister_party == "BVP"; ddp_leverage -= 5; justice_minister_party = "DDP"; justice_minister = "Koch-Weser"
+
+@dvp_jumi
+view-if: national_dvp == 1
+on-arrival: spd_leverage += 10 if justice_minister_party == "SPD"; wp_leverage += 5 if justice_minister_party == "WP"; ddp_leverage += 5 if justice_minister_party == ddp_name; z_leverage += 5 if justice_minister_party == z_party_name; bvp_leverage += 5 if justice_minister_party == "BVP"; dvp_leverage -= 5; justice_minister_party = "DVP"; justice_minister = "Heinze"
+
+@bvp_jumi
+view-if: national_bvp == 1
+on-arrival: spd_leverage += 10 if justice_minister_party == "SPD"; wp_leverage += 5 if justice_minister_party == "WP"; ddp_leverage += 5 if justice_minister_party == ddp_name; dvp_leverage += 5 if justice_minister_party == "DVP"; z_leverage += 5 if justice_minister_party == z_party_name; bvp_leverage -= 5; justice_minister_party = "BVP"; justice_minister = "Emminger"
+  
+@wp_jumi
+view-if: national_wp == 1
+on-arrival: spd_leverage += 10 if justice_minister_party == "SPD"; dvp_leverage += 5 if justice_minister_party == "DVP"; ddp_leverage += 5 if justice_minister_party == ddp_name; z_leverage += 5 if justice_minister_party == z_party_name; bvp_leverage += 5 if justice_minister_party == "BVP"; dvp_leverage -= 5; justice_minister_party = "DVP"; justice_minister = "Heinze"
