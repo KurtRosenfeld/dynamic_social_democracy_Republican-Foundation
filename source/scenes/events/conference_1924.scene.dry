@@ -313,7 +313,7 @@ go-to: berlin_menu
 view-if: berlin_point_three == 0
 
 - @childrens_meals: We should not finance the reaction, tax money should be spent on the needs of the poor.
-- @noooooooooske: We need to maintain the armed forces to prevent the from revolting and eventually turn them into a republican army.
+- @noooooooooske: We need to maintain the armed forces to prevent them from revolting and eventually turn them into a republican army.
 
 
 @childrens_meals
