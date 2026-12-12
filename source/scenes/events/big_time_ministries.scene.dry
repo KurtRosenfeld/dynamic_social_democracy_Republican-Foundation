@@ -1,13 +1,10 @@
-title: Ministry Negotiations
-view-if: not == "here"
+title: IDK, atp
+view-if: burger_noises == "American"
 new-page: true
 
-= Am I dumb to do this?
-
-[+ z_leverage +]
 
 
-
+= I won't write this title now
 
 
 
@@ -320,6 +317,7 @@ new-page: true
        transform="translate(0,0.18942725)"
        inkscape:label="lavender"><g
          id="g1"
+         onclick="window.dendryUI.dendryEngine.goToScene('labour');" />
          transform="matrix(0.34635426,0,0,0.3551819,-31.260752,-5.6512856)"
          style="display:inline"
          inkscape:label="labour_grey"><image
@@ -339,9 +337,8 @@ new-page: true
            rx="30.408215"
            ry="29.681028" /></g><g
          id="g1-2"
-onclick="window.dendryUI.dendryEngine.goToScene('labour');" />
          transform="matrix(0.34635426,0,0,0.3551819,-31.260752,-5.6512856)"
-         style="display:inline;opacity:0.6;fill:#ef7676;fill-opacity:1"
+         style="display:inline;opacity:0.6;fill:[+ lami_colour +];fill-opacity:1"
          inkscape:label="labour_colour"><image
            width="62.63242"
            height="59.882713"
@@ -352,7 +349,7 @@ onclick="window.dendryUI.dendryEngine.goToScene('labour');" />
            y="20.475592"
            transform="matrix(1.0197837,0,0,1.0197837,-4.9677962,-1.5897845)"
            clip-path="url(#clipPath1-4)"
-           style="fill:#ef7676;fill-opacity:1" /><ellipse
+           style="fill:[+ lami_colour +];fill-opacity:1" /><ellipse
            style="fill:[+ lami_colour +];fill-opacity:1;stroke:#000000;stroke-width:1.05845;stroke-opacity:0.988166"
            id="path1-6"
            cx="282.97769"
@@ -373,7 +370,7 @@ onclick="window.dendryUI.dendryEngine.goToScene('labour');" />
        transform="translate(0,0.18942725)"
        inkscape:label="agressive"><g
          id="g11"
-onclick="window.dendryUI.dendryEngine.goToScene('agriculture');" />
+         onclick="window.dendryUI.dendryEngine.goToScene('agriculture');" />
          transform="matrix(0.26340174,0,0,0.27128959,-5.0675473,-2.5268878)"
          style="display:inline"
          inkscape:label="agriculture_grey"><image
@@ -524,7 +521,6 @@ onclick="window.dendryUI.dendryEngine.goToScene('agriculture');" />
        id="g17"
        inkscape:label="socialdemocraticliberalism"><g
          id="g21"
-onclick="window.dendryUI.dendryEngine.goToScene('reichswehr');" />
          transform="matrix(0.24178733,0,0,0.25122753,-80.596432,27.720772)"
          inkscape:label="reichswehr_grey"
          style="display:inline"><g
