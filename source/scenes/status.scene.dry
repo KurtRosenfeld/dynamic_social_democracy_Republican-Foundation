@@ -16,8 +16,6 @@ if (Q.economic_growth) {
 
 = Status
 
-Test: [+ national_z +] ([+ z_leverage +])
-
 [+ month : month +] [+ year +][? if rubicon:, Week [+ week +]?]
 
 Resources available: [+ resources +]
