@@ -52,7 +52,7 @@ go-to: test_cabinet_drippp
 go-to: test_coal_negot
 
 @dat_thing
-go-to big_time_ministries
+go-to: big_time_ministries
 
 @make_nsfb
 title: Make NSFB
