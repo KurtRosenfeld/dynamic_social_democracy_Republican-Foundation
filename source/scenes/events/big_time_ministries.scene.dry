@@ -1,15 +1,15 @@
 title: Ministry Negotiations
-view-if: olaf_scholz == "Bundeskanzler"
+view-if: olaf_scholz == "not cprrupt"
 new-page: true
 
 
-= Ministry Negotiations (WIP, ya' btchs)
+Ministry Negotaiations (as WIP as my spelling)
 
-DVP [+ dvp_leverage +]
 
-DDP [+ ddp_leverage +]
+[+ dvp_leverage +]
 
-Z [+ z_leverage +]
+[+ ddp_leverage +]
+
 
 <svg
    width="500"
@@ -269,7 +269,6 @@ Z [+ z_leverage +]
        id="g12"
        transform="translate(0,0.18942725)"
        inkscape:label="incels"><g
-window.dendryUI.dendryEngine.goToScene('interior');"
          id="g5"
          transform="matrix(0.40677609,0,0,0.41712997,-123.67332,-11.344358)"
          inkscape:label="interior_grey"><image
@@ -321,6 +320,7 @@ window.dendryUI.dendryEngine.goToScene('interior');"
        transform="translate(0,0.18942725)"
        inkscape:label="lavender"><g
          id="g1"
+onclick="window.dendryUI.dendryEngine.goToScene('labour');" />
          transform="matrix(0.34635426,0,0,0.3551819,-31.260752,-5.6512856)"
          style="display:inline"
          inkscape:label="labour_grey"><image
@@ -373,6 +373,7 @@ window.dendryUI.dendryEngine.goToScene('interior');"
        transform="translate(0,0.18942725)"
        inkscape:label="agressive"><g
          id="g11"
+onclick="window.dendryUI.dendryEngine.goToScene('agriculture');" />
          transform="matrix(0.26340174,0,0,0.27128959,-5.0675473,-2.5268878)"
          style="display:inline"
          inkscape:label="agriculture_grey"><image
@@ -523,6 +524,7 @@ window.dendryUI.dendryEngine.goToScene('interior');"
        id="g17"
        inkscape:label="socialdemocraticliberalism"><g
          id="g21"
+onclick="window.dendryUI.dendryEngine.goToScene('reichswehr');" />
          transform="matrix(0.24178733,0,0,0.25122753,-80.596432,27.720772)"
          inkscape:label="reichswehr_grey"
          style="display:inline"><g
@@ -726,15 +728,3 @@ window.dendryUI.dendryEngine.goToScene('interior');"
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-  
