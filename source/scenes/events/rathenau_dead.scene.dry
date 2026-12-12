@@ -1,7 +1,7 @@
 title: <span style="color: #D3C24D;">**Walther Rathenau**</span> shot dead!
 subtitle: Foreign Minister <span style="color: #D3C24D;">**Walther Rathenau**</span> has been shot by terrorists...
 new-page: true
-on-arrival: rathenau_dead = 1; foreign_minister = "Wirth"; foreign_minister_party = "Z"; inflation += 16
+on-arrival: rathenau_dead = 1; foreign_minister = "Wirth"; foreign_minister_party = "Z"; inflation += 17
 tags: event
 view-if: year = 1922 and month = 6
 max-visits: 1 
@@ -25,7 +25,7 @@ subtitle: We are, after all, the party of the <span style="color: #000000;">**Re
 We show that we are commited to democracy.
 
 @defend_repub_2
-on-arrival: ddp_relation += 9; z_relation += 9; kpd_relation -= 4; dvp_relation -= 2; uspd_relation += 1; pro_republic += 2
+on-arrival: ddp_relation += 8; z_relation += 8; kpd_relation -= 4; dvp_relation -= 2; uspd_relation += 1; pro_republic += 2
 subtitle: The left of our party isnt happy we would side with the bourgeois if we do this.
 
 We show that we stand firmly behind the <span style="color: #000000;">**Re**</span><span style="color: #C00000;">**pub**</span><span style="color: #D3C24D;">**lic**</span> and the coalition.
@@ -43,16 +43,16 @@ subtitle: We are on the way to reunification, so why not?
 The <span style="color: [+ uspd_colour +];">**USPD**</span> is largely open towards cooperation with us, given their falling vote share.
 
 @contact_kpd
-on-arrival: kpd_relation += 2; left_dissent -= 2; left_strength += 4; reformist_dissent += 3; ddp_relation -= 4
+on-arrival: kpd_relation += 4; left_dissent -= 2; left_strength += 4; reformist_dissent += 6; ddp_relation -= 4
 subtitle: The bourgeois and our reformist wing wont be happy about this..
 
 The <span style="color: [+ kpd_colour +];">**KPD**</span> is reluctant to cooperate with us, and our reformist faction is outraged.
 
 @contact_both
-on-arrival: uspd_relation += 5; kpd_relation += 1; left_dissent -= 2; left_strength += 3; reformist_dissent += 6
+on-arrival: uspd_relation += 5; kpd_relation += 2; left_dissent -= 2; left_strength += 3; reformist_dissent += 3
 subtitle: The reformist faction will be outraged by this, maybe permanently.
 
-The <span style="color: [+ uspd_colour +];">**USPD**</span> is largely open towards cooperation with us, the span style="color: #700000;">**KPD**</span> is more reluctant. Our reformist faction is outraged, maybe permanently.
+The <span style="color: [+ uspd_colour +];">**USPD**</span> is largely open towards cooperation with us, the <span style="color: [+ kpd_colour +];">**KPD**</span> is more reluctant. The reformist faction thinks this course is dumb.
 
 @mourn
 on-arrival: ddp_relation += 3; z_relation += 3; pro_republic += 1
