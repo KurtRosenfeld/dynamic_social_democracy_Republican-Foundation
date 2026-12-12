@@ -1029,9 +1029,9 @@ go-to: ministry_assignment
 @appoint_z_chan
 subtitle: We'd better hope having good relations to them.
 view-if: national_z == 1
-choose-if: z_leverage >= 5
+choose-if: z_leverage >= 6
 unavailable-subtitle: The catholics don't have much leverage here.
-on-arrival: z_leverage -= 10; chancellor_party = z_party_name
+on-arrival: z_leverage -= 7; chancellor_party = z_party_name
 
 - @marx_chance: The Center nominates Wilhelm Marx.
 - @bruning_chance: The Center nominates Heinrich Brüning.
@@ -1063,9 +1063,9 @@ go-to: ministry_assignment
 @appoint_dvp_chan
 subtitle: We'd better hope having good relations to them.
 view-if: national_dvp == 1
-choose-if: dvp_leverage >= 5
+choose-if: dvp_leverage >= 6
 unavailable-subtitle: The DVP can't afford this.
-on-arrival: dvp_leverage -= 10; chancellor_party = "DVP"
+on-arrival: dvp_leverage -= 7; chancellor_party = "DVP"
 
 
 - @stressy_chance: The DVP nominates Gustav Stresemann.
