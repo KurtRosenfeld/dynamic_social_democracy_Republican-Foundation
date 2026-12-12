@@ -137,7 +137,7 @@ if (Q.national_spd == 1 && Q.spd_leverage >= 4) {
 } else if (Q.national_dnvp == 1 && Q.dnvp_leverage >= 1) {
       Q.interior_minister_party = "DNVP"; Q.interior_minister = "von Keudell"; Q.dnvp_leverage -= 5;
 } else if (Q.national_dvp == 1 && Q.dvp_leverage >= 1) {
-      Q.interior_minister_party = "DVP"; Q.interior_minister = "Jarres"; Q.spd_leverage -= 5;
+      Q.interior_minister_party = "DVP"; Q.interior_minister = "Jarres"; Q.dvp_leverage -= 5;
 } else if (Q.national_ddp == 1 && Q.ddp_leverage >= 1 && Q.justice_minister != "Koch-Weser") {
       Q.interior_minister_party = "DDP"; Q.interior_minister = "Koch-Weser"; Q.ddp_leverage -= 5;
 } else if (Q.national_ddp == 1 && Q.ddp_leverage >= 1) {
