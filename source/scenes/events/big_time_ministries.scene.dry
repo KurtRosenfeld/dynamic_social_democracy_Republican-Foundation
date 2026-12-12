@@ -1,14 +1,14 @@
 title: Ministry Negotiations
-view-if: olaf_scholz == "not cprrupt"
+view-if: not == "here"
 new-page: true
 
+= Am I dumb to do this?
 
-Ministry Negotaiations (as WIP as my spelling)
+[+ z_leverage +]
 
 
-[+ dvp_leverage +]
 
-[+ ddp_leverage +]
+
 
 
 <svg
@@ -320,7 +320,6 @@ Ministry Negotaiations (as WIP as my spelling)
        transform="translate(0,0.18942725)"
        inkscape:label="lavender"><g
          id="g1"
-onclick="window.dendryUI.dendryEngine.goToScene('labour');" />
          transform="matrix(0.34635426,0,0,0.3551819,-31.260752,-5.6512856)"
          style="display:inline"
          inkscape:label="labour_grey"><image
@@ -340,6 +339,7 @@ onclick="window.dendryUI.dendryEngine.goToScene('labour');" />
            rx="30.408215"
            ry="29.681028" /></g><g
          id="g1-2"
+onclick="window.dendryUI.dendryEngine.goToScene('labour');" />
          transform="matrix(0.34635426,0,0,0.3551819,-31.260752,-5.6512856)"
          style="display:inline;opacity:0.6;fill:#ef7676;fill-opacity:1"
          inkscape:label="labour_colour"><image
@@ -353,7 +353,7 @@ onclick="window.dendryUI.dendryEngine.goToScene('labour');" />
            transform="matrix(1.0197837,0,0,1.0197837,-4.9677962,-1.5897845)"
            clip-path="url(#clipPath1-4)"
            style="fill:#ef7676;fill-opacity:1" /><ellipse
-           style="fill:#ef7676;fill-opacity:1;stroke:#000000;stroke-width:1.05845;stroke-opacity:0.988166"
+           style="fill:[+ lami_colour +];fill-opacity:1;stroke:#000000;stroke-width:1.05845;stroke-opacity:0.988166"
            id="path1-6"
            cx="282.97769"
            cy="50.357971"
@@ -722,9 +722,3 @@ onclick="window.dendryUI.dendryEngine.goToScene('reichswehr');" />
        transform="scale(0.26458333)"
        id="text28"
        style="font-weight:600;font-size:16px;font-family:Bahnschrift;-inkscape-font-specification:'Bahnschrift Semi-Bold';text-align:start;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect28);display:none;opacity:0.6;fill:#f460a5;fill-opacity:0.865385;stroke:#24242d;stroke-width:0;stroke-opacity:0.988166" /></g></svg>
-
-
-
-
-
-
