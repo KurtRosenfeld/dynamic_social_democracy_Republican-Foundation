@@ -1,0 +1,33 @@
+title: Interior Ministry
+subtitle: <span style="color: [+ inmi_colour +];">**[+ interior_minister_party +]**</span>
+new-page: true
+is-special: true
+
+= Interior Ministry
+
+- @sollmann_inmi: Sollmann (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @severing_inmi: Carl Severing (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @ddp_inmi: Koch-Weser (<span style="color: [+ ddp_colour +];">**DDP**</span>)
+- @dvp_inmi: Karl Jarres (<span style="color: [+ dvp_colour +];">**DVP**</span>)
+
+
+  
+
+@sollmann_inmi
+choose-if: spd_leverage >= 5
+on-arrival: z_leverage += 5 if interior_minister_party == z_party_name; ddp_leverage += 5 if interior_minister_party == ddp_name; dvp_leverage += 5 if interior_minister_party == "DVP"; dnvp_leverage += 5 if interior_minister_party == "DNVP"; spd_leverage -= 5; interior_minister_party = "SPD"; interior_minister = "Sollmann"
+unavailable-subtitle: We do not have enough leverage.
+
+@severing_inmi
+choose-if: spd_leverage >= 5
+on-arrival: z_leverage += 5 if interior_minister_party == z_party_name; ddp_leverage += 5 if interior_minister_party == ddp_name; dvp_leverage += 5 if interior_minister_party == "DVP"; dnvp_leverage += 5 if interior_minister_party == "DNVP"; spd_leverage -= 5; interior_minister_party = "SPD"; interior_minister = "Severing"
+unavailable-subtitle: We do not have enough leverage.
+
+  
+@ddp_inmi
+view-if: national_ddp == 1
+on-arrival: spd_leverage += 5 if interior_minister_party == "SPD"; z_leverage += 5 if interior_minister_party == z_party_name; dvp_leverage += 5 if interior_minister_party == "DVP"; dnvp_leverage += 5 if interior_minister_party == "DNVP"; ddp_leverage -= 5; interior_minister_party = "DDP"; interior_minister = "Koch-Weser"
+
+@ddp_inmi
+view-if: national_ddp == 1
+on-arrival: spd_leverage += 5 if interior_minister_party == "SPD"; z_leverage += 5 if interior_minister_party == z_party_name; ddp_leverage += 5 if interior_minister_party == ddp_name; dnvp_leverage += 5 if interior_minister_party == "DNVP"; dvp_leverage -= 5; interior_minister_party = "DVP"; interior_minister = "Jarres"
