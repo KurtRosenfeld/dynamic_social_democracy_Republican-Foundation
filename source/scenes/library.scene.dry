@@ -1268,3 +1268,8 @@ PL: [+ prussia_leader +] ([+ prussia_leader_party +])
 Right SPD: [+ right_spd_r +]
 
 [+ left_spd_r +] - [+ center_spd_r +] - [+ labor_spd_r +] - [+ reformist_spd_r +]
+
+
+[+ spd_votes +] - [+ spd_normalized +] // [+ ddp_votes +] - [+ ddp_normalized +]
+
+[+ new_middle_spd +] - [+ new_middle_spd_normalized +] // [+ new_middle_ddp +] - [+ new_middle_ddp_normalized +]
