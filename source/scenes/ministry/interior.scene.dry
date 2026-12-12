@@ -28,6 +28,6 @@ unavailable-subtitle: We do not have enough leverage.
 view-if: national_ddp == 1
 on-arrival: spd_leverage += 5 if interior_minister_party == "SPD"; z_leverage += 5 if interior_minister_party == z_party_name; dvp_leverage += 5 if interior_minister_party == "DVP"; dnvp_leverage += 5 if interior_minister_party == "DNVP"; ddp_leverage -= 5; interior_minister_party = "DDP"; interior_minister = "Koch-Weser"
 
-@ddp_inmi
-view-if: national_ddp == 1
+@dvp_inmi
+view-if: national_dvp == 1
 on-arrival: spd_leverage += 5 if interior_minister_party == "SPD"; z_leverage += 5 if interior_minister_party == z_party_name; ddp_leverage += 5 if interior_minister_party == ddp_name; dnvp_leverage += 5 if interior_minister_party == "DNVP"; dvp_leverage -= 5; interior_minister_party = "DVP"; interior_minister = "Jarres"
