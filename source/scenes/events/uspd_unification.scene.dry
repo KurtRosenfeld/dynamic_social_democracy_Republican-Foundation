@@ -9,7 +9,7 @@ face-image: img/MHG-Objekte-Prio-II_01-Alfred-Dunkel-Wahlplakat-der-USPD-1919-Li
 
 Their poor performance, poor financial situation, the political turmoil and our previous cooperation in the parliament have driven most of the <span style="color: [+ uspd_colour +];">**USPD**</span> members left to ask to join our party.
   
-- @join: The <span style="color: [+ uspd_colour +];">**USPD**</span> can join, ofcourse..
+- @join: The <span style="color: [+ uspd_colour +];">**USPD**</span> can join, of course..
 - @dont: We would like to keep our parties separate.
 - @hyper: We will form a united party of all workers.
 
