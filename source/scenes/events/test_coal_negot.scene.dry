@@ -658,8 +658,6 @@ We have excluded the <span style="color: [+ z_colour +];">[+ z_party_name +]</sp
 @beg_drop_z
 view-if: mogged_by_z and national_z == 1
 on-arrival: national_z = 0; coalition_r -= z_minus_bvp_r; bouge_count -= 1; mogged_by_z = 0; kpd_coal_points += 50
-subtitle: This will give additional leverage to the Centrists
-unavailable-subtitle: No chance.
 go-to: return_to_coalopt
 
 We have excluded the <span style="color: [+ z_colour +];">[+ z_party_name +]</span> from our negotiations.
