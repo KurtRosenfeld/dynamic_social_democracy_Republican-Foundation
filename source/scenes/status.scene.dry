@@ -727,9 +727,9 @@ Railway status:
 
 Railway profitability: 
 
-Postal Office:
+Postal Office: [+ postal_reform : admin +]
 
-Foreign Office: 
+Foreign Office: [+ foreign_reform : admin +]
 
 <span id="nat-jud" style="cursor:pointer">⇊ National Judiciary: </span> [+ judicial_reform : judiciary +]
 
@@ -756,9 +756,9 @@ Foreign Office:
 
 = Women's Rights
 
-Women's rights: [+ womens_rights +]
+Women's rights: [+ womens_rights : women +]
 
-Abortion status: [+ abortion +]
+Abortion status: [+ abortion_status +]
 
 = Worker Affaires
 
