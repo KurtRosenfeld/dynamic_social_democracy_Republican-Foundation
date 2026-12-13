@@ -947,16 +947,16 @@ Q.total_bourgeois_leverage = (Q.z_leverage + Q.dvp_leverage + Q.ddp_leverage + Q
 view-if: coalition_r >= 50 and bouge_count >= 1
 on-arrival: {!
 
-Q.labor_minister = "vacant"; Q.labor_minister_party = "I";
-Q.interior_minister = "vacant"; Q.interior_minister_party = "I";
-Q.finance_minister = "vacant"; Q.finance_minister_party = "I";
-Q.economic_minister = "vacant"; Q.economic_minister_party = "I";
-Q.foreign_minister = "vacant"; Q.foreign_minister_party = "I";
-Q.justice_minister = "vacant"; Q.justice_minister_party = "I";
-Q.reichswehr_minister = "vacant"; Q.reichswehr_minister_party = "I";
-Q.agriculture_minister = "vacant"; Q.agriculture_minister_party = "I";
-Q.postal_minister = "vacant"; Q.postal_minister_party = "I";
-Q.transport_minister = "vacant"; Q.transport_minister_party = "I";
+Q.labor_minister = "vacant"; Q.labor_minister_party = "I"; Q.lami_colour = Q.i_colour;
+Q.interior_minister = "vacant"; Q.interior_minister_party = "I"; Q.inmi_colour = Q.i_colour;
+Q.finance_minister = "vacant"; Q.finance_minister_party = "I"; Q.fimi_colour = Q.i_colour;
+Q.economic_minister = "vacant"; Q.economic_minister_party = "I"; Q.ecmi_colour = Q.i_colour;
+Q.foreign_minister = "vacant"; Q.foreign_minister_party = "I"; Q.fomi_colour = Q.i_colour;
+Q.justice_minister = "vacant"; Q.justice_minister_party = "I"; Q.jumi_colour = Q.i_colour;
+Q.reichswehr_minister = "vacant"; Q.reichswehr_minister_party = "I"; Q.remi_colour = Q.i_colour;
+Q.agriculture_minister = "vacant"; Q.agriculture_minister_party = "I"; Q.agmi_colour = Q.i_colour;
+Q.postal_minister = "vacant"; Q.postal_minister_party = "I"; Q.pomi_colour = Q.i_colour;
+Q.transport_minister = "vacant"; Q.transport_minister_party = "I"; Q.trmi_colour = Q.i_colour;
 
 !}
 
