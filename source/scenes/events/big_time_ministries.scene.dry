@@ -576,4 +576,41 @@ href="img/ministries/Transport.png"
            x="105.47089"
            y="56.178654">Transport</tspan></text></g></g></svg>
 
-  
+
+The current cabinet:
+
+Chancellor: <span style="color: [+ chancellor_colour +];">[+ chancellor +]</span> (<span style="color: [+ chancellor_colour +];">**[+ chancellor_party +]**</span>)
+
+Labor: <span style="color: [+ lami_colour +];">[+ labor_minister +]</span> (<span style="color: [+ lami_colour +];">**[+ labor_minister_party +]**</span>)
+
+Interior: <span style="color: [+ inmi_colour +];">[+ interior_minister +]</span> (<span style="color: [+ inmi_colour +];">**[+ interior_minister_party +]**</span>)
+
+Finance: <span style="color: [+ fimi_colour +];">[+ finance_minister +]</span> (<span style="color: [+ fimi_colour +];">**[+ finance_minister_party +]**</span>)
+
+Economic: <span style="color: [+ ecmi_colour +];">[+ economic_minister +]</span> (<span style="color: [+ ecmi_colour +];">**[+ economic_minister_party +]**</span>)
+
+Justice: <span style="color: [+ jumi_colour +];">[+ justice_minister +]</span> (<span style="color: [+ jumi_colour +];">**[+ justice_minister_party +]**</span>)
+
+Foreign: <span style="color: [+ fomi_colour +];">[+ foreign_minister +]</span> (<span style="color: [+ fomi_colour +];">**[+ foreign_minister_party +]**</span>)
+
+Reichswehr: <span style="color: [+ remi_colour +];">[+ reichswehr_minister +]</span> (<span style="color: [+ remi_colour +];">**[+ reichswehr_minister_party +]**</span>)
+
+Agriculture: <span style="color: [+ agmi_colour +];">[+ agriculture_minister +]</span> (<span style="color: [+ agmi_colour +];">**[+ agriculture_minister_party +]**</span>)
+
+Transport: <span style="color: [+ trmi_colour +];">[+ transport_minister +]</span> (<span style="color: [+ trmi_colour +];">**[+ transport_minister_party +]**</span>)
+
+Postal: <span style="color: [+ pomi_colour +];">[+ postal_minister +]</span> (<span style="color: [+ pomi_colour +];">**[+ postal_minister_party +]**</span>)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
