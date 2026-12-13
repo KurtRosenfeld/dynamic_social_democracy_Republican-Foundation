@@ -945,7 +945,20 @@ Q.total_bourgeois_leverage = (Q.z_leverage + Q.dvp_leverage + Q.ddp_leverage + Q
 
 @who_will_be_the_chancellor_bourgeois
 view-if: coalition_r >= 50 and bouge_count >= 1
+on-arrival: {!
 
+Q.labor_minister = "vacant"; Q.labor_minister_party = "I";
+Q.interior_minister = "vacant"; Q.interior_minister_party = "I";
+Q.finance_minister = "vacant"; Q.finance_minister_party = "I";
+Q.economic_minister = "vacant"; Q.economic_minister_party = "I";
+Q.foreign_minister = "vacant"; Q.foreign_minister_party = "I";
+Q.justice_minister = "vacant"; Q.justice_minister_party = "I";
+Q.reichswehr_minister = "vacant"; Q.reichswehr_minister_party = "I";
+Q.agriculture_minister = "vacant"; Q.agriculture_minister_party = "I";
+Q.postal_minister = "vacant"; Q.postal_minister_party = "I";
+Q.transport_minister = "vacant"; Q.transport_minister_party = "I";
+
+!}
 
 [? if bouge_count > 2 and national_uspd == 2 and uspd_r >= 1: The USPD decided to tolerate the government instead of participating directly despite having enough leverage to demand a ministry. They will support our demands to stregnthen the voice of the working class without having to justify particpation in a bourgeois cabinet to their base. ?]
 
