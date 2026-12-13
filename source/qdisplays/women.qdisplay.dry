@@ -1,0 +1,8 @@
+
+(..-2.99) <span style="color: #3F0000;">slavery</span>
+(-2.99..-0.99) <span style="color: #DD0921;">poor</span>
+(-0.99..0.01) <span style="color: #DDBC41;">modest</span>
+(0.01..2.99) <span style="color: #CEDD7A;">something</span>
+(2.99..4.99) <span style="color: #66DD1D;">praise-worthy</span>
+(4.99..12.99) <span style="color: #19BC28;">equal on paper</span>
+(12.99..) <span style="color: #D409DD;">equal in reality</span>
