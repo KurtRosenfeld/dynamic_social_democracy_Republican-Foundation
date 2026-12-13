@@ -978,6 +978,7 @@ Q.foreign_ministy_aristocrization = 2;
 Q.bureaucratic_reform = 0;
 Q.military_reform = 0;
 Q.womens_rights = 0;
+Q.abortion_status = "illegal";
 Q.radio_dues = 'medium';
 Q.postal_reform = 0;
 Q.railway_profitability = -1;
