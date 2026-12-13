@@ -4,19 +4,19 @@ new-page: true
 
 = WIP, ya btchzs
 
-<span style="color: [+ uspd_colour +];">**USPD**</span>: [+ uspd_leverage : co_leverage +]
+[? if national_uspd == 1: <span style="color: [+ uspd_colour +];">**USPD**</span>: [+ uspd_leverage : co_leverage +] ?]
 
-<span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span>: [+ aspd_leverage : co_leverage +]
+[? if national_aspd == 1: <span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span>: [+ aspd_leverage : co_leverage +] ?]
 
-<span style="color: [+ dvp_colour +];">**[+ ddp_name +]**</span>: [+ ddp_leverage : co_leverage +]
+[? if national_ddp == 1: <span style="color: [+ dvp_colour +];">**[+ ddp_name +]**</span>: [+ ddp_leverage : co_leverage +] ?]
 
-<span style="color: [+ dbp_colour +];">**[+ dbp_name +]**</span>: [+ dbp_leverage : co_leverage +]
+[? if national_dbp == 1: <span style="color: [+ dbp_colour +];">**[+ dbp_name +]**</span>: [+ dbp_leverage : co_leverage +] ?]
 
-<span style="color: [+ z_colour +];">**[+ z_party_name +]**</span>: [+ z_leverage : co_leverage +]
+[? if national_z == 1: <span style="color: [+ z_colour +];">**[+ z_party_name +]**</span>: [+ z_leverage : co_leverage +] ?]
 
-<span style="color: [+ dvp_colour +];">**DVP**</span>: [+ dvp_leverage : co_leverage +]
+[? if national_dvp == 1: <span style="color: [+ dvp_colour +];">**DVP**</span>: [+ dvp_leverage : co_leverage +] ?]
 
-<span style="color: [+ bvp_colour +];">**BVP**</span>: [+ bvp_leverage : co_leverage +]
+[? if national_bvp == 1: <span style="color: [+ bvp_colour +];">**BVP**</span>: [+ bvp_leverage : co_leverage +] ?]
 
 
 <svg
