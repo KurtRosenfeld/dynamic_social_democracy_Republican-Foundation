@@ -40,22 +40,22 @@ on-arrival:  uspd_leverage += 5 if agriculture_minister_party == "USPD"; aspd_le
 go-to: big_time_ministries
 
 @z_agmi
-view-if: national_ddp == 1
+view-if: national_z == 1
 on-arrival:  uspd_leverage += 5 if agriculture_minister_party == "USPD"; aspd_leverage += 5 if agriculture_minister_party == aspd_name; spd_leverage += 10 if agriculture_minister_party == "SPD"; kvp_leverage += 5 if agriculture_minister_party == "KVP"; ddp_leverage += 5 if agriculture_minister_party == ddp_name; dbp_leverage += 5 if agriculture_minister_party == dbp_name; kvp_leverage += 5 if agriculture_minister_party == "KVP"; bvp_leverage += 5 if agriculture_minister_party == "BVP";  cnbl_leverage += 5 if agriculture_minister_party == "CNBL"; csvd_leverage += 5 if agriculture_minister_party == "CSVD"; dnvp_leverage += 5 if agriculture_minister_party == "DNVP"; z_leverage -= 5; agriculture_minister_party = "Z"; agriculture_minister = "Müller"
 go-to: big_time_ministries
 
 @dbp_agmi
-view-if: national_ddp == 1
+view-if: national_dbp == 1
 on-arrival:  uspd_leverage += 5 if agriculture_minister_party == "USPD"; aspd_leverage += 5 if agriculture_minister_party == aspd_name; spd_leverage += 10 if agriculture_minister_party == "SPD"; z_leverage += 5 if agriculture_minister_party == z_party_name; kvp_leverage += 5 if agriculture_minister_party == "KVP"; ddp_leverage += 5 if agriculture_minister_party == ddp_name; kvp_leverage += 5 if agriculture_minister_party == "KVP"; bvp_leverage += 5 if agriculture_minister_party == "BVP";  cnbl_leverage += 5 if agriculture_minister_party == "CNBL"; csvd_leverage += 5 if agriculture_minister_party == "CSVD"; dnvp_leverage += 5 if agriculture_minister_party == "DNVP"; dbp_leverage -= 5; agriculture_minister_party = dbp_name; agriculture_minister = "Fehr"
 go-to: big_time_ministries
 
 @bvp_agmi
-view-if: national_ddp == 1
+view-if: national_bvp == 1
 on-arrival:  uspd_leverage += 5 if agriculture_minister_party == "USPD"; aspd_leverage += 5 if agriculture_minister_party == aspd_name; spd_leverage += 10 if agriculture_minister_party == "SPD"; z_leverage += 5 if agriculture_minister_party == z_party_name; kvp_leverage += 5 if agriculture_minister_party == "KVP"; ddp_leverage += 5 if agriculture_minister_party == ddp_name; dbp_leverage += 5 if agriculture_minister_party == dbp_name; kvp_leverage += 5 if agriculture_minister_party == "KVP";  cnbl_leverage += 5 if agriculture_minister_party == "CNBL"; csvd_leverage += 5 if agriculture_minister_party == "CSVD"; dnvp_leverage += 5 if agriculture_minister_party == "DNVP"; bvp_leverage -= 5; agriculture_minister_party = "BVP"; agriculture_minister = "Stützel"
 go-to: big_time_ministries
 
 @kvp_agmi
-view-if: national_ddp == 1
+view-if: national_kvp == 1
 on-arrival:  uspd_leverage += 5 if agriculture_minister_party == "USPD"; aspd_leverage += 5 if agriculture_minister_party == aspd_name; spd_leverage += 10 if agriculture_minister_party == "SPD"; z_leverage += 5 if agriculture_minister_party == z_party_name; ddp_leverage += 5 if agriculture_minister_party == ddp_name; dbp_leverage += 5 if agriculture_minister_party == dbp_name; bvp_leverage += 5 if agriculture_minister_party == "BVP";  cnbl_leverage += 5 if agriculture_minister_party == "CNBL"; csvd_leverage += 5 if agriculture_minister_party == "CSVD"; dnvp_leverage += 5 if agriculture_minister_party == "DNVP"; kvp_leverage -= 5; agriculture_minister_party = "KVP"; agriculture_minister = "Treviranius"
 go-to: big_time_ministries
 
