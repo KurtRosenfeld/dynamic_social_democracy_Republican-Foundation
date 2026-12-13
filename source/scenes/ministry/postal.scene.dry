@@ -15,20 +15,24 @@ is-special: true
 choose-if: spd_leverage >= 10
 on-arrival: z_leverage += 5 if postal_minister_party == z_party_name; ddp_leverage += 5 if postal_minister_party == ddp_name; bvp_leverage += 5 if postal_minister_party == "BVP"; spd_leverage -= 10; postal_minister_party = "SPD"; postal_minister = "Schmidt"
 unavailable-subtitle: We do not have enough leverage.
+go-to: big_time_ministries
 
 @hofle_pomi
 view-if: national_z == 1
 on-arrival: spd_leverage += 10 if postal_minister_party == "SPD"; ddp_leverage += 5 if postal_minister_party == ddp_name; bvp_leverage += 5 if postal_minister_party == "BVP"; z_leverage -= 5; postal_minister_party = "Z"; postal_minister = "Höfle"
+go-to: big_time_ministries
 
 
 @oeser_pomi
 view-if: national_ddp == 1
 on-arrival: spd_leverage += 10 if postal_minister_party == "SPD"; z_leverage += 5 if postal_minister_party == z_party_name; bvp_leverage += 5 if postal_minister_party == "BVP"; ddp_leverage -= 5; postal_minister_party = "DDP"; postal_minister = "Oeser"
+go-to: big_time_ministries
 
 
 @schatzel_pomi
 view-if: national_dbp == 1
 on-arrival: spd_leverage += 10 if postal_minister_party == "SPD"; ddp_leverage += 5 if postal_minister_party == ddp_name; z_leverage += 5 if postal_minister_party == z_party_name; bvp_leverage -= 5; postal_minister_party = "BVP"; postal_minister = "Schätzel"
+go-to: big_time_ministries
 
 
 
