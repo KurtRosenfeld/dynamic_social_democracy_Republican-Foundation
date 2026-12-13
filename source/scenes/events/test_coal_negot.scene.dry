@@ -78,13 +78,13 @@ if (Q.spd_r < 10) Q.csvd_coal_points += 10;
 if (Q.spd_r < 5) Q.csvd_coal_points += 20;   
 if (Q.left_split) Q.csvd_coal_points += 20;
 
-Q.dnvp_coal_points = Q.dnvp_realation;
+Q.dnvp_coal_points = Q.dnvp_relation;
 if (Q.ideology == "reformist") Q.dnvp_coal_points += 5;
 if (Q.right_coalition_r < 50) Q.dnvp_coal_points += 5;
 if (Q.spd_r < 10) Q.dnvp_coal_points += 10;  
 if (Q.left_split) Q.dnvp_coal_points += 10;
 
-Q.cnbl_coal_points = Q.dnvp_realation * 0.8;
+Q.cnbl_coal_points = Q.dnvp_relation * 0.8;
 if (Q.ideology == "reformist") Q.cnbl_coal_points += 5;
 if (Q.right_coalition_r < 50) Q.cnbl_coal_points += 5;
 if (Q.spd_r < 10) Q.cnbl_coal_points += 10;  
