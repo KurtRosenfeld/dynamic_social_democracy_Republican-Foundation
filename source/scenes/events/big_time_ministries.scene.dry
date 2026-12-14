@@ -18,6 +18,15 @@ new-page: true
 
 [? if national_bvp == 1: <span style="color: [+ bvp_colour +];">**BVP**</span>: [+ bvp_leverage : co_leverage +] ?]
 
+[? if national_wp == 1: <span style="color: #b8996f;">**WP**</span>: [+ wp_leverage : co_leverage +] ?]
+
+[? if national_kvp == 1: <span style="color: [+ kvp_colour +];">**KVP**</span>: [+ kvp_leverage : co_leverage +] ?]
+
+[? if national_csvd == 1: <span style="color: #8ED8E4;">**CSVD**</span>: [+ csvd_leverage : co_leverage +] ?]
+
+[? if national_cnbl == 1: <span style="color: #006400;">**CNBL**</span>: [+ cnbl_leverage : co_leverage +] ?]
+
+[? if national_dnvp == 1: <span style="color: [+ dnvp_colour +];">**DNVP**</span>: [+ dnvp_leverage : co_leverage +] ?]
 
 <svg
    width="500"
