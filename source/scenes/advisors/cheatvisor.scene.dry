@@ -182,10 +182,12 @@ title: Kinda Sandbox*ish, I guess
 - @vote_share: Increase Vote Shares
 - @change_seats: Change Seats
 - @relation_boss: Boost relations
+- @faction_manage: Manage Factions
 
 @relation_boss
 
 - @kpd_rel: KPD
+- @uspd_rel: USPD (or SAPD, whatever exists atm)
 - @ddp_rel: DDP
 - @dvp_rel: DVP
 - @bvp_rel: BVP
@@ -195,6 +197,9 @@ title: Kinda Sandbox*ish, I guess
 
 @kpd_rel
 on-arrival: kpd_relation += 55
+
+@uspd_rel
+on-arrival: uspd_relation += 65; sapd_relation += 65; sb_relation += 65
 
 @ddp_rel
 on-arrival: ddp_relation += 55
@@ -248,8 +253,41 @@ on-arrival: workers_z += 9; unemployed_z += 9
 
 
 
+@faction_manage
+
+- @left_up: Increase Left Strength
+- @left_down: Decrease Left Strength
+- @center_up: Increase Center Strength
+- @center_down: Decrease Center Strength
+- @labor_up: Increase Labo(u)r Strength
+- @labor_down: Decrease Labo(u)r Strength
+- @reformist_up: Increase Reformist Strength
+- @reformist_down: Decrease Reformist Strength
 
 
+@left_up
+on-arrival: left_strength += 20; left_dissent -= 3
+
+@left_down
+on-arrival: left_strength -= 20
+
+@center_up
+on-arrival: center_strength += 20; center_dissent -= 3
+
+@center_down
+on-arrival: center_strength -= 20
+
+@labor_up
+on-arrival: labor_strength += 20; labor_dissent -= 3
+
+@abor_down
+on-arrival: labor_strength -= 20
+
+@reformist_up
+on-arrival: reformist_strength += 20; reformist_dissent -= 3
+
+@reformist_down
+on-arrival: reformist_strength -= 20
 
 
 
