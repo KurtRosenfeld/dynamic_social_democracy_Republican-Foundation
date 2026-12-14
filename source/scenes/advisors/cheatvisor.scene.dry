@@ -280,7 +280,7 @@ on-arrival: center_strength -= 20
 @labor_up
 on-arrival: labor_strength += 20; labor_dissent -= 3
 
-@abor_down
+@labor_down
 on-arrival: labor_strength -= 20
 
 @reformist_up
