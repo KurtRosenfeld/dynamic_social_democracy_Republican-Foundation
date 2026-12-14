@@ -667,14 +667,14 @@ view-if: dbp_r > 0 and national_dbp == 1
 on-arrival: national_dbp = 0; coalition_r -= dbp_r; bouge_count -= 1; kpd_coal_points += 50; sapd_coal_points += 30; uspd_coal_points += 10
 go-to: return_to_coalopt
 
-We have excluded the DBP from our negotiations.
+We have excluded the <span style="color: #38C538;">**[+ dbp_name +]**</span> from our negotiations.
   
 @drop_dhp
 view-if: dhp_r > 0 and national_dhp == 2
 on-arrival: national_dhp = 0; coalition_r -= dhp_r; bouge_count -= 1; kpd_coal_points += 50; sapd_coal_points += 30; uspd_coal_points += 10
 go-to: return_to_coalopt
 
-We have excluded the DHP from our negotiations.
+We have excluded the <span style="color: #63C489;">**DHP**</span> from our negotiations.
   
 @drop_bvp
 view-if: bvp_r > 0 and national_bvp == 1 and mogged_by_bvp == 0
@@ -709,21 +709,21 @@ view-if: vrp_r > 0 and national_vrp == 2
 on-arrival:  national_vrp = 0; coalition_r -= vrp_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90
 go-to: return_to_coalopt
 
-We have excluded the VRP from our negotiations.
+We have excluded the <span style="color: #0075EB;">**VRP**</span> from our negotiations.
   
 @drop_others
 view-if: true_other_r > 0 and national_other == 2
 on-arrival:  national_other = 0; coalition_r -= true_other_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90
 go-to: return_to_coalopt
 
-We have excluded the **Others** from our negotiations.
+We have excluded the <span style="color: [+ i_colour +];">**Others**</span> from our negotiations.
   
 @drop_wp
 view-if: wp_r > 0 and national_wp == 1
 on-arrival: national_wp = 0; coalition_r -= wp_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90
 go-to: return_to_coalopt
 
-We have excluded the WP from our negotiations.
+We have excluded the <span style="color: #b8996f;">**WP**</span> from our negotiations.
   
 @drop_kvp
 view-if: kvp_r > 0 and national_kvp == 1
@@ -737,14 +737,14 @@ view-if: csvd_r > 0 and national_csvd == 1
 on-arrival: national_csvd = 0; coalition_r -= csvd_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 90
 go-to: return_to_coalopt
 
-We have excluded the CSVD from our negotiations.
+We have excluded the <span style="color: #8ED8E4;">**CSVD**</span> from our negotiations.
   
 @drop_cnbl
 view-if: cnbl_r > 0 and national_cnbl == 1
 on-arrival: national_cnbl = 0; coalition_r -= cnbl_r; bouge_count -= 1; kpd_coal_points += 150; sapd_coal_points += 120; uspd_coal_points += 100
 go-to: return_to_coalopt
 
-We have excluded the KVP from our negotiations.
+We have excluded the <span style="color: #006400;">**CNBL**</span> from our negotiations.
   
 @drop_dnvp
 view-if: dnvp_r > 0 and national_dnvp == 1
@@ -978,9 +978,9 @@ Q.transport_minister = "vacant"; Q.transport_minister_party = "I"; Q.trmi_colour
 [? if spd_leverage >= total_bourgeois_leverage: We have a decent claim on the chancellorship. ?] // text
 
 - @get_chancellor_spd: Demand the chancellorship
-- @appoint_aspd_chan: Influence our partners to accept a chancellor from the ASPD
-- @appoint_z_chan: Give the chancellorship to the <span style="color: [+ z_colour +];">[+ z_party_name +]</span>
-- @appoint_dvp_chan: Give the chancellorship to the DVP
+- @appoint_aspd_chan: Influence our partners to accept a chancellor from the <span style="color: [+ aspd_colour +];">[+ aspd_name +]</span>
+- @appoint_z_chan: Give the chancellorship to the <span style="color: [+ z_colour +];">**[+ z_party_name +]**</span>
+- @appoint_dvp_chan: Give the chancellorship to the <span style="color: [+ dvp_colour +];">**DVP**</span>
 
 
 @get_chancellor_spd
