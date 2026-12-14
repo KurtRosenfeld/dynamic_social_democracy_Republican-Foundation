@@ -22,7 +22,7 @@ face-image: img/hitler_prozess.jpg
 
 @hit_munich_ruling
 view-if: hitler_prozess_court == "Munich"
-on-arrival: old_middle_nsdap += 3; rural_nsdap += 2
+on-arrival: old_middle_nsdap += 3; rural_nsdap += 2; hitler_prison_timer = 8
 
 Ludendorff is freed of all charges - he immediately protests feeling insulted by the ignorance towards his perceived honour and hard work. Hitler who should be deported to Austria according to law is only given the basic sentence of five years in prison with a possibility of being freed earlier. Most other leaders have gotten similar rulings.
 
