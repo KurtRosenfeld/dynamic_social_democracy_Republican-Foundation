@@ -1,0 +1,463 @@
+title: Presidential Election
+view-if: your_mother == "presidente americano"
+
+
+on-arrival: {!
+
+Q.bour_unit_prescan_votes = 0;
+Q.reichsblock_prescan_votes = 0;
+Q.volksblock_prescan_votes = 0;
+Q.pro_unit_prescan_votes = 0;
+Q.simons_votes = 0;
+Q.ddp_prescan_votes = 0;
+Q.z_prescan_votes = 0;
+Q.bvp_prescan_votes = 0;
+Q.volkish_prescan_votes = 0;
+Q.kpd_prescan_votes = 0;
+Q.spd_prescan_votes = 0;
+
+
+Q.bour_unit_prescan_votes += Q.dvp_votes;
+
+Q.bour_unit_prescan_votes += Q.z_votes;
+
+Q.bour_unit_prescan_votes += Q.ddp_votes;
+// add possible republican dissenters
+
+Q.bour_unit_prescan_votes += Q.other_votes;
+
+Q.bour_unit_prescan_votes += Q.dnvp_votes;
+// addsome völkisch dissenters stuff or dvfp bourgeois support depending on candidate
+
+
+Q.reichsblock_prescan_votes += Q.dvp_votes;
+
+Q.reichsblock_prescan_votes += Q.dnvp_votes;
+
+Q.reichsblock_prescan_votes += Q.ors_wp;
+
+Q.reichsblock_prescan_votes += Q.ors_lb;
+
+if (Q.pro_republic < 60) {Q.reichsblock_prescan_votes += Q.ors_rest;}
+
+if (Q.spd_support_simons) {
+Q.simons_votes += Q.ddp_votes;
+
+if (Q.ideology == "reformist" && Q.dissent < 10) {
+Q.simons_votes += Q.spd_votes*0.95;
+
+} else if (Q.ideology == "reformist" && Q.dissent < 20) {
+Q.simons_votes += Q.spd_votes*0.8;
+
+} else if (Q.ideology == "reformist" && Q.dissent < 30) {
+     Q.simons_votes += Q.spd_votes*0.7;
+} else {Q.simons_votes += Q.spd_votes*0.55;}
+
+if (Q.ideology == "center" || Q.ideology == "labor" && Q.dissent < 10) {
+Q.simons_votes += Q.spd_votes*0.9;
+
+} else if (Q.ideology == "center" || Q.ideology == "labor" && Q.dissent < 20) {
+Q.simons_votes += Q.spd_votes*0.75;
+
+} else if (Q.ideology == "center" || Q.ideology == "labor" && Q.dissent < 30) {
+     Q.simons_votes += Q.spd_votes*0.65;
+} else {Q.simons_votes += Q.spd_votes*0.5;}
+
+
+if (Q.ideology == "left" && Q.dissent < 10) {
+Q.simons_votes += Q.spd_votes*0.8;
+
+} else if (Q.ideology == "left" && Q.dissent < 20) {
+Q.simons_votes += Q.spd_votes*0.65;
+
+} else if (Q.ideology == "left" && Q.dissent < 30) {
+     Q.simons_votes += Q.spd_votes*0.55;
+} else {Q.simons_votes += Q.spd_votes*0.4;}
+
+}
+
+if (Q.ddp_prescan == "Willy Helppach" || Q.ddp_prescan == "Otto Gessler") {
+
+Q.ddp_prescan_votes += Q.ddp_votes;
+
+if (Q.aspd_prs_support = "DDP") {
+     if (!Q.national_right_sapd) { Q.ddp_prescan_votes += Q.aspd_votes;
+     } else {
+Q.ddp_prescan_votes += Q.ors_aspd;
+     }
+
+}
+
+if (Q.spd_supports_ddp) {
+
+if (Q.ideology == "reformist" && Q.dissent < 10) {
+Q.ddp_prescan_votes += Q.spd_votes;
+
+} else if (Q.ideology == "reformist" && Q.dissent < 20) {
+Q.ddp_prescan_votes += Q.spd_votes*0.87;
+
+} else if (Q.ideology == "reformist" && Q.dissent < 30) {
+     Q.ddp_prescan_votes += Q.spd_votes*0.77;
+} else {Q.ddp_prescan_votes += Q.spd_votes*0.6;}
+
+if (Q.ideology == "center" || Q.ideology == "labor" && Q.dissent < 10) {
+Q.ddp_prescan_votes += Q.spd_votes*0.95;
+
+} else if (Q.ideology == "center" || Q.ideology == "labor" && Q.dissent < 20) {
+Q.ddp_prescan_votes += Q.spd_votes*0.8;
+
+} else if (Q.ideology == "center" || Q.ideology == "labor" && Q.dissent < 30) {
+     Q.ddp_prescan_votes += Q.spd_votes*0.7;
+} else {Q.ddp_prescan_votes += Q.spd_votes*0.55;}
+
+
+if (Q.ideology == "left" && Q.dissent < 10) {
+Q.ddp_prescan_votes += Q.spd_votes*0.85;
+
+} else if (Q.ideology == "left" && Q.dissent < 20) {
+Q.ddp_prescan_votes += Q.spd_votes*0.70;
+
+} else if (Q.ideology == "left" && Q.dissent < 30) {
+     Q.ddp_prescan_votes += Q.spd_votes*0.60;
+} else {Q.ddp_prescan_votes += Q.spd_votes*0.45;}
+
+
+}
+}
+
+
+
+if (Q.z_prescan) {
+
+Q.z_prescan_votes += Q.z_minus_bvp_votes;
+
+if (Q.pro_republic >= 60) {Q.z_prescan_votes += Q.ors_rest;}
+
+if (Q.spd_supports_z) {
+
+if (Q.ideology == "reformist" && Q.dissent < 10) {
+Q.z_prescan_votes += Q.spd_votes;
+
+} else if (Q.ideology == "reformist" && Q.dissent < 20) {
+Q.z_prescan_votes += Q.spd_votes*0.87;
+
+} else if (Q.ideology == "reformist" && Q.dissent < 30) {
+     Q.z_prescan_votes += Q.spd_votes*0.77;
+} else {Q.z_prescan_votes += Q.spd_votes*0.6;}
+
+if (Q.ideology == "center" || Q.ideology == "labor" && Q.dissent < 10) {
+Q.z_prescan_votes += Q.spd_votes*0.95;
+
+} else if (Q.ideology == "center" || Q.ideology == "labor" && Q.dissent < 20) {
+Q.z_prescan_votes += Q.spd_votes*0.8;
+
+} else if (Q.ideology == "center" || Q.ideology == "labor" && Q.dissent < 30) {
+     Q.z_prescan_votes += Q.spd_votes*0.7;
+} else {Q.z_prescan_votes += Q.spd_votes*0.55;}
+
+
+if (Q.ideology == "left" && Q.dissent < 10) {
+Q.z_prescan_votes += Q.spd_votes*0.85;
+
+} else if (Q.ideology == "left" && Q.dissent < 20) {
+Q.z_prescan_votes += Q.spd_votes*0.70;
+
+} else if (Q.ideology == "left" && Q.dissent < 30) {
+     Q.z_prescan_votes += Q.spd_votes*0.60;
+} else {Q.z_prescan_votes += Q.spd_votes*0.45;}
+
+
+}
+}
+
+if (Q.bvp_prescan) {
+
+Q.bvp_prescan_votes += Q.bvp_votes;
+
+Q.bvp_prescan_votes += Q.ors_dbp;
+
+Q.bvp_prescan_votes += Q.ors_dhp*0.8;
+// some just prefer other candidates of all stripes
+// dunno why they did that, might be avoidable
+
+}
+
+Q.volkish_prescan_votes += Q.nsdap_votes;
+
+Q.volkish_prescan_votes += Q.dtsp_votes*0.7;
+
+Q.volkish_prescan_votes += Q.dvfp_votes;
+// have them support Jarres if things go historical
+
+if (Q.kpd_prescan) {
+
+Q.kpd_prescan_votes += Q.kpd_votes;
+
+if (Q.uspd_prs_support == "KPD") {Q.kpd_prescan_votes += Q.uspd_votes;}
+
+if (Q.sb_prs_support == "KPD") {Q.kpd_prescan_votes += Q.sb_influence/100;}
+
+if (Q.spd_supports_kpd) {
+
+if (Q.ideology == "reformist" && Q.dissent < 10) {
+Q.kpd_prescan_votes += Q.spd_votes*0.8;
+
+} else if (Q.ideology == "reformist" && Q.dissent < 20) {
+Q.kpd_prescan_votes += Q.spd_votes*0.7;
+
+} else if (Q.ideology == "reformist" && Q.dissent < 30) {
+     Q.kpd_prescan_votes += Q.spd_votes*0.65;
+} else {Q.kpd_prescan_votes += Q.spd_votes*0.6;}
+
+if (Q.ideology == "center" || Q.ideology == "labor" && Q.dissent < 10) {
+Q.kpd_prescan_votes += Q.spd_votes*0.95;
+
+} else if (Q.ideology == "center" || Q.ideology == "labor" && Q.dissent < 20) {
+Q.kpd_prescan_votes += Q.spd_votes*0.85;
+
+} else if (Q.ideology == "center" || Q.ideology == "labor" && Q.dissent < 30) {
+     Q.kpd_prescan_votes += Q.spd_votes*0.8;
+} else {Q.kpd_prescan_votes += Q.spd_votes*0.75;}
+
+
+if (Q.ideology == "left" && Q.dissent < 10) {
+Q.kpd_prescan_votes += Q.spd_votes;
+
+} else if (Q.ideology == "left" && Q.dissent < 20) {
+Q.kpd_prescan_votes += Q.spd_votes*0.9;
+
+} else if (Q.ideology == "left" && Q.dissent < 30) {
+     Q.kpd_prescan_votes += Q.spd_votes*0.85;
+} else {Q.kpd_prescan_votes += Q.spd_votes*0.8;}
+
+}
+}
+
+if (Q.proletarian_prescan) {
+
+if (Q.kpd_unity_support) {Q.pro_unit_prescan_votes += Q.kpd_votes;}
+
+if (Q.uspd_prs_support == "unity") {Q.pro_unit_prescan_votes += Q.uspd_votes;}
+
+if (Q.rural_trust < 4) {Q.rural_spd -= 2*dissent;}
+
+if (Q.rural_trust < 1.5) {Q.rural_spd -= 2*dissent;}
+if (Q.rural_trust < 3.5) {Q.rural_spd += 2;}
+
+if (Q.urban_antisemitism > 30) {
+     Q.new_middle_spd -= 2*dissent;
+     Q.old_middle_spd -= 3*dissent;
+}
+
+Q.pro_unit_prescan_votes += Q.spd_votes;
+
+
+}
+
+
+if (Q.spd_prescan) {
+
+Q.spd_prescan_votes += Q.spd_votes;
+
+if (Q.uspd_prs_support == "SPD") {Q.spd_prescan_votes += Q.uspd_votes;}
+
+if (Q.aspd_prs_support == "SPD") {Q.spd_prescan_votes += Q.apsd_votes;}
+
+
+
+
+
+
+
+
+
+}
+
+
+Q.total_pres_votes = (Q.bour_unit_prescan_votes + Q.reichsblock_prescan_votes + Q.volksblock_prescan_votes + Q.simons_votes + Q.ddp_prescan_votes + Q.z_prescan_votes + Q.bvp_prescan_votes + Q.volksblock_prescan_votes + Q.pro_unit_prescan_votes + Q.kpd_prescan_votes + Q.spd_prescan_votes)
+
+
+Q.bour_unit_prescan_votes = (Q.bour_unit_prescan_votes / Q.total_pres_votes) * 100;
+Q.reichsblock_prescan_votes = (Q.reichsblock_prescan_votes / Q.total_pres_votes) * 100;
+Q.simons_votes = (Q.simons_votes / Q.total_pres_votes) * 100;
+Q.ddp_prescan_votes = (Q.ddp_prescan_votes / Q.total_pres_votes) * 100;
+Q.z_prescan_votes = (Q.z_prescan_votes / Q.total_pres_votes) * 100;
+Q.bvp_prescan_votes = (Q.bvp_prescan_votes / Q.total_pres_votes) * 100;
+Q.volksblock_prescan_votes = (Q.volkish_prescan_votes / Q.total_pres_votes) * 100;
+Q.kpd_prescan_votes = (Q.kpd_prescan_votes / Q.total_pres_votes) * 100;
+Q.pro_unit_prescan_votes = (Q.pro_unit_prescan_votes / Q.total_pres_votes) * 100;
+Q.spd_prescan_votes = (Q.spd_prescan_votes / Q.total_pres_votes) * 100;
+
+
+if (Q.bour_unit_prescan_votes >= 50) Q.bourgeois_unity_win = 1;
+if (Q.pro_unit_prescan_votes >= 50) Q.proletarian_unity_win = 1;
+if (Q.reichsblock_prescan_votes >= 50) Q.reichsblock_win = 1;
+if (Q.simons_votes >= 50) Q.simons_win = 1;
+if (Q.z_prescan_votes >= 50) Q.z_win = 1;
+if (Q.spd_prescan_votes >= 50) Q.spd_win = 1;
+if (Q.ddp_prescan_votes >= 50) Q.ddp_win = 1;
+if (Q.kpd_prescan_votes >= 50) Q.kpd_win = 1;
+// BVP or Ludendorff won't win anyways
+
+// shamelessssly stealing modmans checking system for majorities atp
+Q.any_majority = Q.bourgeois_unity_win | Q.proletarian_unity_win | Q.reichsblock_win | Q.simons_win | Q.z_win | Q.spd_win | Q.ddp_win | Q.kpd_win
+
+
+Q.bour_unit_prescan_votes = Math.round(Q.bour_unit_prescan_votes * 10) / 10;
+Q.reichsblock_prescan_votes = Math.round(Q.reichsblock_prescan_votes * 10) / 10;
+Q.simons_votes = Math.round(Q.simons_votes * 10) / 10;
+Q.ddp_prescan_votes = Math.round(Q.ddp_prescan_votes * 10) / 10;
+Q.z_prescan_votes = Math.round(Q.z_prescan_votes * 10) / 10;
+Q.bvp_prescan_votes = Math.round(Q.bvp_prescan_votes * 10) / 10;
+Q.volksblock_prescan_votes = Math.round(Q.volksblock_prescan_votes * 10) / 10;
+Q.kpd_prescan_votes = Math.round(Q.kpd_prescan_votes * 10) / 10;
+Q.pro_unit_prescan_votes = Math.round(Q.pro_unit_prescan_votes * 10) / 10;
+Q.spd_prescan_votes = Math.round(Q.spd_prescan_votes * 10) / 10;
+
+
+
+
+if (Q.kpd_prescan && Q.kpd_prescan_votes < 5 && Q.spd_prescan){
+     Q.workers_kpd -= 3;
+     Q.workers_spd += 3;
+     Q.unemployed_kpd -= 3;
+     Q.unemployed_spd += 2;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+!}
+go-to: achievement_calculations
+
+
+
+@achievement_calculation
+on-arrival: {!
+// just copying that one too
+!}
+go-to: !!!!!!!!!!!!!!!!!!!!!! THIS CAN''T BE LEFT EMPTY !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+@the_winner_issssss
+go-to: no_majority_round1 if any_majority == 0; bourgeois_unity_win if bourgeois_unity_win == 1; proletarian_unity_win if proletarian_unity_win == 1; reichsblock_win if reichsblock_win == 1; simons_win if simons_win == 1; spd_win if spd_win == 1; ddp_win if ddp_win == 1; z_win if z_win == 1
+
+
+Results:
+
+[? if bourgeois_prescan: [? if bourgeois_prescan == "Wilhelm Marx": <span style="color: [+ z_colour +];">**Wilhelm Marx**</span> ?][? if bourgeois_prescan == "Walter Simons": <span style="color: [+ other_colour +];">**Walter Simons**</span> ?][? if bourgeois_prescan == "Karl Jarres": <span style="color: [+ dvp_colour +];">**Karl Jarres**</span> ?][? if bourgeois_prescan == "Siegfried von Karforff": <span style="color: [+ dvp_colour +];">**Siegfried von Kardorff**</span> ?][? if bourgeois_prescan == "Hans Luther": <span style="color: [+ other_colour +];">**Hans Luther**</span> ?] [+ bour_unit_prescan_votes +]% ?]
+
+[? if reichsblock_prescan: [? if reichsblock_prescan == "Karl Jarres" or reichsblock_prescan == "Rudolf Heinze": <span style="color: [+ dvp_colour +];">**[+ reichsblock_prescan +]**</span> ?][? if reichsblock_prescan == "Kuno von Westrap": <span style="color: [+ dnvp_colour +];">**[+ reichsblock_prescan +]**</span> ?] [+ reichsblock_prescan +]% ?]
+
+[? if proletarian_prescan: [? if proletarian_prescan == "Georg Ledebour": <span style="color: [+ ledebour_colour +];">**Georg Ledebour**</span> ?][? if proletarian_prescan == "Kurt Rosenfeld": <span style="color: [+ rosenfeld_colour +];">**Kurt Rosenfeld**</span> ?] [+ pro_unit_prescan_votes +]% ?]
+
+[? if spd_prescan: <span style="color: [+ spd_colour +];">**[+ spd_prescan +]**</span> [+ spd_prescan_votes +]%  ?]
+
+[? if spd_support_simons == 1: <span style="color: [+ i_colour +];">**Walter Simons**</span> [+ simons_votes +]%  ?]
+
+[? if center_prescan: <span style="color: [+ z_colour +];">**[+ center_prescan +]**</span> [+ z_prescan_votes +]% ?]
+
+[? if kpd_prescan: <span style="color: [+ kpd_colour +];">**[+ kpd_prescan +]**</span> [+ kpd_prescan_votes +]% ?]
+
+[? if not ddp_prescan == "Walter Simons": <span style="color: [+ ddp_colour +];">**[+ ddp_prescan +]**</span> [+ ddp_prescan_votes +]% ?]
+
+[? if bvp_prescan: <span style="color: [+ bvp_colour +];">**[+ bvp_prescan +]**</span> [+ bvp_prescan_votes +]% ?]
+
+[? if nsdap_prescan: <span style="color: [+ nsdap_colour +];">**[+ nsdap_prescan +]**</span> [+ volkish_prescan_votes +]% ?]
+
+
+
+@z_win
+go-to: marx_win if z_prescan == "Wilhelm Marx"; hermes_win if z_prescan == "Andreas Hermes"
+
+@ddp_win
+go-to: gessler_win if ddp_prescan == "Otto Gessler"; hellpach_win if ddp_prescan == "Willy Hellpach"
+
+@kpd_win
+go-to: thaelmann_win
+
+@reichsblock_win
+go-to: jarres_win if reichsblock_prescan == "Karl Jarres"; heinze_win if reichsblock_prescan == "Rudolf Heinze"
+
+@bourgeois_unity_win
+go-to: marx_win_unity if bourgeois_prescan == "Wilhelm Marx"
+
+@proletarian_unity_win
+go-to: ledebour_win if proletarian_prescan == "Georg Ledebour"; rosenfeld_win if proletarian_prescan == "Kurt Rosenfeld"
+
+
+@marx_win 
+on-arrival: president = "Marx"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
+
+Wilhelm Marx has won the presidential election, highlighting his centrist non-partisan course as the only acceptable way over the extremes running against him. He won't be very different from Ebert in most regards.
+
+@hermes_win
+on-arrival: president = "Hermes"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
+
+Wilhelm Marx has won the presidential election, highlighting his centrist non-partisan course as the only acceptable way over the extremes running against him. He won't be very different from Ebert in most regards.
+
+@gessler_win 
+on-arrival: president = "Gessler"; president_party = "DDP"; president_ideology = "moderate"; rural_ddp += 1; old_middle_ddp += 4; new_middle_ddp += 3
+
+Otto Gessler has won the presidential race. His military background may still make a bad impression abroad, despite the massive improvement in our western relations.
+
+@hellpach_win
+on-arrival: president = "Hellpach"; president_party = "DDP"; president_ideology = "moderate"; rural_ddp += 2; old_middle_ddp += 4; new_middle_ddp += 3
+
+The fact that Willy Hellpach managed to win is utilized by the DDP to show that they are infact still a political force to be considered, as opposed to the dying party they were made to be...
+
+@jarres_win
+on-arrival: president = "Jarres"; president_party = "DVP"; president_ideology = "right"; rural_dvp += 3; old_middle_dvp += 4; new_middle_dvp += 4
+
+Oh boy...
+
+@heinze_win
+on-arrival: president = "Heinze"; president_party = "DVP"; president_ideology = "right"; rural_dvp += 3; old_middle_dvp += 4; new_middle_dvp += 4
+
+Oh boy...
+
+@marx_win_unity
+on-arrival: president = "Marx"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
+
+Wilhelm Marx highlights his moderate course and proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
+
+@thaelmann_win
+on-arrival: president = "Thälmann"; president_party = "KPD"; president_ideology = "left"; workers_kpd += 4; unemployed_kpd += 3; rural_kpd += 1
+
+Dear player, I don't feel like coding this stuff, so please don't do Thälmann and just stick to Ledebour next time, ok?
+
+@ledebour_win
+on-arrival: president = "Ledebour"; president_party = ledebour_in; president_ideology = "left"; sb_influence *= 2 if ledebour_in == "SB"; workers_uspd += 4 if ledebour_in == "USPD"
+
+Ledebour proclaims, he will serve as the president of the working class; and all opressed people. This is a historic win - some even say: 1919 is avenged...
+
+@rosenfeld_win
+on-arrival: president = "Rosenfeld"; president_party = rosenfeld_in; president_ideology = "left"; sb_influence *= 2 if rosenfeld_in == "SB"; workers_uspd += 4 if rosenfeld_in == "USPD"; workers_spd += 4 if rosenfeld_in == "SPD"
+
+
+
+
+
+
+@no_majority_round1
+on-arrival: no_winner_in_25 = 1
+
+No majority could be reached in the first round. The constitution says that the candidate reaching a plurality in the next round will win the presidency.
+
+[? if bvp_prescan: [+ bvp_prescan +] has withdrawn his candidacy. ?]
+
+[? if ddp_prescan and not spd_supports_ddp: [+ ddp_prescan +] has withdrawn his candidacy. ?]
+
+[? if z_prescan_votes < ddp_prescan_votes: [+ z_prescan +] has withdrawn his candidacy. ?]
+
+[? if z_prescan_votes < simons_votes: [+ z_prescan +] has withdrawn his candidacy. ?]
+
+[? if spd_prescan and spd_prescan_votes < 33 and bvp_prescan: Should we withdraw as well? ?]
