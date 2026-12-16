@@ -628,6 +628,7 @@ view-if: no_spd_participation == 0
 
 - @uspd_endorsement: Get the <span style="color: [+ uspd_colour +];">**USPD**</span> to support us
 - @aspd_endorsment: Get the <span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span> to support us
+- @whydoesthisnotwork: Continue
 
 @uspd_endorsement
 view-if: uspd_joined < 3 and uspd_prs_support == "none"
@@ -643,7 +644,7 @@ choose-if: spd_supports_center or spd_supports_ddp or spd_support_simons or spd_
 on-arrival: aspd_spd_joint_campaign = 1
 unavailable-subtitle: The <span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span> would prefer to support a bourgeois candidate.
 
-
+@whydoesthisnotwork
 
 
 
