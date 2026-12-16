@@ -429,7 +429,7 @@ view-if: ledebour_unity_candidate == 0 and rosenfeld_unity_candidate == 0
 @rosenfeld_spd_run
 subtitle: He is the preferred candidate of the left.
 view-if: rosenfeld_in == "SPD"
-choose-if: left_strength >= 65 or spd_party_leader_3 == "Rosenfeld"
+choose-if: left_strength >= 35 or spd_party_leader_3 == "Rosenfeld"
 unavailable-subtitle: Rosenfeld is too left-wing for the party
 on-arrival: spd_prescan = "Kurt Rosenfeld"
 go-to: view_running_candidates
@@ -438,7 +438,7 @@ go-to: view_running_candidates
 @scheidemann_run
 subtitle: He is quite experienced and appeals to our center.
 view-if: scheidemann_in == "SPD"
-choose-if: center_strength >= 50 or scheidemann_advisor == 1
+choose-if: center_strength >= 25 or scheidemann_advisor == 1
 unavailable-subtitle: Scheidemann is just too old and boring.
 on-arrival: spd_prescan = "Pilipp Scheideman"
 go-to: view_running_candidates
