@@ -80,8 +80,8 @@ if (Q.ddp_prescan == "Willy Helppach" || Q.ddp_prescan == "Otto Gessler") {
 Q.ddp_prescan_votes += Q.ddp_votes;
 
 if (Q.aspd_prs_support = "DDP") {
-     if (!Q.national_right_sapd) { Q.ddp_prescan_votes += Q.aspd_votes;
-     } else {
+     if (!Q.national_right_sapd && Q.aspd_votes > 0) { Q.ddp_prescan_votes += Q.aspd_votes;
+     } else if (Q.ors_aspd > 0) {
 Q.ddp_prescan_votes += Q.ors_aspd;
      }
 
