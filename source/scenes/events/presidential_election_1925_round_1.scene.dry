@@ -1,6 +1,6 @@
 title: Presidential Election
 view-if: your_mother == "presidente americano"
-new-page: ture
+new-page: true
 on-arrival: {!
 
 Q.bour_unit_prescan_votes = 0;
