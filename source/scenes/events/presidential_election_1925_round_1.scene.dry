@@ -368,7 +368,7 @@ Results:
 
 [? if kpd_prescan: <span style="color: [+ kpd_colour +];">**[+ kpd_prescan +]**</span> [+ kpd_prescan_votes +]% ?]
 
-[? if not ddp_prescan == "Walter Simons": <span style="color: [+ ddp_colour +];">**[+ ddp_prescan +]**</span> [+ ddp_prescan_votes +]% ?]
+[? if not ddp_prescan == "Walter Simons" and ddp_prescan: <span style="color: [+ ddp_colour +];">**[+ ddp_prescan +]**</span> [+ ddp_prescan_votes +]% ?]
 
 [? if bvp_prescan: <span style="color: [+ bvp_colour +];">**[+ bvp_prescan +]**</span> [+ bvp_prescan_votes +]% ?]
 
