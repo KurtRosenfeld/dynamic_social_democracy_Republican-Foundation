@@ -354,7 +354,7 @@ Results:
 
 [? if bourgeois_prescan: [? if bourgeois_prescan == "Wilhelm Marx": <span style="color: [+ z_colour +];">**Wilhelm Marx**</span> ?][? if bourgeois_prescan == "Walter Simons": <span style="color: [+ other_colour +];">**Walter Simons**</span> ?][? if bourgeois_prescan == "Karl Jarres": <span style="color: [+ dvp_colour +];">**Karl Jarres**</span> ?][? if bourgeois_prescan == "Siegfried von Karforff": <span style="color: [+ dvp_colour +];">**Siegfried von Kardorff**</span> ?][? if bourgeois_prescan == "Hans Luther": <span style="color: [+ other_colour +];">**Hans Luther**</span> ?] [+ bour_unit_prescan_votes +]% ?]
 
-[? if reichsblock_prescan: [? if reichsblock_prescan == "Karl Jarres" or reichsblock_prescan == "Rudolf Heinze": <span style="color: [+ dvp_colour +];">**[+ reichsblock_prescan +]**</span> ?][? if reichsblock_prescan == "Kuno von Westrap": <span style="color: [+ dnvp_colour +];">**[+ reichsblock_prescan +]**</span> ?] [+ reichsblock_prescan +]% ?]
+[? if reichsblock_prescan: [? if reichsblock_prescan == "Karl Jarres" or reichsblock_prescan == "Rudolf Heinze": <span style="color: [+ dvp_colour +];">**[+ reichsblock_prescan_votes +]**</span> ?][? if reichsblock_prescan == "Kuno von Westrap": <span style="color: [+ dnvp_colour +];">**[+ reichsblock_prescan_votes +]**</span> ?] [+ reichsblock_prescan +]% ?]
 
 [? if proletarian_prescan: [? if proletarian_prescan == "Georg Ledebour": <span style="color: [+ ledebour_colour +];">**Georg Ledebour**</span> ?][? if proletarian_prescan == "Kurt Rosenfeld": <span style="color: [+ rosenfeld_colour +];">**Kurt Rosenfeld**</span> ?] [+ pro_unit_prescan_votes +]% ?]
 
