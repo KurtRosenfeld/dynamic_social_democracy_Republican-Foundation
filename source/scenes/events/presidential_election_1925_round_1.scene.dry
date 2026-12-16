@@ -376,7 +376,7 @@ Results:
 
 
 @z_win
-go-to: marx_win if z_prescan == "Wilhelm Marx"; hermes_win if z_prescan == "Andreas Hermes"
+go-to: marx_win if z_prescan == "Wilhelm Marx"; hermes_win if z_prescan == "Andreas Hermes"; stegerwald_win if z_prescan == "Adam Stegerwald"
 
 @ddp_win
 go-to: gessler_win if ddp_prescan == "Otto Gessler"; hellpach_win if ddp_prescan == "Willy Hellpach"
@@ -393,6 +393,12 @@ go-to: marx_win_unity if bourgeois_prescan == "Wilhelm Marx"
 @proletarian_unity_win
 go-to: ledebour_win if proletarian_prescan == "Georg Ledebour"; rosenfeld_win if proletarian_prescan == "Kurt Rosenfeld"
 
+@spd_win
+go-to: rosenfeld_win if spd_prescan == "Kurt Rosenfeld"; braun_win if spd_prescan == "Otto Braun"; scheidemann_win if spd_prescan == "Philipp Scheidemann"
+
+
+@simons_win
+on-arrival: president = "Simons"; president_party = "I"; president_ideology = "moderate"
 
 @marx_win 
 on-arrival: president = "Marx"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
@@ -402,7 +408,11 @@ Wilhelm Marx has won the presidential election, highlighting his centrist non-pa
 @hermes_win
 on-arrival: president = "Hermes"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
 
-Wilhelm Marx has won the presidential election, highlighting his centrist non-partisan course as the only acceptable way over the extremes running against him. He won't be very different from Ebert in most regards.
+Andreas Hermes has won the presidential election, highlighting his centrist non-partisan course as the only acceptable way over the extremes running against him. He won't be very different from Ebert in most regards.
+
+@stegerwald_win
+on-arrival: president = "Stegerwald"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3; workers_z += 3
+
 
 @gessler_win 
 on-arrival: president = "Gessler"; president_party = "DDP"; president_ideology = "moderate"; rural_ddp += 1; old_middle_ddp += 4; new_middle_ddp += 3
@@ -437,12 +447,17 @@ Dear player, I don't feel like coding this stuff, so please don't do Thälmann a
 @ledebour_win
 on-arrival: president = "Ledebour"; president_party = ledebour_in; president_ideology = "left"; sb_influence *= 2 if ledebour_in == "SB"; workers_uspd += 4 if ledebour_in == "USPD"
 
-Ledebour proclaims, he will serve as the president of the working class; and all opressed people. This is a historic win - some even say: 1919 is avenged...
+Ledebour proclaims, he will serve as the president of the working """""""!class!"""""""""; and all opressed people. This is a historic win - some even say: 1919 is avenged...
 
 @rosenfeld_win
 on-arrival: president = "Rosenfeld"; president_party = rosenfeld_in; president_ideology = "left"; sb_influence *= 2 if rosenfeld_in == "SB"; workers_uspd += 4 if rosenfeld_in == "USPD"; workers_spd += 4 if rosenfeld_in == "SPD"
 
 
+@braun_win
+on-arrival: president = "Braun"; president_party = braun_in; president_ideology = "left"; reformist_dissent -= 12; rural_spd += 3; new_middle_spd += 2
+
+@scheidemann_win
+on-arrival: president = "Scheidemann"; president_party = scheidemann_in; president_ideology = "left"; center_dissent -= 12; rural_spd += 1; new_middle_spd += 2; workers_spd += 2
 
 
 
