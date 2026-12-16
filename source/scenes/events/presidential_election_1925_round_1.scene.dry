@@ -336,7 +336,7 @@ if (Q.kpd_prescan && Q.kpd_prescan_votes < 5 && Q.spd_prescan){
 
 
 !}
-go-to: achievement_calculations
+go-to: the_winner_issssss
 
 
 
@@ -344,7 +344,7 @@ go-to: achievement_calculations
 on-arrival: {!
 // just copying that one too
 !}
-go-to: !!!!!!!!!!!!!!!!!!!!!! THIS CAN''T BE LEFT EMPTY !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
 
 
 @the_winner_issssss
