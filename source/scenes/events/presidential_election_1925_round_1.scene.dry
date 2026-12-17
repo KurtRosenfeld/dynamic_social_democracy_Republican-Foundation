@@ -8,7 +8,7 @@ Q.reichsblock_prescan_votes = 0;
 Q.pro_unit_prescan_votes = 0;
 Q.simons_votes = 0;
 Q.ddp_prescan_votes = 0;
-Q.z_prescan_votes = 0;
+Q.center_prescan_votes = 0;
 Q.bvp_prescan_votes = 0;
 Q.volkisch_prescan_votes = 0;
 Q.kpd_prescan_votes = 0;
@@ -30,9 +30,9 @@ Q.bour_unit_prescan_votes += Q.other_votes;
 Q.bour_unit_prescan_votes += Q.dnvp_votes;
 // addsome völkisch dissenters stuff or dvfp bourgeois support depending on candidate
 
-} else {
+}
 
-if (Q.reichsblock_prescan)
+if (Q.reichsblock_prescan) {
 
 // Reichsblock
 Q.reichsblock_prescan_votes += Q.dvp_votes;
@@ -45,7 +45,7 @@ Q.reichsblock_prescan_votes += Q.ors_lb;
 
 if (Q.pro_republic < 60) {Q.reichsblock_prescan_votes += Q.ors_rest;}
 
-
+}
 
 if (Q.spd_support_simons) {
 
@@ -86,7 +86,7 @@ Q.simons_votes += Q.spd_votes*0.65;
 
 
 
-} else if (Q.ddp_prescan) {
+} else (Q.ddp_prescan) {
 
 // DDP
 Q.ddp_prescan_votes += Q.ddp_votes;
@@ -141,53 +141,54 @@ Q.ddp_prescan_votes += Q.spd_votes*0.70;
 
 } 
 
-if (Q.z_prescan) {
+if (Q.center_prescan) {
 
 // Z
-Q.z_prescan_votes += Q.z_minus_bvp_votes;
+Q.center_prescan_votes += Q.z_minus_bvp_votes;
 
-if (Q.pro_republic >= 60) {Q.z_prescan_votes += Q.ors_rest;}
+if (Q.pro_republic >= 60) {Q.center_prescan_votes += Q.ors_rest;}
 
 if (Q.spd_supports_z) {
 
 if (Q.ideology == "reformist" && Q.dissent < 10) {
-Q.z_prescan_votes += Q.spd_votes;
+Q.center_prescan_votes += Q.spd_votes;
 
 } else if (Q.ideology == "reformist" && Q.dissent < 20) {
-Q.z_prescan_votes += Q.spd_votes*0.87;
+Q.center_prescan_votes += Q.spd_votes*0.87;
 
 } else if (Q.ideology == "reformist" && Q.dissent < 30) {
-     Q.z_prescan_votes += Q.spd_votes*0.77;
-} else {Q.z_prescan_votes += Q.spd_votes*0.6;}
+     Q.center_prescan_votes += Q.spd_votes*0.77;
+} else {Q.center_prescan_votes += Q.spd_votes*0.6;}
 
 if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
-Q.z_prescan_votes += Q.spd_votes*0.95;
+Q.center_prescan_votes += Q.spd_votes*0.95;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 20) {
-Q.z_prescan_votes += Q.spd_votes*0.8;
+Q.center_prescan_votes += Q.spd_votes*0.8;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 30) {
-     Q.z_prescan_votes += Q.spd_votes*0.7;
-} else {Q.z_prescan_votes += Q.spd_votes*0.55;}
+     Q.center_prescan_votes += Q.spd_votes*0.7;
+} else {Q.center_prescan_votes += Q.spd_votes*0.55;}
 
 
 if (Q.ideology == "left" && Q.dissent < 10) {
-Q.z_prescan_votes += Q.spd_votes*0.85;
+Q.center_prescan_votes += Q.spd_votes*0.85;
 
 } else if (Q.ideology == "left" && Q.dissent < 20) {
-Q.z_prescan_votes += Q.spd_votes*0.70;
+Q.center_prescan_votes += Q.spd_votes*0.70;
 
 } else if (Q.ideology == "left" && Q.dissent < 30) {
-     Q.z_prescan_votes += Q.spd_votes*0.60;
-} else {Q.z_prescan_votes += Q.spd_votes*0.45;}
+     Q.center_prescan_votes += Q.spd_votes*0.60;
+} else {Q.center_prescan_votes += Q.spd_votes*0.45;}
 
 
 }
 
 
-// BVP
+
 } 
 
+// BVP
 if (Q.bvp_prescan) {
 
 Q.bvp_prescan_votes += Q.bvp_votes;
@@ -296,14 +297,14 @@ if (Q.aspd_prs_support == "SPD") {Q.spd_prescan_votes += Q.aspd_votes;}
 }
 
 
-Q.total_pres_votes = (Q.bour_unit_prescan_votes + Q.reichsblock_prescan_votes + Q.simons_votes + Q.ddp_prescan_votes + Q.z_prescan_votes + Q.bvp_prescan_votes + Q.volkisch_prescan_votes + Q.pro_unit_prescan_votes + Q.kpd_prescan_votes + Q.spd_prescan_votes);
+Q.total_pres_votes = (Q.bour_unit_prescan_votes + Q.reichsblock_prescan_votes + Q.simons_votes + Q.ddp_prescan_votes + Q.center_prescan_votes + Q.bvp_prescan_votes + Q.volkisch_prescan_votes + Q.pro_unit_prescan_votes + Q.kpd_prescan_votes + Q.spd_prescan_votes);
 
 
 Q.bour_unit_prescan_votes = (Q.bour_unit_prescan_votes / Q.total_pres_votes) * 100;
 Q.reichsblock_prescan_votes = (Q.reichsblock_prescan_votes / Q.total_pres_votes) * 100;
 Q.simons_votes = (Q.simons_votes / Q.total_pres_votes) * 100;
 Q.ddp_prescan_votes = (Q.ddp_prescan_votes / Q.total_pres_votes) * 100;
-Q.z_prescan_votes = (Q.z_prescan_votes / Q.total_pres_votes) * 100;
+Q.center_prescan_votes = (Q.center_prescan_votes / Q.total_pres_votes) * 100;
 Q.bvp_prescan_votes = (Q.bvp_prescan_votes / Q.total_pres_votes) * 100;
 Q.volkisch_prescan_votes = (Q.volkisch_prescan_votes / Q.total_pres_votes) * 100;
 Q.kpd_prescan_votes = (Q.kpd_prescan_votes / Q.total_pres_votes) * 100;
@@ -315,7 +316,7 @@ if (Q.bour_unit_prescan_votes >= 50) Q.bourgeois_unity_win = 1;
 if (Q.pro_unit_prescan_votes >= 50) Q.proletarian_unity_win = 1;
 if (Q.reichsblock_prescan_votes >= 50) Q.reichsblock_win = 1;
 if (Q.simons_votes >= 50) Q.simons_win = 1;
-if (Q.z_prescan_votes >= 50) Q.z_win = 1;
+if (Q.center_prescan_votes >= 50) Q.z_win = 1;
 if (Q.spd_prescan_votes >= 50) Q.spd_win = 1;
 if (Q.ddp_prescan_votes >= 50) Q.ddp_win = 1;
 if (Q.kpd_prescan_votes >= 50) Q.kpd_win = 1;
@@ -329,7 +330,7 @@ Q.bour_unit_prescan_votes = Math.round(Q.bour_unit_prescan_votes * 10) / 10;
 Q.reichsblock_prescan_votes = Math.round(Q.reichsblock_prescan_votes * 10) / 10;
 Q.simons_votes = Math.round(Q.simons_votes * 10) / 10;
 Q.ddp_prescan_votes = Math.round(Q.ddp_prescan_votes * 10) / 10;
-Q.z_prescan_votes = Math.round(Q.z_prescan_votes * 10) / 10;
+Q.center_prescan_votes = Math.round(Q.center_prescan_votes * 10) / 10;
 Q.bvp_prescan_votes = Math.round(Q.bvp_prescan_votes * 10) / 10;
 Q.volkisch_prescan_votes = Math.round(Q.volkisch_prescan_votes * 10) / 10;
 Q.kpd_prescan_votes = Math.round(Q.kpd_prescan_votes * 10) / 10;
@@ -385,7 +386,7 @@ Results:
 
 [? if spd_support_simons == 1: <span style="color: [+ i_colour +];">**Walter Simons**</span> [+ simons_votes +]%  ?]
 
-[? if center_prescan: <span style="color: [+ z_colour +];">**[+ center_prescan +]**</span> [+ z_prescan_votes +]% ?]
+[? if center_prescan: <span style="color: [+ z_colour +];">**[+ center_prescan +]**</span> [+ center_prescan_votes +]% ?]
 
 [? if kpd_prescan: <span style="color: [+ kpd_colour +];">**[+ kpd_prescan +]**</span> [+ kpd_prescan_votes +]% ?]
 
@@ -398,7 +399,7 @@ Results:
 
 
 @z_win
-go-to: marx_win if z_prescan == "Wilhelm Marx"; hermes_win if z_prescan == "Andreas Hermes"; stegerwald_win if z_prescan == "Adam Stegerwald"
+go-to: marx_win if center_prescan == "Wilhelm Marx"; hermes_win if center_prescan == "Andreas Hermes"; stegerwald_win if center_prescan == "Adam Stegerwald"
 
 @ddp_win
 go-to: gessler_win if ddp_prescan == "Otto Gessler"; hellpach_win if ddp_prescan == "Willy Hellpach"
@@ -493,8 +494,8 @@ No majority could be reached in the first round. The constitution says that the 
 
 [? if ddp_prescan and not spd_supports_ddp: [+ ddp_prescan +] has withdrawn his candidacy. ?]
 
-[? if z_prescan_votes < ddp_prescan_votes: [+ z_prescan +] has withdrawn his candidacy. ?]
+[? if center_prescan_votes < ddp_prescan_votes: [+ center_prescan +] has withdrawn his candidacy. ?]
 
-[? if z_prescan_votes < simons_votes: [+ z_prescan +] has withdrawn his candidacy. ?]
+[? if center_prescan_votes < simons_votes: [+ center_prescan +] has withdrawn his candidacy. ?]
 
 [? if spd_prescan and spd_prescan_votes < 33 and bvp_prescan: Should we withdraw as well? ?]
