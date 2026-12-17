@@ -607,12 +607,7 @@ if (Q.true_other_r) Q.true_other_r = Math.round(Q.true_other_r * 10) / 10;
 
 Q.true_other_votes = Q.other_votes - Q.cnblp_votes - Q.wp_votes - Q.csvd_votes - Q.aspd_votes - Q.dbp_votes - Q.dhp_votes - Q.lb_votes - Q.vrp_votes;
 
-if (!Q.bavaria_spd) Q.bvp_votes = Q.z_votes*0.2;
-if (Q.bavaria_spd) Q.bvp_votes = Q.z_votes*0.1;
-if (Q.election_boycott) {
-    if (!Q.bavaria_spd && Q.z_boycott_efficacy >= 0.74) Q.bvp_votes = Q.z_votes_pre*0.2;
-    if (Q.bavaria_spd && Q.z_boycott_efficacy >= 0.74) Q.bvp_votes = Q.z_votes_pre*0.1;
-}
+
 if (Q.bvp_votes > 3.6 && !Q.cvp_formed) {
     Q.bvp_votes = 3.6;
 } else if (Q.bvp_votes > 3.9 && Q.cvp_formed) {
