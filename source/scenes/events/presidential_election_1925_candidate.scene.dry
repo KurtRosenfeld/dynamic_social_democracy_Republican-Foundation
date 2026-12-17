@@ -259,7 +259,7 @@ on-arrival: bvp_prescan = "Heinrich Held"
 
 @held_run
 face-image: img/portraits/HeldHeinrich.jpg
-go-to: ddp
+go-to: ddp if spd_support_simons; communist if not spd_support_simons
 
 Heinrich Held is very Bavarian (idk).
 
