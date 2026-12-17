@@ -86,7 +86,7 @@ Q.simons_votes += Q.spd_votes*0.65;
 
 
 
-} else (Q.ddp_prescan) {
+} else if (Q.ddp_prescan) {
 
 Q.ddp_prescan_votes += Q.ddp_votes;
 
