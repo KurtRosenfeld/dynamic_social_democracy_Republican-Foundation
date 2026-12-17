@@ -397,7 +397,7 @@ Q.socialism_disp = Math.floor(Q.socialism);
 </div>
 
 <script>
-  let click_other = 0;
+  let click_center = 0;
   document.getElementById('center-pats').addEventListener('click', () => {
     click_center = 1 - click_center;
     document.getElementById('center-friends').style.display = click_center ? 'block' : 'none';
