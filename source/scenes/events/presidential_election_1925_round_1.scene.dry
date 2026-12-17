@@ -32,9 +32,9 @@ Q.bour_unit_prescan_votes += Q.dnvp_votes;
 
 }
 
+// Reichsblock
 if (Q.reichsblock_prescan) {
 
-// Reichsblock
 Q.reichsblock_prescan_votes += Q.dvp_votes;
 
 Q.reichsblock_prescan_votes += Q.dnvp_votes;
@@ -47,9 +47,9 @@ if (Q.pro_republic < 60) {Q.reichsblock_prescan_votes += Q.ors_rest;}
 
 }
 
+// Simons and DDP
 if (Q.spd_support_simons) {
 
-// Simons
 Q.simons_votes += Q.ddp_votes;
 
 if (Q.ideology == "reformist" && Q.dissent < 10) {
@@ -88,7 +88,6 @@ Q.simons_votes += Q.spd_votes*0.65;
 
 } else (Q.ddp_prescan) {
 
-// DDP
 Q.ddp_prescan_votes += Q.ddp_votes;
 
 if (Q.aspd_prs_support == "DDP") {
@@ -141,9 +140,9 @@ Q.ddp_prescan_votes += Q.spd_votes*0.70;
 
 } 
 
+// Z
 if (Q.center_prescan) {
 
-// Z
 Q.center_prescan_votes += Q.z_minus_bvp_votes;
 
 if (Q.pro_republic >= 60) {Q.center_prescan_votes += Q.ors_rest;}
@@ -202,9 +201,9 @@ Q.bvp_prescan_votes += Q.ors_dhp*0.8;
 
 } 
 
+// NSDAP
 if (Q.nsdap_prescan) {
 
-// NSDAP
 Q.volkisch_prescan_votes += Q.nsdap_votes;
 
 Q.volkisch_prescan_votes += Q.dtsp_votes*0.7;
@@ -215,9 +214,9 @@ Q.volkisch_prescan_votes += Q.dvfp_votes;
 
 }
 
+// KPD
 if (Q.kpd_prescan) {
 
-// KPD
 Q.kpd_prescan_votes += Q.kpd_votes;
 
 if (Q.uspd_prs_support == "KPD") {Q.kpd_prescan_votes += Q.uspd_votes;}
@@ -336,22 +335,6 @@ Q.volkisch_prescan_votes = Math.round(Q.volkisch_prescan_votes * 10) / 10;
 Q.kpd_prescan_votes = Math.round(Q.kpd_prescan_votes * 10) / 10;
 Q.pro_unit_prescan_votes = Math.round(Q.pro_unit_prescan_votes * 10) / 10;
 Q.spd_prescan_votes = Math.round(Q.spd_prescan_votes * 10) / 10;
-
-
-
-
-if (Q.kpd_prescan && Q.kpd_prescan_votes < 5 && Q.spd_prescan){
-     Q.workers_kpd -= 3;
-     Q.workers_spd += 3;
-     Q.unemployed_kpd -= 3;
-     Q.unemployed_spd += 2;
-}
-
-
-
-
-
-
 
 
 
