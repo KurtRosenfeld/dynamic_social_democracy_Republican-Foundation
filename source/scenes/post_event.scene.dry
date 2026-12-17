@@ -605,7 +605,12 @@ Q.prussia_gov = "SPD"; Q.prussia_spd = 1;}
 
 Q.reichstag_seats_for_smart_people = Q.reichstag_size*100;
 
-Q.bvp_votes = Q.z_votes*0.2;
+if (Q.bvp_r_bavaria >= 40) { Q.bvp_votes = Q.z_votes*0.2;
+} else if (Q.bvp_r_bavaria >= 30) { Q.bvp_votes = Q.z_votes*0.15;
+} else if (Q.bvp_r_bavaria >= 20) { Q.bvp_votes = Q.z_votes*0.11;
+} else if (Q.bvp_r_bavaria >= 10) { Q.bvp_votes = Q.z_votes*0.8;
+} else if (Q.bvp_r_bavaria >= 1) { Q.bvp_votes = Q.z_votes*0.4;
+} else { Q.bvp_votes = Q.z_votes*0.1; }
 
 Q.z_minus_bvp_votes = parseFloat((Q.z_votes - Q.bvp_votes).toFixed(1));
 Q.z_minus_bvp_r = parseFloat((Q.z_r - Q.bvp_r).toFixed(1));
