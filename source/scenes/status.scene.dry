@@ -386,7 +386,23 @@ Q.socialism_disp = Math.floor(Q.socialism);
 
 [? if national_right_spd: <span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span>: [+ aspd_votes +]% ?]
 
-<span style="color: [+ z_colour +];">**[+ z_party_name +]**</span> + <span style="color: #A2D8E0;">**BVP**</span>: [+ z_votes +]%
+<span id="center-pats" style="cursor:pointer">⇊ <span style="color: [+ z_colour +];">**[+ z_party_name +]**</span> + <span style="color: [+ bvp_colour +];">**BVP**</span>: </span> [+ z_votes +]%
+
+<div id="center-friends" style="display:none">
+
+<span style="color: [+ z_colour +];">**[+ z_party_name +]**</span>: [+ z_minus_bvp_votes +]%
+
+<span style="color: [+ bvp_colour +];">**BVP**</span>: [+ bvp_votes +]%
+
+</div>
+
+<script>
+  let click_other = 0;
+  document.getElementById('center-pats').addEventListener('click', () => {
+    click_center = 1 - click_center;
+    document.getElementById('center-friends').style.display = click_center ? 'block' : 'none';
+  });
+</script>
 
 <span style="color: [+ kpd_colour +];">**KPD**</span>: [+ kpd_votes +]%
 
