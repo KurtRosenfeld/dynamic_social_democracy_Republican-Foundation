@@ -571,7 +571,7 @@ Q.bavaria_seats = 155; // Bavaria
 Q.kpd_r_bavaria = 5;
 Q.uspd_r_bavaria = 9;
 Q.spd_r_bavaria = 16;
-Q.farm_r_bavaria = 8; Q.bavaria_farm = 1;
+Q.farm_r_bavaria = 8; Q.bavaria_dbp = 1;
 Q.ddp_r_bavaria = 8; Q.bavaria_ddp = 1;
 Q.bvp_r_bavaria = 42; Q.bavaria_bvp = 1;
 Q.dnvp_r_bavaria = 12; // maybe revert to rl later
