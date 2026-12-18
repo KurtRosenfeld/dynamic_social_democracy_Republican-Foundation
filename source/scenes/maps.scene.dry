@@ -1247,7 +1247,7 @@ transform="matrix(1.4769703,0,0,1.5660186,-13.671779,-6.2030639)">
 [? if csp_r_bavaria:     <p>CSP: [+ bavaria_csp : government +]</p>  ?]
 [? if ddp_r_bavaria:     <p>DDP: [+ bavaria_ddp : government +]</p>  ?]
 [? if true_z_r_bavaria:     <p>Z: [+ bavaria_z : government +]</p>  ?]
-[? if farm_r_bavaria:     <p>[+ dbp_name +]: [+ bavaria_farm : government +]</p>  ?]
+[? if farm_r_bavaria:     <p>[+ dbp_name +]: [+ bavaria_dbp : government +]</p>  ?]
 [? if true_other_r_bavaria:     <p>Others: [+ bavaria_true_other : government +]</p>  ?]
 [? if bvp_r_bavaria:     <p>BVP: [+ bavaria_bvp : government +]</p>  ?]
 [? if dvp_r_bavaria:     <p>DVP: [+ bavaria_dvp : government +]</p>  ?]
