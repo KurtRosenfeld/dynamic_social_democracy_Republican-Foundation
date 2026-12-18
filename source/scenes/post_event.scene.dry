@@ -245,14 +245,14 @@ if (Q.unemployed <= 1) {
 
 // Left party relation update
 
-if (Q.kpd_relation > 60) Q.uspd_relation += 2;
-if (Q.kpd_relation > 60) Q.sapd_relation += 3;
-if (Q.kpd_relation > 50) Q.sb_relation += 4;
-if (Q.kpd_relation > 50) Q.kpo_relation += 3;
-if (Q.kpd_relation > 70) Q.kapd_relation += 1;
+if (Q.kpd_relation > 60 && Q.uspd_relation <= 100) Q.uspd_relation += 2;
+if (Q.kpd_relation > 60 && Q.sapd_relation <= 100) Q.sapd_relation += 3;
+if (Q.kpd_relation > 50 && Q.sb_relation <= 100) Q.sb_relation += 4;
+if (Q.kpd_relation > 50 && Q.kpo_relation <= 160) Q.kpo_relation += 3;
+if (Q.kpd_relation > 70 && Q.kapd_relation <= 120) Q.kapd_relation += 1;
 
-if (Q.kpd_relation < 30) Q.sb_relation -= 5;
-if (Q.kpd_relation < 35) Q.kapd_relation -= 5;
+if (Q.kpd_relation < 30 && Q.sb_relation >= 34) Q.sb_relation -= 5;
+if (Q.kpd_relation < 35 && Q.kapd_relation >= 34) Q.kapd_relation -= 5;
 
 
 // party leader boni
