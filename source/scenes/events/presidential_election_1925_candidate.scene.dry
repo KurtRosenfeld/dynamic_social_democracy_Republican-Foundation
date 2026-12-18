@@ -327,15 +327,20 @@ Ernst Thälmann used to be a dock worker in Hamburg.
 
 @volkisch
 title: for title
+on-arrival: {!
 
+if ((Q.nsdap_votes + Q.dtsp_votes + Q.dvfp_votes) > 5) { Q.nsdap_campaining = "together"
+} else { Q.nsdap_campaining = "alone" }
+
+!}
 
 - @ludendorff_run: The NSDAP will support Erich von Ludendorff
-- @strasser_run: The NSDAP will support Otto Strasser
+- @strasser_run: The NSDAP will run Otto Strasser
 
 
 @ludendorff_run
 view-if: ludendorff_run_1925
-on-arrival: nsdap_prescan = "Erich von Ludendorff"
+on-arrival: nsdap_prescan = "Erich Ludendorff"
 face-image: img/portraits/Ludendorff.jpg
 go-to: proletarian if spd_support_simons == 0; view_running_candidates if spd_support_simons == 1
 
@@ -487,6 +492,10 @@ go-to: view_running_candidates
 
 [? if reichsblock_prescan: - <span style="color: #b8996f;">**WP**</span> ?]
 
+[? if nsdap_campaigning == "alone": <span style="color: #3D3D3D;">**DVFP**</span> ?]
+
+[? if nsdap_campaigning == "alone": <span style="color: #AA6E4F;">**DtSP**</span> ?]
+
 
 [? if proletarian_prescan == "Georg Ledebour": <span style="color: [+ ledebour_colour +];">**Georg Ledebour**</span> ?][? if proletarian_prescan == "Kurt Rosenfeld": <span style="color: [+ rosenfeld_colour +];">**Kurt Rosenfeld**</span> ?]
 
@@ -539,11 +548,15 @@ go-to: view_running_candidates
 [? if bvp_prescan: - <span style="color: #38C538;">**[+ dbp_name +]**</span> ?]
 
 
-[? if nsdap_prescan: <span style="color: [+ nsdap_colour +];">**[+ nsdap_prescan +]**</span> ?]
+[? if nsdap_prescan == "Gregor Strasser": <span style="color: [+ nsdap_colour +];">**[+ nsdap_prescan +]**</span> ?]
+
+[? if nsdap_prescan == "Erich Ludendorff": <span style="color: #3D3D3D;">**[+ nsdap_prescan +]**</span> ?]
 
 [? if nsdap_prescan: - <span style="color: [+ nsdap_colour +];">**NSDAP**</span> ?]
 
-(and maybe more, idk)
+[? if nsdap_campaigning == "together": <span style="color: #3D3D3D;">**DVFP**</span> ?]
+
+[? if nsdap_campaigning == "together": <span style="color: #AA6E4F;">**DtSP**</span> ?]
 
 - @minor_left_support: Who do the other worker's parties support?
 
@@ -619,6 +632,7 @@ on-arrival: spd_supports_kpd = 1
 go-to: conclude_candidacies
 on-arrival: spd_supports_nobody = 1
 
+With no official endorsement our base will likely vote for the <span style="color: [+ kpd_colour +];">**[+ kpd_prescan +]**</span> - if for anyone.
 
 
 @conclude_candidacies
@@ -633,7 +647,7 @@ view-if: no_spd_participation == 0
 @uspd_endorsement
 view-if: uspd_joined < 3 and uspd_prs_support == "none"
 choose-if: (uspd_relation >= 70 and uspd_leader == "Liebknecht" and left_strength > reformist_strength) or (not uspd_leader == "Liebknecht" and uspd_relation >= 55)
-on-arrival: uspd_spd_joint_campaign = 1
+on-arrival: uspd_prs_support = "SPD"
 unavailable-subtitle: The <span style="color: [+ uspd_colour +];">**USPD**</span> does not consider this. They will most likely abstain.
 go-to: conclude_candidacies
 
@@ -641,7 +655,7 @@ go-to: conclude_candidacies
 view-if: national_right_spd
 go-to: conclude_candidacies
 choose-if: spd_supports_center or spd_supports_ddp or spd_support_simons or spd_prescan == "Braun" or spd_prescan == "Scheidemann"
-on-arrival: aspd_spd_joint_campaign = 1
+on-arrival: aspd_prs_support = "SPD"
 unavailable-subtitle: The <span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span> would prefer to support a bourgeois candidate.
 
 @whydoesthisnotwork
