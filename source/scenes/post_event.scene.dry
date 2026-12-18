@@ -612,9 +612,18 @@ if (Q.bvp_r_bavaria >= 40) { Q.bvp_votes = Q.z_votes*0.2;
 } else if (Q.bvp_r_bavaria >= 1) { Q.bvp_votes = Q.z_votes*0.4;
 } else { Q.bvp_votes = Q.z_votes*0.1; }
 
+if (Q.bvp_votes > 3.6 && !Q.cvp_formed) {
+    Q.bvp_votes = 3.6;
+} else if (Q.bvp_votes > 3.9 && Q.cvp_formed) {
+    Q.bvp_votes = 3.9;
+}
+
+Q.bvp_votes = Math.round(Q.bvp_votes*10) / 10;
+
 Q.z_minus_bvp_votes = parseFloat((Q.z_votes - Q.bvp_votes).toFixed(1));
 Q.z_minus_bvp_r = parseFloat((Q.z_r - Q.bvp_r).toFixed(1));
 if (Q.bvp_r == Q.z_r) Q.z_minus_bvp_r = 0;
+
 
 // just testing coalition support out
 
