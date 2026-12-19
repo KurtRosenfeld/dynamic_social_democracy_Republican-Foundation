@@ -1,0 +1,265 @@
+title: Time to capmpaign
+new-page: true
+tags: event
+view-if: your_mother == "President of America"
+priority: -2
+max-visits: 1
+on-arrival: {!
+
+if (Q.aspd_prs_support != "SPD") {
+     Q.aspd_prs_support = "DDP"
+}
+
+
+
+
+!}
+
+
+[? if bourgeois_prescan == "Wilhelm Marx": <span style="color: [+ z_colour +];">**Wilhelm Marx**</span> ?][? if bourgeois_prescan == "Walter Simons": <span style="color: [+ other_colour +];">**Walter Simons**</span> ?][? if bourgeois_prescan == "Karl Jarres": <span style="color: [+ dvp_colour +];">**Karl Jarres**</span> ?][? if bourgeois_prescan == "Siegfried von Karforff": <span style="color: [+ dvp_colour +];">**Siegfried von Kardorff**</span> ?][? if bourgeois_prescan == "Hans Luther": <span style="color: [+ other_colour +];">**Hans Luther**</span> ?]
+
+[? if bourgeois_unity_candidate == 1: - <span style="color: [+ z_colour +];">**Z**</span> ?]
+
+[? if bourgeois_unity_candidate == 1: - <span style="color: [+ dvp_colour +];">**DVP**</span> ?]
+
+[? if bourgeois_unity_candidate == 1: - <span style="color: [+ dnvp_colour +];">**DNVP**</span> ?]
+
+[? if bourgeois_unity_candidate == 1: - <span style="color: [+ ddp_colour +];">**DDP**</span> ?]
+
+[? if bourgeois_unity_candidate == 1: - <span style="color: [+ bvp_colour +];">**BVP**</span> ?]
+
+[? if bourgeois_unity_candidate == 1: - <span style="color: [+ other_colour +];">**Others**</span> ?]
+
+
+[? if reichsblock_prescan == "Karl Jarres" or reichsblock_prescan == "Rudolf Heinze": <span style="color: [+ dvp_colour +];">**[+ reichsblock_prescan +]**</span> ?][? if reichsblock_prescan == "Kuno von Westrap": <span style="color: [+ dnvp_colour +];">**[+ reichsblock_prescan +]**</span> ?]
+
+[? if reichsblock_prescan: - <span style="color: [+ dvp_colour +];">**DVP**</span> ?]
+
+[? if reichsblock_prescan: - <span style="color: [+ dnvp_colour +];">**DNVP**</span> ?]
+
+[? if reichsblock_prescan: - <span style="color: #006400;">**RLB**</span> ?]
+
+[? if reichsblock_prescan: - <span style="color: #b8996f;">**WP**</span> ?]
+
+[? if nsdap_campaigning == "alone": <span style="color: #3D3D3D;">**DVFP**</span> ?]
+
+[? if nsdap_campaigning == "alone": <span style="color: #AA6E4F;">**DtSP**</span> ?]
+
+
+[? if proletarian_prescan == "Georg Ledebour": <span style="color: [+ ledebour_colour +];">**Georg Ledebour**</span> ?][? if proletarian_prescan == "Kurt Rosenfeld": <span style="color: [+ rosenfeld_colour +];">**Kurt Rosenfeld**</span> ?]
+
+[? if proletarian_prescan: - <span style="color: [+ spd_colour +];">**SPD**</span> ?]
+
+[? if kpd_unity_support == 1: - <span style="color: [+ kpd_colour +];">**KPD**</span> ?]
+
+[? if proletarian_prescan == "Ledebour" and ledebour_in == "USPD": - <span style="color: [+ uspd_colour +];">**USPD**</span> ?]
+
+[? if proletarian_prescan == "Rosenfeld" and rosenfeld_in == "USPD": - <span style="color: [+ uspd_colour +];">**USPD**</span> ?]
+
+[? if proletarian_prescan == "Ledebour" and ledebour_in == "SB": - <span style="color: [+ sb_colour +];">**SB**</span> ?]
+
+[? if proletarian_prescan == "Rosenfeld" and rosenfeld_in == "SB": - <span style="color: [+ sb_colour +];">**SB**</span> ?]
+
+
+[? if spd_prescan: <span style="color: [+ spd_colour +];">**[+ spd_prescan +]**</span> ?]
+
+[? if spd_prescan: - <span style="color: [+ spd_colour +];">**SPD**</span> ?]
+
+[? if spd_prescan and uspd_prs_support == "SPD": - <span style="color: [+ uspd_colour +];">**USPD**</span> ?]
+
+[? if spd_prescan and aspd_prs_support == "SPD": - <span style="color: [+ aspd_colour +];">**ASPD**</span> ?]
+
+
+[? if spd_support_simons == 1: <span style="color: [+ other_colour +];">**Walter Simons**</span> ?]
+
+[? if spd_support_simons == 1: - <span style="color: [+ spd_colour +];">**SPD**</span> ?]
+
+[? if spd_support_simons == 1: - <span style="color: [+ ddp_colour +];">**DDP**</span> ?]
+
+[? if spd_support_simons == 1 and national_right_spd: - <span style="color: [+ aspd_colour +];">**ASPD**</span> ?]
+
+
+[? if center_prescan: <span style="color: [+ z_colour +];">**[+ center_prescan +]**</span> ?]
+
+[? if center_prescan: - <span style="color: [+ z_colour +];">**Z**</span> ?]
+
+[? if center_prescan and spd_supports_center: - <span style="color: [+ spd_colour +];">**SPD**</span> ?]
+
+
+[? if kpd_prescan: <span style="color: [+ kpd_colour +];">**[+ kpd_prescan +]**</span> ?]
+
+[? if kpd_prescan: - <span style="color: [+ kpd_colour +];">**KPD**</span> ?]
+
+[? if kpd_prescan and spd_supports_kpd: - <span style="color: [+ spd_colour +];">**SPD**</span> ?]
+
+
+[? if not ddp_prescan == "Walter Simons": <span style="color: [+ ddp_colour +];">**[+ ddp_prescan +]**</span> ?]
+
+[? if ddp_prescan: - <span style="color: [+ ddp_colour +];">**DDP**</span> ?]
+
+[? if ddp_prescan and spd_supports_ddp: - <span style="color: [+ spd_colour +];">**SPD**</span> ?]
+
+
+[? if bvp_prescan: <span style="color: [+ bvp_colour +];">**[+ bvp_prescan +]**</span> ?]
+
+[? if bvp_prescan: - <span style="color: [+ bvp_colour +];">**BVP**</span> ?]
+
+[? if bvp_prescan: - <span style="color: #63C489;">**DHP**</span> ?]
+
+[? if bvp_prescan: - <span style="color: #38C538;">**[+ dbp_name +]**</span> ?]
+
+
+[? if nsdap_prescan: <span style="color: [+ nsdap_colour +];">**[+ nsdap_prescan +]**</span> ?]
+
+[? if nsdap_prescan: - <span style="color: [+ nsdap_colour +];">**NSDAP**</span> ?]
+
+[? if nsdap_campaigning == "together": <span style="color: #3D3D3D;">**DVFP**</span> ?]
+
+[? if nsdap_campaigning == "together": <span style="color: #AA6E4F;">**DtSP**</span> ?]
+
+
+
+
+
+
+
+
+
+
+
+- @campaign_spd: Let's hold the best campaign we've ever had! 
+- @campaign_rosen: Let's hold the best campaign we've ever had! 
+- @campaign_unity: Let's hold the best campaign we've ever had! 
+- @campaign_support: Let's hold the best campaign we've ever had! 
+- @campaign_thalmann: Let's hold the best campaign we've ever had!
+
+
+@campaign_spd
+view-if: spd_prescan == "Otto Braun" or spd_prescan == "Philipp Scheidemann"
+
+Due to running our own candidate we'll have to make more financial contributions to reach a meaningful amount of potential voters.
+
+- @hold_small_camp: Hold a cost-efficient campaign
+- @hold_medium_camp: Hold a regular campaign
+- @hold_large_camp: Hold a large-scale campaign
+- @pander_to_republican: Pander to Republican voters
+- @pander_to_anti_establishment: Pander to anti-establishment voters
+- @go_first_round
+
+@campaign_rosen
+view-if: spd_prescan == "Kurt Rosenfeld"
+
+Due to running our own candidate we'll have to make more financial contributions to reach a meaningful amount of potential voters. Having chosen a left-wing figure like Rosenfeld our chances of appealing to the bourgeois are even worse.
+
+- @hold_small_camp: Hold a cost-efficient campaign
+- @hold_medium_camp: Hold a regular campaign
+- @hold_large_camp: Hold a large-scale campaign
+- @pander_to_republican: Pander to Republican voters
+- @pander_to_anti_establishment: Pander to anti-establishment voters
+- @go_first_round
+
+
+@hold_small_camp
+subtitle: Our core base will show up for the election but more remote voters might not be convinced. (-1 resources)
+view-if: campaign_option == 0
+choose-if: resources >= 1
+on-arrival: resources -= 1; workers_spd += 1; rural_spd -= 2; old_middle_spd -= 2; rural_spd -= 2 if rural_antisemitism >= 35 or rural_trust < 7
+go-to: campaign_rosen if spd_prescan == "Kurt Rosenfeld"; campaign_spd if (spd_prescan == "Otto Braun" or spd_prescan == "Philipp Scheidemann")
+
+@hold_medium_camp
+subtitle: We will retain our potential and may attract support from small party supporters as well. (-2 resources)
+view-if: campaign_option == 0
+choose-if: resources >= 2
+on-arrival: resources -= 2; workers_spd += 3; rural_spd += 1; unemployed_spd += 4*(1-dissent); catholic_spd += 3*(1-dissent) if not center_prescan
+go-to: campaign_rosen if spd_prescan == "Kurt Rosenfeld"; campaign_spd if (spd_prescan == "Otto Braun" or spd_prescan == "Philipp Scheidemann")
+
+@hold_large_camp
+subtitle: We will vote like all of our lives depend on it. (-3 resources)
+view-if: campaign_option == 0
+choose-if: resources >= 3
+on-arrival: resources -= 3; workers_spd += 5; rural_spd += 2; unemployed_spd += 5*(1-dissent); catholic_spd += 4*(1-dissent) if not center_prescan; old_middle_spd += 2 if not spd_prescan == "Kurt Rosenfeld"; rb_strength
+go-to: campaign_rosen if spd_prescan == "Kurt Rosenfeld"; campaign_spd if (spd_prescan == "Otto Braun" or spd_prescan == "Philipp Scheidemann")
+
+
+
+@pander_to_republican
+view-if: pander_to_votingbe == 0 and bourgeois_unity_candidate
+on-arrival: pander_to_votingbe = "Republican"
+
+
+
+@pander_to_anti_establishment
+view-if: pander_to_votingbe == 0 and bourgeois_unity_candidate
+on-arrival: pander_to_votingbe = "EA"
+
+
+
+@campaign_unity
+view-if: unity_candidate
+
+- @small_unity_camp: We will hold a medium scale campaing.
+- @decent_unity_camp: We will make an adequate contribution to the campaign.
+- @go_first_round
+
+@small_unity_camp
+subtitle: We won't spend too many resources on this campaign. (-1 resources)
+view-if: campaign_option == 0
+choose-if: resources >= 1
+on-arrival: resources -= 1; workers_nsdap -= 2; unemployed_nsdap -= 2; workers_dtsp -= 2; unemployed_dtsp -= 2; kpd_relation -= 5; unemployed_kpd += 4; workers_kpd += 2; new_middle_spd += 1
+go-to: campaign_unity
+
+Text on how the KPD is vooting harder
+
+@decent_unity_camp
+subtitle: We need to put all our efforts into this election. (-2 resources)
+view-if: campaign_option == 0
+choose-if: resources >= 2
+on-arrival: resources -= 2; workers_nsdap -= 3; unemployed_nsdap -= 3; workers_dtsp -= 2; unemployed_dtsp -= 2; kpd_relation += 5; unemployed_kpd += 2; workers_kpd += 1; new_middle_spd += 2; workers_spd += 3*(1-dissent); catholic_spd += 2*(1-dissent)
+go-to: campaign_unity
+
+
+
+@campaign_thalmann
+view-if: spd_supports_kpd
+
+- @small_kpd_camp: We will hold a medium scale campaing.
+- @decent_kpd_camp: We will make an adequate contribution to the campaign.
+- @go_first_round
+
+@small_kpd_camp
+subtitle: We won't spend too many resources on this campaign. (-1 resources)
+view-if: campaign_option == 0
+choose-if: resources >= 1
+on-arrival: resources -= 1; workers_nsdap -= 1; unemployed_nsdap -= 2; workers_dtsp -= 1; unemployed_dtsp -= 2; kpd_relation -= 5; unemployed_kpd += 4; workers_kpd += 1
+go-to: campaign_thalmann
+
+Text on how the KPD is vooting harder
+
+@decent_kpd_camp
+subtitle: We need to put all our efforts into this election. (-2 resources)
+view-if: campaign_option == 0
+choose-if: resources >= 2
+on-arrival: resources -= 2; workers_nsdap -= 2; unemployed_nsdap -= 3; workers_dtsp -= 2; unemployed_dtsp -= 2; kpd_relation += 8; unemployed_kpd += 5; workers_kpd += 4; new_middle_spd += 1; workers_spd += 1*(1-dissent)
+go-to: campaign_thalmann
+
+
+
+@campaign_support
+
+I don't feel like coding this now
+
+- @go_first_round
+
+
+
+
+
+
+@go_first_round
+title: Ready for the battle?
+
+- @go_first_round_2
+
+@go_first_round_2
+title: Ready for the battle?
+go-to: presidential_election_1925_round_1
