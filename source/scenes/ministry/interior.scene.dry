@@ -15,23 +15,23 @@ is-special: true
 
 @sollmann_inmi
 choose-if: spd_leverage >= 5
-on-arrival: z_leverage += 5 if interior_minister_party == z_party_name; ddp_leverage += 5 if interior_minister_party == ddp_name; dvp_leverage += 5 if interior_minister_party == "DVP"; dnvp_leverage += 5 if interior_minister_party == "DNVP"; spd_leverage -= 5; interior_minister_party = "SPD"; interior_minister = "Sollmann"; inmi_colour = spd_colour
+on-arrival: z_leverage += 5 if interior_minister_party == z_party_name; ddp_leverage += 5 if interior_minister_party == ddp_name; dvp_leverage += 5 if interior_minister_party == "DVP"; dnvp_leverage += 5 if interior_minister_party == "DNVP"; spd_leverage -= 5 if not interior_minister_party == "SPD"; interior_minister_party = "SPD"; interior_minister = "Sollmann"; inmi_colour = spd_colour
 unavailable-subtitle: We do not have enough leverage.
 go-to: big_time_ministries
 
 @severing_inmi
 choose-if: spd_leverage >= 5
-on-arrival: z_leverage += 5 if interior_minister_party == z_party_name; ddp_leverage += 5 if interior_minister_party == ddp_name; dvp_leverage += 5 if interior_minister_party == "DVP"; dnvp_leverage += 5 if interior_minister_party == "DNVP"; spd_leverage -= 5; interior_minister_party = "SPD"; interior_minister = "Severing"; inmi_colour = spd_colour
+on-arrival: z_leverage += 5 if interior_minister_party == z_party_name; ddp_leverage += 5 if interior_minister_party == ddp_name; dvp_leverage += 5 if interior_minister_party == "DVP"; dnvp_leverage += 5 if interior_minister_party == "DNVP"; spd_leverage -= 5 if not interior_minister_party == "SPD"; interior_minister_party = "SPD"; interior_minister = "Severing"; inmi_colour = spd_colour
 unavailable-subtitle: We do not have enough leverage.
 go-to: big_time_ministries
 
   
 @ddp_inmi
 view-if: national_ddp == 1
-on-arrival: spd_leverage += 5 if interior_minister_party == "SPD"; z_leverage += 5 if interior_minister_party == z_party_name; dvp_leverage += 5 if interior_minister_party == "DVP"; dnvp_leverage += 5 if interior_minister_party == "DNVP"; ddp_leverage -= 5; interior_minister_party = "DDP"; interior_minister = "Koch-Weser"; inmi_colour = ddp_colour
+on-arrival: spd_leverage += 5 if interior_minister_party == "SPD"; z_leverage += 5 if interior_minister_party == z_party_name; dvp_leverage += 5 if interior_minister_party == "DVP"; dnvp_leverage += 5 if interior_minister_party == "DNVP"; ddp_leverage -= 5 if not interior_minister_party == "DDP"; interior_minister_party = "DDP"; interior_minister = "Koch-Weser"; inmi_colour = ddp_colour
 go-to: big_time_ministries
 
 @dvp_inmi
 view-if: national_dvp == 1
-on-arrival: spd_leverage += 5 if interior_minister_party == "SPD"; z_leverage += 5 if interior_minister_party == z_party_name; ddp_leverage += 5 if interior_minister_party == ddp_name; dnvp_leverage += 5 if interior_minister_party == "DNVP"; dvp_leverage -= 5; interior_minister_party = "DVP"; interior_minister = "Jarres"; inmi_colour = dvp_colour
+on-arrival: spd_leverage += 5 if interior_minister_party == "SPD"; z_leverage += 5 if interior_minister_party == z_party_name; ddp_leverage += 5 if interior_minister_party == ddp_name; dnvp_leverage += 5 if interior_minister_party == "DNVP"; dvp_leverage -= 5 if not interior_minister_party == "DVP"; interior_minister_party = "DVP"; interior_minister = "Jarres"; inmi_colour = dvp_colour
 go-to: big_time_ministries
