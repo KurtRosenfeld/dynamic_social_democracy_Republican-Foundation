@@ -480,7 +480,7 @@ Dear player, I don't feel like coding this stuff, so please don't do Thälmann a
 @ledebour_win
 on-arrival: president = "Ledebour"; president_party = ledebour_in; president_ideology = "left"; sb_influence *= 2 if ledebour_in == "SB"; workers_uspd += 4 if ledebour_in == "USPD"
 
-Ledebour proclaims, he will serve as the president of the working """""""!class!"""""""""; and all opressed people. This is a historic win - some even say: 1919 is avenged...
+Ledebour proclaims, he will serve as the president of the working class; and all opressed people. This is a historic win - some even say: 1919 is avenged...
 
 @rosenfeld_win
 on-arrival: president = "Rosenfeld"; president_party = rosenfeld_in; president_ideology = "left"; sb_influence *= 2 if rosenfeld_in == "SB"; workers_uspd += 4 if rosenfeld_in == "USPD"; workers_spd += 4 if rosenfeld_in == "SPD"
