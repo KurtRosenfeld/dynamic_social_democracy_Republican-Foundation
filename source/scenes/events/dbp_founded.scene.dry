@@ -1,0 +1,29 @@
+title: German Farmers Party founded
+subtitle: New party just dropped
+tags: event
+is-card: true
+priority: 1
+max-visits: 1
+view-if: year == 1928 and month == 5 and agrarian_crisis_avoided == 0
+on-arrival: dbp_name = "DBP"; rur_dbp_s += 0.15; rur_lb_s -= 0.1; rur_dhp -= 0.5
+new-page: true
+
+= German Farmers Party founded
+
+After the international Agrarian Crisis, the more liberal minded middle-class farmer associations seek to unite into a coherent political force. The new party is dominated by the Bavarian Farmers League and the Schleswig counterpart. Let's just hope, they'll be a force for good.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
