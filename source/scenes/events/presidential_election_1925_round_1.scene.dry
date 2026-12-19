@@ -60,6 +60,7 @@ if (Q.spd_support_simons) {
 
 Q.simons_votes += Q.ddp_votes;
 
+if (Q.ideology == "reformist") {
 if (Q.ideology == "reformist" && Q.dissent < 10) {
 Q.simons_votes += Q.spd_votes*0.95;
 
@@ -68,9 +69,10 @@ Q.simons_votes += Q.spd_votes*0.8;
 
 } else if (Q.ideology == "reformist" && Q.dissent < 30) {
      Q.simons_votes += Q.spd_votes*0.7;
-} else {Q.simons_votes += Q.spd_votes*0.55;
+} else {Q.simons_votes += Q.spd_votes*0.55;}
 
-} else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
+} else if (Q.ideology == "center" || Q.ideology == "labor") {
+if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
 Q.simons_votes += Q.spd_votes*0.9;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 20) {
@@ -78,10 +80,11 @@ Q.simons_votes += Q.spd_votes*0.75;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 30) {
      Q.simons_votes += Q.spd_votes*0.65;
-} else {Q.simons_votes += Q.spd_votes*0.5;
+} else {Q.simons_votes += Q.spd_votes*0.5;}
 
 
-} else if (Q.ideology == "left" && Q.dissent < 10) {
+} else if (Q.ideology == "left") {
+if (Q.ideology == "left" && Q.dissent < 10) {
 Q.simons_votes += Q.spd_votes*0.8;
 
 } else if (Q.ideology == "left" && Q.dissent < 20) {
@@ -91,7 +94,7 @@ Q.simons_votes += Q.spd_votes*0.65;
      Q.simons_votes += Q.spd_votes*0.55;
 } else {Q.simons_votes += Q.spd_votes*0.4;}
 
-
+}
 
 
 } else if (Q.ddp_prescan) {
@@ -109,6 +112,7 @@ Q.ddp_prescan_votes += Q.ors_aspd;
 
 if (Q.spd_supports_ddp) {
 
+if (Q.ideology == "reformist") {
 if (Q.ideology == "reformist" && Q.dissent < 10) {
 Q.ddp_prescan_votes += Q.spd_votes;
 
@@ -117,9 +121,10 @@ Q.ddp_prescan_votes += Q.spd_votes*0.87;
 
 } else if (Q.ideology == "reformist" && Q.dissent < 30) {
      Q.ddp_prescan_votes += Q.spd_votes*0.77;
-} else {Q.ddp_prescan_votes += Q.spd_votes*0.6;
+} else {Q.ddp_prescan_votes += Q.spd_votes*0.6;}
 
-} else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
+} else if (Q.ideology == "center" || Q.ideology == "labor") {
+if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
 Q.ddp_prescan_votes += Q.spd_votes*0.95;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 20) {
@@ -127,10 +132,12 @@ Q.ddp_prescan_votes += Q.spd_votes*0.8;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 30) {
      Q.ddp_prescan_votes += Q.spd_votes*0.7;
-} else {Q.ddp_prescan_votes += Q.spd_votes*0.55;
+} else {Q.ddp_prescan_votes += Q.spd_votes*0.55;}
 
 
-} esle if (Q.ideology == "left" && Q.dissent < 10) {
+} esle if (Q.ideology == "left") {
+
+if (Q.ideology == "left" && Q.dissent < 10) {
 Q.ddp_prescan_votes += Q.spd_votes*0.85;
 
 } else if (Q.ideology == "left" && Q.dissent < 20) {
@@ -140,12 +147,9 @@ Q.ddp_prescan_votes += Q.spd_votes*0.70;
      Q.ddp_prescan_votes += Q.spd_votes*0.60;
 } else {Q.ddp_prescan_votes += Q.spd_votes*0.45;}
 
-
 }
 
-
-
-
+}
 } 
 
 // Z
@@ -157,6 +161,7 @@ if (Q.pro_republic >= 60) {Q.center_prescan_votes += Q.ors_rest;}
 
 if (Q.spd_supports_z) {
 
+if (Q.ideology == "reformist") {
 if (Q.ideology == "reformist" && Q.dissent < 10) {
 Q.center_prescan_votes += Q.spd_votes;
 
@@ -165,9 +170,10 @@ Q.center_prescan_votes += Q.spd_votes*0.87;
 
 } else if (Q.ideology == "reformist" && Q.dissent < 30) {
      Q.center_prescan_votes += Q.spd_votes*0.77;
-} else {Q.center_prescan_votes += Q.spd_votes*0.6;
+} else {Q.center_prescan_votes += Q.spd_votes*0.6;}
 
-} else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
+} else if (Q.ideology == "center" || Q.ideology == "labor") {
+if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
 Q.center_prescan_votes += Q.spd_votes*0.95;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 20) {
@@ -175,10 +181,11 @@ Q.center_prescan_votes += Q.spd_votes*0.8;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 30) {
      Q.center_prescan_votes += Q.spd_votes*0.7;
-} else {Q.center_prescan_votes += Q.spd_votes*0.55;
+} else {Q.center_prescan_votes += Q.spd_votes*0.55;}
 
 
-} else if (Q.ideology == "left" && Q.dissent < 10) {
+} else if (Q.ideology == "left") {
+if (Q.ideology == "left" && Q.dissent < 10) {
 Q.center_prescan_votes += Q.spd_votes*0.85;
 
 } else if (Q.ideology == "left" && Q.dissent < 20) {
@@ -188,9 +195,8 @@ Q.center_prescan_votes += Q.spd_votes*0.70;
      Q.center_prescan_votes += Q.spd_votes*0.60;
 } else {Q.center_prescan_votes += Q.spd_votes*0.45;}
 
-
 }
-
+}
 
 
 } 
@@ -235,6 +241,7 @@ if (Q.sb_prs_support == "KPD") {Q.kpd_prescan_votes += Q.sb_influence/100;}
 
 if (Q.spd_supports_kpd) {
 
+if (Q.ideology == "reformist") {
 if (Q.ideology == "reformist" && Q.dissent < 10) {
 Q.kpd_prescan_votes += Q.spd_votes*0.8;
 
@@ -243,9 +250,10 @@ Q.kpd_prescan_votes += Q.spd_votes*0.7;
 
 } else if (Q.ideology == "reformist" && Q.dissent < 30) {
      Q.kpd_prescan_votes += Q.spd_votes*0.65;
-} else {Q.kpd_prescan_votes += Q.spd_votes*0.6;
+} else {Q.kpd_prescan_votes += Q.spd_votes*0.6;}
 
-} else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
+} else if (Q.ideology == "center" || Q.ideology == "labor") {
+if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
 Q.kpd_prescan_votes += Q.spd_votes*0.95;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 20) {
@@ -253,10 +261,10 @@ Q.kpd_prescan_votes += Q.spd_votes*0.85;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 30) {
      Q.kpd_prescan_votes += Q.spd_votes*0.8;
-} else {Q.kpd_prescan_votes += Q.spd_votes*0.75;
+} else {Q.kpd_prescan_votes += Q.spd_votes*0.75;}
 
-
-} else if (Q.ideology == "left" && Q.dissent < 10) {
+} else if (Q.ideology == "left") {
+if (Q.ideology == "left" && Q.dissent < 10) {
 Q.kpd_prescan_votes += Q.spd_votes;
 
 } else if (Q.ideology == "left" && Q.dissent < 20) {
@@ -265,7 +273,7 @@ Q.kpd_prescan_votes += Q.spd_votes*0.9;
 } else if (Q.ideology == "left" && Q.dissent < 30) {
      Q.kpd_prescan_votes += Q.spd_votes*0.85;
 } else {Q.kpd_prescan_votes += Q.spd_votes*0.8;}
-
+}
 }
 }
 
