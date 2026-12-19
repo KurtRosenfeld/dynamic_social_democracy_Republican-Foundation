@@ -5,7 +5,7 @@ is-card: true
 priority: 1
 max-visits: 1
 view-if: year == 1924 and month == 5 and ruhr_occupation_seen
-on-arrival: new_middle_others += 3; old_middle_others += 5; new_wp_s += 0.1; new_dhp_s -= 0.05; old_wp_s += 0.05; new_middle_ddp -= 2; new_middle_z -= 2; old_middle_z -= 2
+on-arrival: new_middle_others += 3; old_middle_others += 5; new_wp_s += 0.1; new_dhp_s -= 0.05; old_wp_s += 0.05; new_middle_ddp -= 2; new_middle_z -= 2; old_middle_z -= 2; new_middle += 0.1
 new-page: true
 
 = Middle Class Party surging
