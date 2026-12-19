@@ -14,23 +14,23 @@ is-special: true
 @wissel_lami
 view-if: wissel_in == "SPD"
 choose-if: spd_leverage >= 5
-on-arrival: z_leverage += 5 if labor_minister_party = z_party_name; aspd_leverage += 5 if labor_minister_party = aspd_name; csvd_leverage += 5 if labor_minister_party = "CSVD"; spd_leverage -= 5; labor_minister_party = "SPD"; labor_minister = "Wissel"; lami_colour = spd_colour
+on-arrival: z_leverage += 5 if labor_minister_party = z_party_name; aspd_leverage += 5 if labor_minister_party = aspd_name; csvd_leverage += 5 if labor_minister_party = "CSVD"; spd_leverage -= 5 if not labor_minister_party == "SPD"; labor_minister_party = "SPD"; labor_minister = "Wissel"; lami_colour = spd_colour
 unavailable-subtitle: We do not have enough leverage.
 go-to: big_time_ministries
 
 @brauns_lami
 view-if: national_z == 1
-on-arrival: spd_leverage += 5 if labor_minister_party = "SPD"; aspd_leverage += 5 if labor_minister_party = aspd_name; csvd_leverage += 5 if labor_minister_party = "CSVD"; spd_leverage -= 5; z_leverage -= 5; labor_minister_party = z_party_name; labor_minister = "Brauns"; lami_colour = z_colour
+on-arrival: spd_leverage += 5 if labor_minister_party = "SPD"; aspd_leverage += 5 if labor_minister_party = aspd_name; csvd_leverage += 5 if labor_minister_party = "CSVD"; z_leverage -= 5 if not labor_minister_party == z_party_name; labor_minister_party = z_party_name; labor_minister = "Brauns"; lami_colour = z_colour
 go-to: big_time_ministries
 
 @elsner_lami
 view-if: national_aspd == 1
-on-arrival: z_leverage += 5 if labor_minister_party = z_party_name; spd_leverage += 5 if labor_minister_party = "SPD"; csvd_leverage += 5 if labor_minister_party = "CSVD"; spd_leverage -= 5; aspd_leverage -= 5; labor_minister_party = aspd_name; labor_minister = "Elsner"; lami_colour = aspd_colour
+on-arrival: z_leverage += 5 if labor_minister_party = z_party_name; spd_leverage += 5 if labor_minister_party = "SPD"; csvd_leverage += 5 if labor_minister_party = "CSVD"; aspd_leverage -= 5 if not labor_minister_party == aspd_name; labor_minister_party = aspd_name; labor_minister = "Elsner"; lami_colour = aspd_colour
 go-to: big_time_ministries
 
 @hennes_lami
 view-if: national_csvd == 1
-on-arrival: z_leverage += 5 if labor_minister_party = z_party_name; aspd_leverage += 5 if labor_minister_party = aspd_name; spd_leverage += 5 if labor_minister_party = "SPD"; spd_leverage -= 5; csvd_leverage -= 5; labor_minister_party = "CSVD"; labor_minister = "Hennes"; lami_colour = "#8ED8E4"
+on-arrival: z_leverage += 5 if labor_minister_party = z_party_name; aspd_leverage += 5 if labor_minister_party = aspd_name; spd_leverage += 5 if labor_minister_party = "SPD"; csvd_leverage -= 5 if not labor_minister_party == "CSVD"; labor_minister_party = "CSVD"; labor_minister = "Hennes"; lami_colour = "#8ED8E4"
 go-to: big_time_ministries
 
 
