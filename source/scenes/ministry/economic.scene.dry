@@ -19,28 +19,28 @@ is-special: true
 
 @schmidt_ecmi
 choose-if: spd_leverage >= 10
-on-arrival: uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 10; economic_minister_party = "SPD"; economic_minister = "Schmidt"; ecmi_colour = spd_colour
+on-arrival: uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 10 if not economic_minister_party = "SPD"; spd_leverage += 5 if economic_minister = "Sender"; economic_minister_party = "SPD"; economic_minister = "Schmidt"; ecmi_colour = spd_colour
 unavailable-subtitle: We do not have enough leverage.
 go-to: big_time_ministries
 
 @tarnow_ecmi
 view-if: tarnow_in == "SPD"
 choose-if: spd_leverage >= 10
-on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 10; economic_minister_party = "SPD"; economic_minister = "Tarnow"; ecmi_colour = spd_colour
+on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 10 if not economic_minister_party = "SPD"; spd_leverage += 5 if economic_minister = "Sender"; economic_minister_party = "SPD"; economic_minister = "Tarnow"; ecmi_colour = spd_colour
 unavailable-subtitle: We do not have enough leverage.
 go-to: big_time_ministries
 
 @hilferding_ecmi
 view-if: hilferding_in == "SPD"
 choose-if: spd_leverage >= 10
-on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 10; economic_minister_party = "SPD"; economic_minister = "Hilferding"; ecmi_colour = spd_colour
+on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 10 if not economic_minister_party = "SPD"; spd_leverage += 5 if economic_minister = "Sender"; economic_minister_party = "SPD"; economic_minister = "Hilferding"; ecmi_colour = spd_colour
 unavailable-subtitle: We do not have enough leverage.
 go-to: big_time_ministries
 
 @sender_ecmi
 view-if: sender_in == "SPD"
 choose-if: spd_leverage >= 15
-on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 15; economic_minister_party = "SPD"; economic_minister = "Sender"; ecmi_colour = spd_colour
+on-arrival:  uspd_leverage += 5 if economic_minister_party == "USPD"; sapd_leverage += 5 if economic_minister_party == "SAPD"; z_leverage += 5 if economic_minister_party == z_party_name; wp_leverage += 5 if economic_minister_party == "WP"; ddp_leverage += 5 if economic_minister_party == ddp_name; dvp_leverage += 5 if economic_minister_party == "DVP"; dnvp_leverage += 5 if economic_minister_party == "DNVP"; spd_leverage -= 15 if not economic_minister_party = "SPD"; economic_minister_party = "SPD"; economic_minister = "Sender"; ecmi_colour = spd_colour
 unavailable-subtitle: We do not have enough leverage.
 go-to: big_time_ministries
   
