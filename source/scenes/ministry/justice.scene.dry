@@ -17,18 +17,18 @@ is-special: true
 @spd_jumi
 view-if: radbruch_in == "SPD"
 choose-if: spd_leverage >= 10
-on-arrival: z_leverage += 5 if justice_minister_party == z_party_name; wp_leverage += 5 if justice_minister_party == "WP"; ddp_leverage += 5 if justice_minister_party == ddp_name; dvp_leverage += 5 if justice_minister_party == "DVP"; bvp_leverage += 5 if justice_minister_party == "BVP"; spd_leverage -= 10; justice_minister_party = "SPD"; justice_minister = "Radbruch"; jumi_colour = spd_colour
+on-arrival: z_leverage += 5 if justice_minister_party == z_party_name; wp_leverage += 5 if justice_minister_party == "WP"; ddp_leverage += 5 if justice_minister_party == ddp_name; dvp_leverage += 5 if justice_minister_party == "DVP"; bvp_leverage += 5 if justice_minister_party == "BVP"; spd_leverage -= 10 if not justice_minister_party == "SPD"; justice_minister_party = "SPD"; justice_minister = "Radbruch"; jumi_colour = spd_colour
 unavailable-subtitle: We do not have enough leverage.
 go-to: big_time_ministries
 
 @z_jumi
 view-if: national_z == 1
-on-arrival: spd_leverage += 10 if justice_minister_party == "SPD"; wp_leverage += 5 if justice_minister_party == "WP"; ddp_leverage += 5 if justice_minister_party == ddp_name; dvp_leverage += 5 if justice_minister_party == "DVP"; bvp_leverage += 5 if justice_minister_party == "BVP"; z_leverage -= 5; justice_minister_party = "Z"; justice_minister = "von Guérard"; jumi_colour = z_colour
+on-arrival: spd_leverage += 10 if justice_minister_party == "SPD"; wp_leverage += 5 if justice_minister_party == "WP"; ddp_leverage += 5 if justice_minister_party == ddp_name; dvp_leverage += 5 if justice_minister_party == "DVP"; bvp_leverage += 5 if justice_minister_party == "BVP"; z_leverage -= 5 if not justice_minister_party == "Z"; justice_minister_party = "Z"; justice_minister = "von Guérard"; jumi_colour = z_colour
 go-to: big_time_ministries
 
 @ddp_jumi
 view-if: national_ddp == 1
-on-arrival: spd_leverage += 10 if justice_minister_party == "SPD"; wp_leverage += 5 if justice_minister_party == "WP"; z_leverage += 5 if justice_minister_party == z_party_name; dvp_leverage += 5 if justice_minister_party == "DVP"; bvp_leverage += 5 if justice_minister_party == "BVP"; ddp_leverage -= 5; justice_minister_party = "DDP"; justice_minister = "Koch-Weser"; jumi_colour = ddp_colour
+on-arrival: spd_leverage += 10 if justice_minister_party == "SPD"; wp_leverage += 5 if justice_minister_party == "WP"; z_leverage += 5 if justice_minister_party == z_party_name; dvp_leverage += 5 if justice_minister_party == "DVP"; bvp_leverage += 5 if justice_minister_party == "BVP"; ddp_leverage -= 5 if not justice_minister_party == "DDP"; justice_minister_party = "DDP"; justice_minister = "Koch-Weser"; jumi_colour = ddp_colour
 go-to: big_time_ministries
 
 @dvp_jumi
