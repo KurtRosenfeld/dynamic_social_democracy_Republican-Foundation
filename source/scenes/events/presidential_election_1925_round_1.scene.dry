@@ -45,6 +45,14 @@ Q.reichsblock_prescan_votes += Q.ors_lb;
 
 if (Q.pro_republic < 60) {Q.reichsblock_prescan_votes += Q.ors_rest;}
 
+if (Q.nsdap_campaining == "alone") {
+
+Q.volkisch_prescan_votes += Q.dtsp_votes*0.85;
+
+Q.volkisch_prescan_votes += Q.dvfp_votes;
+
+}
+
 }
 
 // Simons and DDP
@@ -60,9 +68,9 @@ Q.simons_votes += Q.spd_votes*0.8;
 
 } else if (Q.ideology == "reformist" && Q.dissent < 30) {
      Q.simons_votes += Q.spd_votes*0.7;
-} else {Q.simons_votes += Q.spd_votes*0.55;}
+} else {Q.simons_votes += Q.spd_votes*0.55;
 
-if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
+} else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
 Q.simons_votes += Q.spd_votes*0.9;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 20) {
@@ -70,10 +78,10 @@ Q.simons_votes += Q.spd_votes*0.75;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 30) {
      Q.simons_votes += Q.spd_votes*0.65;
-} else {Q.simons_votes += Q.spd_votes*0.5;}
+} else {Q.simons_votes += Q.spd_votes*0.5;
 
 
-if (Q.ideology == "left" && Q.dissent < 10) {
+} else if (Q.ideology == "left" && Q.dissent < 10) {
 Q.simons_votes += Q.spd_votes*0.8;
 
 } else if (Q.ideology == "left" && Q.dissent < 20) {
@@ -109,9 +117,9 @@ Q.ddp_prescan_votes += Q.spd_votes*0.87;
 
 } else if (Q.ideology == "reformist" && Q.dissent < 30) {
      Q.ddp_prescan_votes += Q.spd_votes*0.77;
-} else {Q.ddp_prescan_votes += Q.spd_votes*0.6;}
+} else {Q.ddp_prescan_votes += Q.spd_votes*0.6;
 
-if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
+} else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
 Q.ddp_prescan_votes += Q.spd_votes*0.95;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 20) {
@@ -119,10 +127,10 @@ Q.ddp_prescan_votes += Q.spd_votes*0.8;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 30) {
      Q.ddp_prescan_votes += Q.spd_votes*0.7;
-} else {Q.ddp_prescan_votes += Q.spd_votes*0.55;}
+} else {Q.ddp_prescan_votes += Q.spd_votes*0.55;
 
 
-if (Q.ideology == "left" && Q.dissent < 10) {
+} esle if (Q.ideology == "left" && Q.dissent < 10) {
 Q.ddp_prescan_votes += Q.spd_votes*0.85;
 
 } else if (Q.ideology == "left" && Q.dissent < 20) {
@@ -157,9 +165,9 @@ Q.center_prescan_votes += Q.spd_votes*0.87;
 
 } else if (Q.ideology == "reformist" && Q.dissent < 30) {
      Q.center_prescan_votes += Q.spd_votes*0.77;
-} else {Q.center_prescan_votes += Q.spd_votes*0.6;}
+} else {Q.center_prescan_votes += Q.spd_votes*0.6;
 
-if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
+} else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
 Q.center_prescan_votes += Q.spd_votes*0.95;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 20) {
@@ -167,10 +175,10 @@ Q.center_prescan_votes += Q.spd_votes*0.8;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 30) {
      Q.center_prescan_votes += Q.spd_votes*0.7;
-} else {Q.center_prescan_votes += Q.spd_votes*0.55;}
+} else {Q.center_prescan_votes += Q.spd_votes*0.55;
 
 
-if (Q.ideology == "left" && Q.dissent < 10) {
+} else if (Q.ideology == "left" && Q.dissent < 10) {
 Q.center_prescan_votes += Q.spd_votes*0.85;
 
 } else if (Q.ideology == "left" && Q.dissent < 20) {
@@ -206,11 +214,13 @@ if (Q.nsdap_prescan) {
 
 Q.volkisch_prescan_votes += Q.nsdap_votes;
 
-Q.volkisch_prescan_votes += Q.dtsp_votes*0.7;
+if (Q.nsdap_campaining == "together") {
+
+Q.volkisch_prescan_votes += Q.dtsp_votes*0.75;
 
 Q.volkisch_prescan_votes += Q.dvfp_votes;
-// have them support Jarres if things go historical
 
+}
 
 }
 
@@ -233,9 +243,9 @@ Q.kpd_prescan_votes += Q.spd_votes*0.7;
 
 } else if (Q.ideology == "reformist" && Q.dissent < 30) {
      Q.kpd_prescan_votes += Q.spd_votes*0.65;
-} else {Q.kpd_prescan_votes += Q.spd_votes*0.6;}
+} else {Q.kpd_prescan_votes += Q.spd_votes*0.6;
 
-if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
+} else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 10) {
 Q.kpd_prescan_votes += Q.spd_votes*0.95;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 20) {
@@ -243,10 +253,10 @@ Q.kpd_prescan_votes += Q.spd_votes*0.85;
 
 } else if ((Q.ideology == "center" || Q.ideology == "labor") && Q.dissent < 30) {
      Q.kpd_prescan_votes += Q.spd_votes*0.8;
-} else {Q.kpd_prescan_votes += Q.spd_votes*0.75;}
+} else {Q.kpd_prescan_votes += Q.spd_votes*0.75;
 
 
-if (Q.ideology == "left" && Q.dissent < 10) {
+} else if (Q.ideology == "left" && Q.dissent < 10) {
 Q.kpd_prescan_votes += Q.spd_votes;
 
 } else if (Q.ideology == "left" && Q.dissent < 20) {
@@ -265,6 +275,15 @@ if (Q.proletarian_prescan) {
 if (Q.kpd_unity_support) {Q.pro_unit_prescan_votes += Q.kpd_votes;}
 
 if (Q.uspd_prs_support == "unity") {Q.pro_unit_prescan_votes += Q.uspd_votes;}
+
+if (Q.sb_exists) {Q.pro_unit_prescan_votes += Q.sb_influence/75;}
+
+Q.pro_unit_prescan_votes += Q.kapd_e_influence/100;
+Q.pro_unit_prescan_votes += Q.kapd_b_influence/100;
+
+if (Q.left_media >= 30) {
+Q.pro_unit_prescan_votes += 1.2;
+}
 
 if (Q.rural_trust < 4) {Q.rural_spd -= 2*Q.dissent;}
 
@@ -354,7 +373,7 @@ on-arrival: {!
 
 
 @the_winner_issssss
-go-to: no_majority_round1 if any_majority == 0; bourgeois_unity_win if bourgeois_unity_win == 1; proletarian_unity_win if proletarian_unity_win == 1; reichsblock_win if reichsblock_win == 1; simons_win if simons_win == 1; spd_win if spd_win == 1; ddp_win if ddp_win == 1; z_win if z_win == 1
+go-to: no_majority_round1 if any_majority == 0; bourgeois_unity_win if bourgeois_unity_win == 1; proletarian_unity_win if proletarian_unity_win == 1; reichsblock_win if reichsblock_win == 1; simons_win if simons_win == 1; spd_win if spd_win == 1; ddp_win if ddp_win == 1; z_win if z_win == 1; kpd_win if kpd_win == 1
 
 
 Results:
