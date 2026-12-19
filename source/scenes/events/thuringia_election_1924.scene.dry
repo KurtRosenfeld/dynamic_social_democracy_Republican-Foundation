@@ -3,7 +3,7 @@ view-if: year == 1924 and month == 2 and freiberg_bloodbath_seen
 new-page: true
 tags: event
 max-visits: 1
-on-arrival: new_middle_spd -= 1; thuringia_seats = 72
+on-arrival: new_middle_spd -= 1; thuringia_seats = 72; thuringia_spd = 0; thuringia_uspd = 0; thuringia_kpd = 0
 priority: 2
 on-display: {!  
     var cardEl = document.createElement('div');  
@@ -351,7 +351,7 @@ title: [? if uspd_r_thuringia >= 1: Maybe return to the <span style="color: [+ s
 subtitle: Are we sure want to do this again?
 unavailable-subtitle: [? if left_coalition_thuringia < 50: We don't have the parliamentary support. ?][? if kpd_relation < 35: This could not even work if we had the seats... ?]
 choose-if: left_coalition_thuringia >= 50 and kpd_relation >= 35
-on-arrival: thuringia_gov = "Left"; ddp_relation -= 8; z_relation -= 10; dvp_relation -= 12; workers_kpd += 3; workers_spd += 1; kpd_relation += 10; uspd_relation += 5
+on-arrival: thuringia_gov = "Left"; ddp_relation -= 8; z_relation -= 10; dvp_relation -= 12; workers_kpd += 3; workers_spd += 1; kpd_relation += 10; uspd_relation += 5; thuringia_spd = 1; thuringia_kpd = 1; thuringia_uspd = 1
 
 Against every expectation we were able to form a new coalition with the <span style="color: [+ kpd_colour +];">**KPD**</span>!
 
@@ -360,14 +360,14 @@ title: The <span style="color: [+ spd_colour +];">**SPD**</span> wins the best S
 view-if: spd_r_thuringia >= 50 or (spr_r_thuringia + uspd_r_thuringia) >= 50
 choose-if: spd_r_thuringia >= 50 or uspd_relation >= 40
 unavailable-subtitle: The <span style="color: [+ uspd_colour +];">**USPD**</span> can't get behind this arrangement. We could never survive without their support.
-on-arrival: thuringia_gov = "SPD" if spd_r_thuringia >= 50; thuringia_gov = "Social-Democratic" if spd_r_thuringia < 50; z_relation -= 2; dvp_relation -= 5; workers_uspd += 1; workers_spd += 2; kpd_relation += 2; uspd_relation += 8
+on-arrival: thuringia_gov = "SPD" if spd_r_thuringia >= 50; thuringia_gov = "Social-Democratic" if spd_r_thuringia < 50; z_relation -= 2; dvp_relation -= 5; workers_uspd += 1; workers_spd += 2; kpd_relation += 2; uspd_relation += 8; thuringia_spd = 1
 
 
 @bourgeois_coalition_thuringia
 title: A Bourgeois Coalition of the <span style="color: #0D2AC9;">**Ordnungbund**</span>
 subtitle: The <span style="color: [+ dvp_colour +];">**DVP**</span> will lead the coalition.
 view-if: bl_r_thuringia >= 50
-on-arrival: thuringia_gov = "Bourgeois-Right"; workers_other += 3; rural_other += 1; workers_spd -= 1
+on-arrival: thuringia_gov = "Bourgeois-Right"; workers_other += 3; rural_other += 1; workers_spd -= 1; thuringia_dvp = 1; thuringia_ddp = 1; thuringia_farm = 1; thuringia_dnvp = 1
 
 The Bourgeois form a united front to keep us out of power.
 
@@ -376,6 +376,6 @@ title: A Bourgeois Coalition of the <span style="color: #0D2AC9;">**Ordnungbund*
 subtitle: The <span style="color: [+ dvp_colour +];">**DVP**</span> will lead the coalition.
 view-if: bl_r_thuringia < 50
 choose-if: far_right_abstention_thuringia >= 50
-on-arrival: thuringia_gov = "Bourgeois-Right"; workers_other += 3; rural_other += 1; workers_spd -= 1; new_middle_nsfb += 3; workers_nsfb += 1; unemployed_nsfb -= 1
+on-arrival: thuringia_gov = "Bourgeois-Right"; workers_other += 3; rural_other += 1; workers_spd -= 1; new_middle_nsfb += 3; workers_nsfb += 1; unemployed_nsfb -= 1; thuringia_dvp = 1; thuringia_ddp = 1; thuringia_farm = 1; thuringia_dnvp = 1
 
 The Bourgeois form a united front to keep us out of power. Even the United Völkisch List abstains to prevent any chance for us to form a government...
