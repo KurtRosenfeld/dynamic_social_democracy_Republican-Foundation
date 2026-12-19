@@ -135,7 +135,7 @@ Q.ddp_prescan_votes += Q.spd_votes*0.8;
 } else {Q.ddp_prescan_votes += Q.spd_votes*0.55;}
 
 
-} esle if (Q.ideology == "left") {
+} else if (Q.ideology == "left") {
 
 if (Q.ideology == "left" && Q.dissent < 10) {
 Q.ddp_prescan_votes += Q.spd_votes*0.85;
