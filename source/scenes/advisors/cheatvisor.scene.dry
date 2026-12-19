@@ -20,10 +20,13 @@ The Cheatvisor is just a tool to make testing the mod easier, nothing special
 - @new_president
 - @scene_testing_shortcuts
 - @media_shit
+- @coal_kpd
 - @hide
 - @root: Return to main
 
-
+@coal_kpd
+title: Maybe make KPD coalition option available? (testing)
+on-arrival: kpd_coal_points += 111
 
 @scene_testing_shortcuts
 title: Scene Testing shortcuts
