@@ -1,5 +1,6 @@
 title: Presidential Election
 view-if: your_mother == "presidente americano"
+max-visits: 1
 new-page: true
 on-arrival: {!
 
@@ -150,6 +151,10 @@ Q.ddp_prescan_votes += Q.spd_votes*0.70;
 }
 
 }
+if (Q.spd_supports_nobody == 1) {
+Q.ddp_prescan_votes += Q.spd_votes*0.05;
+}
+
 } 
 
 // Z
@@ -197,7 +202,9 @@ Q.center_prescan_votes += Q.spd_votes*0.70;
 
 }
 }
-
+if (Q.spd_supports_nobody == 1) {
+Q.center_prescan_votes += Q.spd_votes*0.1;
+}
 
 } 
 
@@ -275,6 +282,10 @@ Q.kpd_prescan_votes += Q.spd_votes*0.9;
 } else {Q.kpd_prescan_votes += Q.spd_votes*0.8;}
 }
 }
+if (Q.spd_supports_nobody == 1) {
+Q.kpd_prescan_votes += Q.spd_votes*0.6;
+}
+
 }
 
 // Unity
@@ -292,6 +303,9 @@ Q.pro_unit_prescan_votes += Q.kapd_b_influence/100;
 if (Q.left_media >= 30) {
 Q.pro_unit_prescan_votes += 1.2;
 }
+if (Q.socdem_media >= 10) {
+Q.pro_unit_prescan_votes += 0.6;
+}
 
 if (Q.rural_trust < 4) {Q.rural_spd -= 2*Q.dissent;}
 
@@ -305,6 +319,7 @@ if (Q.urban_antisemitism > 30) {
 
 Q.pro_unit_prescan_votes += Q.spd_votes;
 
+Q.pro_unit_prescan_votes += 1; // little working class boost of non-voters for no reason
 
 }
 
