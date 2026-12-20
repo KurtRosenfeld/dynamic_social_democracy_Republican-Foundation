@@ -433,7 +433,7 @@ go-to: gessler_win if ddp_prescan == "Otto Gessler"; hellpach_win if ddp_prescan
 go-to: thaelmann_win
 
 @reichsblock_win
-go-to: jarres_win if reichsblock_prescan == "Karl Jarres"; heinze_win if reichsblock_prescan == "Rudolf Heinze"
+go-to: jarres_win if reichsblock_prescan == "Karl Jarres"; heinze_win if reichsblock_prescan == "Rudolf Heinze"; westrap_win if reichsblock_prescan == "Kuno von Westrap"
 
 @bourgeois_unity_win
 go-to: marx_win_unity if bourgeois_prescan == "Wilhelm Marx"
@@ -482,10 +482,35 @@ on-arrival: president = "Heinze"; president_party = "DVP"; president_ideology = 
 
 Oh boy...
 
+@westrap_win
+on-arrival: president = "von Westrap"; president_party = "DNVP"; president_ideology = "right"; rural_dnvp += 4; old_middle_dnvp += 4; new_middle_dnvp += 4; catholic_dnvp += 1
+
+Oh buoooy...
+
+@simons_win_unity
+on-arrival: president = "Simons"; president_party = "I"; president_ideology = "moderate"
+
+Walter Simons highlights his moderate course and proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
+
 @marx_win_unity
 on-arrival: president = "Marx"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
 
 Wilhelm Marx highlights his moderate course and proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
+
+@luther_win_unity
+on-arrival: president = "Luther"; president_party = "I"; president_ideology = "moderate"
+
+Hans Luther highlights his moderate course and proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
+
+@jarres_win_unity
+on-arrival: president = "Jarres"; president_party = "DVP"; president_ideology = "right"; rural_dvp += 3; old_middle_dvp += 3; new_middle_dvp += 3
+
+Karl Jarres has won the presidency. He immediately declares war against the enemies of the nations who want to turn Germany into a second Russia and destroy all that superior culture with Bolshevik ideas. Are we dead?
+
+@kardorff_win_unity
+on-arrival: president = "von Kardorff"; president_party = "DVP"; president_ideology = "right"; rural_dvp += 4; old_middle_dvp += 4; new_middle_dvp += 3
+
+Siegfred von Kardorff has won the presidency. He immediately declares war against the enemies of the nations who want to turn Germany into a second Russia and destroy all that superior culture with Bolshevik ideas. Are we dead?
 
 @thaelmann_win
 on-arrival: president = "Thälmann"; president_party = "KPD"; president_ideology = "left"; workers_kpd += 4; unemployed_kpd += 3; rural_kpd += 1
