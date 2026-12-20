@@ -739,7 +739,7 @@ Why are you so desperate?
 choose-if: bavaria_coalition_r >= 50
 subtitle: We can form a coalition!
 unavailable-subtitle: We need more partners
-on-arrival: bavaria_gov = "Social-Catholic" if bavaria_spd == 1 and bavaria_z == 1; bavaria_gov = "Weimar" if bavaria_spd == 1 and bavaria_z == 1 and bavaria_ddp == 1; bavaria_gov = "Grand" if bavaria_spd == 1 and bavaria_z == 1 and bavaria_dvp == 1; bavaria_gov = "Left" if bavaria_spd == 1 and bavaria_kpd == 1; bavaria_gov = "Popular-Front" if bavaria_spd == 1 and bavaria_z == 1 and bavaria_kpd == 1; bavaria_gov = "Social-Democratic" if bavaria_uspd == 1 and not bavaria_kpd == 1 and not bavaria_z == 1; bavaria_gov = "Social-Liberal" if bavaria_ddp == 1 and not bavaria_z == 1 and bavaria_spd == 1  
+on-arrival: bavaria_gov = "Social-Agrairian" if bavaria_dbp == 1; bavaria_gov = "Social-Catholic" if bavaria_bvp == 1 or bavaria_z == 1 or bavaria_csp == 1; bavaria_gov = "Weimar" if bavaria_spd == 1 and bavaria_z == 1 and bavaria_ddp == 1; bavaria_gov = "Grand" if bavaria_spd == 1 and (bavaria_z == 1 or bavaria_bvp == 1) and bavaria_dvp == 1; bavaria_gov = "Left" if bavaria_spd == 1 and bavaria_kpd == 1; bavaria_gov = "Popular-Front" if bavaria_spd == 1 and bavaria_z == 1 and bavaria_kpd == 1; bavaria_gov = "Social-Democratic" if bavaria_uspd == 1 and not bavaria_kpd == 1 and not bavaria_z == 1; bavaria_gov = "Social-Liberal" if (bavaria_ddp == 1 or bavaria_dvp == 1) and not bavaria_z == 1 and bavaria_spd == 1  
 
 Congrats you have formed a [+ bavaria_gov +] Coalition with [+ bavaria_coalition_r +]% parliamentary support!
 
