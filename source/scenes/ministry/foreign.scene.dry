@@ -1,0 +1,76 @@
+title: Foreign Ministry
+subtitle: <span style="color: [+ fomi_colour +];">**[+ foreign_minister_party +]**</span>
+new-page: true
+is-special: true
+
+= Foreign Ministry
+
+- @breitscheid_fomi: Rudolf Breitscheid (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @muller_fomi: Hermann Müller (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @sollmann_fomi: Wilhelm Sollmann (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @breitscheid_fomi_us: Rudolf Breistcheid (<span style="color: [+ uspd_colour +];">**USPD**</span>)
+- @breitscheid_fomi_sa: Rudolf Breistcheid (<span style="color: [+ sapd_colour +];">**SAPD**</span>)
+- @muller_fomi_as: Hermann Müller (<span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span>)
+- @z_fomi: Joseph Wirth (<span style="color: [+ z_colour +];">**[+ z_party_name +]**</span>)
+- @dvp_fomi_s: Gustav Stresemann (<span style="color: [+ dvp_colour +];">**DVP**</span>)
+- @dvp_fomi_c: Julius Curtius (<span style="color: [+ dvp_colour +];">**DVP**</span>)
+- @simons_fomi: Walter Simons (<span style="color: [+ i_colour +];">**I**</span>)
+  
+
+@breitscheid_fomi
+view-if: breitscheid_in == "SPD"
+choose-if: spd_leverage >= 10
+on-arrival: uspd_leverage += 5 if foreign_minister_party == "USPD"; aspd_leverage += 5 if foreign_minister_party == aspd_name; sapd_leverage += 5 if foreign_minister_party == "SAPD"; z_leverage += 5 if foreign_minister_party == z_party_name; dvp_leverage += 5 if foreign_minister_party == "DVP"; spd_leverage -= 10 if not foreign_minister_party == "SPD"; foreign_minister_party = "SPD"; foreign_minister = "Breitscheid"; fomi_colour = spd_colour
+unavailable-subtitle: We do not have enough leverage.
+go-to: big_time_ministries
+
+@muller_fomi
+view-if: muller_in == "SPD"
+choose-if: spd_leverage >= 10
+on-arrival: uspd_leverage += 5 if foreign_minister_party == "USPD"; aspd_leverage += 5 if foreign_minister_party == aspd_name; sapd_leverage += 5 if foreign_minister_party == "SAPD"; z_leverage += 5 if foreign_minister_party == z_party_name; dvp_leverage += 5 if foreign_minister_party == "DVP"; spd_leverage -= 10 if not foreign_minister_party == "SPD"; foreign_minister_party = "SPD"; foreign_minister = "Müller"; fomi_colour = spd_colour
+unavailable-subtitle: We do not have enough leverage.
+go-to: big_time_ministries
+
+@sollmann_fomi
+view-if: sollmann_in == "SPD"
+choose-if: spd_leverage >= 10
+on-arrival: uspd_leverage += 5 if foreign_minister_party == "USPD"; aspd_leverage += 5 if foreign_minister_party == aspd_name; sapd_leverage += 5 if foreign_minister_party == "SAPD"; z_leverage += 5 if foreign_minister_party == z_party_name; dvp_leverage += 5 if foreign_minister_party == "DVP"; spd_leverage -= 10 if not foreign_minister_party == "SPD"; foreign_minister_party = "SPD"; foreign_minister = "Sollmann"; fomi_colour = spd_colour
+unavailable-subtitle: We do not have enough leverage.
+go-to: big_time_ministries
+
+@breitscheid_fomi_us
+view-if: breitscheid_in == "USPD" and national_sapd == 1
+on-arrival: spd_leverage += 10 if foreign_minister_party == "SPD"; sapd_leverage += 5 if foreign_minister_party == "SAPD"; aspd_leverage += 5 if foreign_minister_party == aspd_name; z_leverage += 5 if foreign_minister_party == z_party_name; dvp_leverage += 5 if foreign_minister_party == "DVP"; uspd_leverage -= 5 if not foreign_minister_party == "USPD"; foreign_minister_party = "USPD"; foreign_minister = "Breitscheid"; fomi_colour = uspd_colour
+go-to: big_time_ministries
+
+@breitscheid_fomi_sa
+view-if: breitscheid_in == "SAPD" and national_sapd == 1
+on-arrival: spd_leverage += 10 if foreign_minister_party == "SPD"; uspd_leverage += 5 if foreign_minister_party == "USPD"; aspd_leverage += 5 if foreign_minister_party == aspd_name; z_leverage += 5 if foreign_minister_party == z_party_name; dvp_leverage += 5 if foreign_minister_party == "DVP"; sapd_leverage -= 5 if not foreign_minister_party == "SAPD"; foreign_minister_party = "SAPD"; foreign_minister = "Breitscheid"; fomi_colour = sapd_colour
+go-to: big_time_ministries  
+
+@muller_fomi_as
+view-if: muller_in == "ASPD" and national_aspd == 1
+on-arrival: spd_leverage += 10 if foreign_minister_party == "SPD"; uspd_leverage += 5 if foreign_minister_party == "USPD"; sapd_leverage += 5 if foreign_minister_party == "SAPD"; z_leverage += 5 if foreign_minister_party == z_party_name; dvp_leverage += 5 if foreign_minister_party == "DVP"; aspd_leverage -= 5 if not foreign_minister_party == "ASPD"; foreign_minister_party = "ASPD"; foreign_minister = "Müller"; fomi_colour = aspd_colour
+go-to: big_time_ministries
+  
+@z_fomi
+view-if: national_z == 1
+on-arrival: spd_leverage += 10 if foreign_minister_party == "SPD"; uspd_leverage += 5 if foreign_minister_party == "USPD"; sapd_leverage += 5 if foreign_minister_party == "SAPD"; aspd_leverage += 5 if foreign_minister_party == aspd_name; dvp_leverage += 5 if foreign_minister_party == "DVP"; z_leverage -= 5 if not foreign_minister_party == "Z"; foreign_minister_party = "Z"; foreign_minister = "Wirth"; fomi_colour = z_colour
+go-to: big_time_ministries
+
+@dvp_fomi_s
+view-if: national_dvp == 1 and stresemann_dead == 0
+on-arrival: spd_leverage += 10 if foreign_minister_party == "SPD"; uspd_leverage += 5 if foreign_minister_party == "USPD"; sapd_leverage += 5 if foreign_minister_party == "SAPD"; aspd_leverage += 5 if foreign_minister_party == aspd_name; z_leverage += 5 if foreign_minister_party == z_party_name; dvp_leverage -= 5 if not foreign_minister_party == "DVP"; foreign_minister_party = "DVP"; foreign_minister = "Stresemann"; fomi_colour = dvp_colour
+go-to: big_time_ministries
+
+@dvp_fomi_c
+view-if: national_dvp == 1 and stresemann_dead == 1
+on-arrival: spd_leverage += 10 if foreign_minister_party == "SPD"; uspd_leverage += 5 if foreign_minister_party == "USPD"; sapd_leverage += 5 if foreign_minister_party == "SAPD"; aspd_leverage += 5 if foreign_minister_party == aspd_name; z_leverage += 5 if foreign_minister_party == z_party_name; dvp_leverage -= 5 if not foreign_minister_party == "DVP"; foreign_minister_party = "DVP"; foreign_minister = "Curtius"; fomi_colour = dvp_colour
+go-to: big_time_ministries
+  
+  
+@simons_fomi
+on-arrival: spd_leverage += 10 if foreign_minister_party == "SPD"; uspd_leverage += 5 if foreign_minister_party == "USPD"; sapd_leverage += 5 if foreign_minister_party == "SAPD"; aspd_leverage += 5 if foreign_minister_party == aspd_name; z_leverage += 5 if foreign_minister_party == z_party_name; dvp_leverage += 5 if foreign_minister_party == "DVP"; foreign_minister_party = "I"; foreign_minister = "Simons"; fomi_colour = i_colour
+go-to: big_time_ministries
+
+  
