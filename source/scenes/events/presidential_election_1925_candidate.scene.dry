@@ -81,7 +81,7 @@ go-to: view_candidate_runs
 on-arrival: {!
 
 if (Q.bourgeois_unity_candidate == 0) {
-if (Q.freiberg_bloodbath_seen == 1 && Q.dnvp_votes < 25) Q.jarres_run_1925 = 1;
+if (Q.ruhr_occupation_seen == 1 && Q.dnvp_votes < 25) Q.jarres_run_1925 = 1;
 if (Q.dnvp_votes >= 25) Q.westrap_run_1925 = 1;
 if (!Q.jarres_run_1925 && !Q.westrap_run_1925) Q.heinze_run_1925 = 1;
 
