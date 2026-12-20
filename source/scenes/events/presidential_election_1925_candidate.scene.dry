@@ -37,7 +37,7 @@ view-if: kpd_unity_support == 0
 
 
 @dpp_offer_1925
-view-if: ddp_relation >= 35 and bourgeois_united_front < 11
+view-if: ddp_relation >= 40 and bourgeois_united_front < 11
 title: The <span style="color: [+ ddp_colour +];">**DDP**</span> proposes a united WEIMAR candidate.
 subtitle: They think we should focus the republican vote in one candidate from the start.
 on-arrival: bourgeois_unity_candidate = 0
@@ -63,7 +63,7 @@ go-to: view_candidate_runs
 
 @nothing_special_here
 title: The bourgeois are likely to hold fragmented campaigns.
-view-if: bourgeois_united_front < 11 and ddp_relation < 35
+view-if: bourgeois_united_front < 11 and ddp_relation < 40
 on-arrival: bourgeois_unity_candidate = 0
 go-to: view_candidate_runs
 
@@ -90,8 +90,8 @@ if (!Q.marx_run_1925 && Q.workers_z >= 12) Q.stegerwald_run_1925 = 1;
 if (!Q.marx_run_1925 && Q.workers_z < 12) Q.hermes_run_1925 = 1;
 
 if (Q.spd_support_simons == 1) Q.simons_run_1925;
-if (!Q.simons_run_1925 && Q.france_relation >= 70) Q.gessler_run_1925 = 1;
-if (!Q.simons_run_1925 && Q.france_relation < 70) Q.hellpach_run_1925 = 1;
+if (Q.spd_support_simons == 0 && Q.france_relation >= 70) Q.gessler_run_1925 = 1;
+if (Q.spd_support_simons == 0 && Q.france_relation < 70) Q.hellpach_run_1925 = 1;
 }
 
 if (Q.bourgeois_unity_candidate == 1) {
@@ -102,7 +102,7 @@ if (Q.freiberg_bloodbath_seen == 1 && !Q.luther_run_1925 && !Q.simons_run_1925 &
 if (!Q.jarres_run_1925) Q.kardorff_run_1925 = 1;
 }
 
-if (Q.nsdap_leader == "Strasser" && Q.bourgeois_unity_candidate == 1) Q.strasser_run_1925 = 1;
+if (Q.nsdap_leader == "Strasser" && Q.bourgeois_unity_candidate == 1 && Q.youth_wing < 1.5) Q.strasser_run_1925 = 1;
 if (Q.nsdap_leader == "Strasser" && Q.bourgeois_unity_candidate == 1) Q.ludendorff_run_1925 = 1;
 if (Q.bourgeois_unity_candidate == 0) Q.ludendorff_run_1925 = 1;
 
@@ -259,7 +259,7 @@ on-arrival: bvp_prescan = "Heinrich Held"
 
 @held_run
 face-image: img/portraits/HeldHeinrich.jpg
-go-to: ddp if not spd_support_simons; communist if spd_support_simons
+go-to: ddp
 
 Heinrich Held is very Bavarian (idk).
 
@@ -286,7 +286,7 @@ on-arrival: ddp_prescan = "Walter Simons"
 face-image: img/portraits/SimonsWalter.jpg
 go-to: communist if kpd_unity_support == 0; volkisch if kpd_unity_support == 1
 
-Walter Simons is the head of the Reichsgericht and embodies anti-socialist Republicanism.
+Walter Simons is the head of the Reichsgericht and embodies a kind of anti-socialist Republicanism.
 
 ///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
 
@@ -296,7 +296,7 @@ on-arrival: ddp_prescan = "Willy Hellpach"
 face-image: img/portraits/HellpachWilly.jpg
 go-to: communist if kpd_unity_support == 0; volkisch if kpd_unity_support == 1
 
-Willy Hellpach is the DDP's most important figure in Baden, their major stronghold.
+Willy Hellpach is the DDP's most important figure in Baden, their major stronghold. There had been a lot of debate around running Otto Gessler but this seemed too risky regarding the historically tense relations with France.
 
 ///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
 
@@ -306,7 +306,7 @@ on-arrival: ddp_prescan = "Otto Gessler"
 face-image: img/portraits/gessler.jpg
 go-to: communist if kpd_unity_support == 0; volkisch if kpd_unity_support == 1
 
-Otto Gessler is a DDP military expert.
+Otto Gessler is a DDP military expert. There was a lot of debate around running a Reichswehr Minister but the normalization of Franco-German relations allows for his party to consider him there best chance without fearing a French military invasion.
 
 ///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
 
@@ -355,6 +355,8 @@ face-image: img/portraits/StrasserOtto.jpg
 go-to: proletarian if spd_support_simons == 0; view_running_candidates if spd_support_simons == 1
 
 Otto Strasser is the brother of the current NSDAP leader and advocates vor radical anti-bourgeois National Socialism. He opposes Marxism categorically as a 'Liberal Ideology'.
+
+Running Strasser appears to be part of a campaign to appeal to the youth which is realistically the only demographic they can make a lot of gains in...
 
 ///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
 
