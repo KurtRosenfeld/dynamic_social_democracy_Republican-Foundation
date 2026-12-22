@@ -1,0 +1,34 @@
+title: A new Weimar unity candidate?
+subtitle: With the stalemate in the presidential race more people call for a united candidate for the republicans.
+view-if: spd_prescan and (z_relation >= 35 or ddp_relation >= 45) and bourgeois_united_front < 11 and no_winner_in_25 == 1
+new-page: true
+max-visits: 1
+
+= A new Weimar unity candidate?
+
+idk text
+
+
+
+
+
+
+
+- @support_marx: We will withdraw in favour of [+ center_prescan +].
+- @support_hellpach: We will withdraw in favour of [+ center_prescan +].
+- @maintain_spd: No, we will stay in the race.
+
+
+@support_marx
+on-arrival: spd_prescan = 0; volksblock_formed = 1; pro_republic += 1; volksblock_prescan = center_prescan; center_prescan = 0; left_dissent += 5
+view-if: center_prescan_votes > ddp_prescan_votes and center_prescan_votes > simons_prescan_votes
+
+@support_hellpach
+on-arrival: spd_prescan = 0; volksblock_formed = 1; pro_republic += 1; volksblock_prescan = ddp_prescan; ddp_prescan = 0; left_dissent += 5
+view-if: ddp_prescan_votes > center_prescan_votes
+
+
+@maintain_spd
+on-arrival: z_relation -= 6; ddp_relation -= 7; pro_republic -= 1; reformist_dissent += 10
+
+We're not good at making friends...
