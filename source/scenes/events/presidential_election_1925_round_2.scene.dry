@@ -532,7 +532,7 @@ go-to: thaelmann_win
 go-to: jarres_win if reichsblock_prescan == "Karl Jarres"; heinze_win if reichsblock_prescan == "Rudolf Heinze"; westrap_win if reichsblock_prescan == "Kuno von Westrap"; hindenburg_win if reichsblock_prescan == "Paul von Hindenburg"
 
 @volksblock_win
-
+go-to: marx_win if volksblock_prescan == "Wilhelm Marx"; stegerwald_win if volksblock_prescan == "Adam Stegerwald"; hermes_win if volksblock_prescan == "Andreas Hermes"; simons_win if volksblock_prescan == "Walter Simons"; gessler_win if volksblock_prescan == "Otto Gessler"; hellpach_win if volksblock_prescan == "Willy Hellpach" 
   
 @bourgeois_unity_win
 go-to: marx_win_unity if bourgeois_prescan == "Wilhelm Marx"
@@ -547,6 +547,8 @@ go-to: rosenfeld_win if spd_prescan == "Kurt Rosenfeld"; braun_win if spd_presca
 @simons_win
 on-arrival: president = "Simons"; president_party = "I"; president_ideology = "moderate"
 
+Walter Simons has won the presidency. He wasn't supposed to be more than a placeholder in office until a different candidate was elected into office - but we have managed to keep him around. Let's just hope he will do a good job.
+
 @marx_win 
 on-arrival: president = "Marx"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
 
@@ -560,6 +562,7 @@ Andreas Hermes has won the presidential election, highlighting his centrist non-
 @stegerwald_win
 on-arrival: president = "Stegerwald"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3; workers_z += 3
 
+Adam Stegerwald has won the presidency. He claims to reconcile Germany, after it's numerous divions along religious and class lines, into a united people that will make economic progress beyond it's current confines.
 
 @gessler_win 
 on-arrival: president = "Gessler"; president_party = "DDP"; president_ideology = "moderate"; rural_ddp += 1; old_middle_ddp += 4; new_middle_ddp += 3
@@ -589,22 +592,22 @@ Oh buoooy...
 @hindenburg_win
 on-arrival: president = "Hindenburg"; president_party = "I"; president_ideology = "Hindenburg"; rural_dnvp += 2; old_middle_dnvp += 2; new_middle_dnvp += 2; catholic_dvp += 2; new_middle_other += 2; old_middle_other += 2; pro_republic -= 3
 
-It seems as if the staunchly anti-republican Hindenburg became head of the Republic
+It seems as if the staunchly anti-republican Hindenburg just became head of the Republic...
   
 @simons_win_unity
 on-arrival: president = "Simons"; president_party = "I"; president_ideology = "moderate"
 
-Walter Simons highlights his moderate course and proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
+Walter Simons highlights his moderate course proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
 
 @marx_win_unity
 on-arrival: president = "Marx"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
 
-Wilhelm Marx highlights his moderate course and proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
+Wilhelm Marx highlights his moderate course proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
 
 @luther_win_unity
 on-arrival: president = "Luther"; president_party = "I"; president_ideology = "moderate"
 
-Hans Luther highlights his moderate course and proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
+Hans Luther highlights his moderate course proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
 
 @jarres_win_unity
 on-arrival: president = "Jarres"; president_party = "DVP"; president_ideology = "right"; rural_dvp += 3; old_middle_dvp += 3; new_middle_dvp += 3
@@ -629,14 +632,17 @@ Ledebour proclaims, he will serve as the president of the working class; and all
 @rosenfeld_win
 on-arrival: president = "Rosenfeld"; president_party = rosenfeld_in; president_ideology = "left"; sb_influence *= 2 if rosenfeld_in == "SB"; workers_uspd += 4 if rosenfeld_in == "USPD"; workers_spd += 4 if rosenfeld_in == "SPD"
 
+Rosenfeld proclaims, he will serve as the president of the working class; and all opressed people. This is a historic win - some even say: 1919 is avenged...
 
 @braun_win
 on-arrival: president = "Braun"; president_party = braun_in; president_ideology = "left"; reformist_dissent -= 12; rural_spd += 3; new_middle_spd += 2
 
+Our guy was won the race! This is a massive win for the SPD.
+
 @scheidemann_win
 on-arrival: president = "Scheidemann"; president_party = scheidemann_in; president_ideology = "left"; center_dissent -= 12; rural_spd += 1; new_middle_spd += 2; workers_spd += 2
 
-
+Our guy was won the race! This is a massive win for the SPD.
 
 
 
