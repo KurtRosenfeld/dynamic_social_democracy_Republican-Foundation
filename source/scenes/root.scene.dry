@@ -301,6 +301,7 @@ Q.rural_antisemitism = 45;
 Q.urban_antisemitism = 20;
 Q.youth_wing = 3; // none - sidelined - established - well established - poplular
 Q.concordat_n = 0;
+Q.spd_support_simons = 0;
 
 Q.classes = ['workers', 'old_middle', 'new_middle', 'rural', 'unemployed', 'catholics'];
 Q.parties = ['spd', 'uspd', 'kpd', 'z', 'ddp', 'dvp', 'dnvp', 'dvfp', 'dtsp', 'nsdap', 'other', 'nsfb'];
