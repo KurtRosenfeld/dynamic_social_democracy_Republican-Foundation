@@ -1438,11 +1438,11 @@ Strategy: [+ kpd_strategy +]
 
 [? if kag_r > 0: Orientation: Luxemburgism (Levi, Däumig) ?]
 
-[? if aspd_r_saxony and not national_right_spd: <span class="tooltip-text" title="[+ full_aspd_name +]" style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span>: cool ?]
+[? if aspd_other: <span class="tooltip-text" title="[+ full_aspd_name +]" style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span>: cool ?]
 
-[? if aspd_r_saxony and not national_right_spd: [+ aspd_influence : influence +] ?]
+[? if aspd_other: support: [+ ors_aspd +] ?]
 
-[? if aspd_r_saxony and not national_right_spd: Orientation: [+ aspd_ideology +] ([+ aspd_leader +]) ?]
+[? if aspd_other: Orientation: [+ aspd_ideology +] ([+ aspd_leader +]) ?]
 
 [? if kpo_exists: <span class="tooltip-text" title="Communist Party Opposition" style="color: #C43988;">**KPO**</span>: [+ kpo_relation : relationships +] ?]
 
