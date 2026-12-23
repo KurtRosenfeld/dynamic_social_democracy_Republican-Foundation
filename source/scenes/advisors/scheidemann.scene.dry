@@ -14,6 +14,7 @@ After the death of legendary socialist August Bebel in 1913 Scheidemann became c
 - @dvp_cooperation_1
 - @dvp_cooperation_2
 - @dvp_cooperation_3
+- @snap_election
 - @root: Return to main
 
 @against_right_and_left
@@ -63,3 +64,12 @@ choose-if: advisor_action_timer = 0
 on-arrival: advisor_action_timer = 6; left_dissent += 4; reformist_strength += 7; labor_dissent += 3; dvp_relation += 2; ddp_relation += 1; early_dvp_cooperation += 2; factional_bias += 5; factional_bias += 1 if ideology == "reformist"; reformist_strength += 2
 
 We are making process to working together with the <span style="color: [+ dvp_colour +];">**DVP**</span>.
+
+@snap_election
+title: Snap Election
+subtitle: Call a snap election.
+unavailable-subtitle: [? if president != "Scheidemann" : Scheidemann must be President. ?][? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer == 0 and president == "Scheidemann"
+on-arrival: advisor_action_timer = 6; next_election_time = time + 3 if next_election_time > time+3; next_election_month = month + 3 if next_election_time >= time+3; next_election_year = year if next_election_time >= time+3; next_election_year += 1 if next_election_month > 12; next_election_month -= 12 if next_election_month > 12;
+
+We have called for new elections, set for [+ next_election_month : month +] [+ next_election_year +].
