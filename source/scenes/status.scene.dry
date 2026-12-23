@@ -772,11 +772,15 @@ Foreign Office: [+ foreign_reform : admin +]
 </script>
 
 
-= Women's Rights
+= Marginalized Rights
 
 Women's rights: [+ womens_rights : women +]
 
 Abortion status: [+ abortion_status +]
+
+<span style="color: red;">Ho</span><span style="color: orange;">m</span><span style="color: yellow;">o</span><span style="color: green;">se</span><span style="color: blue;">xu</span><span style="color: purple;">al</span> Rights: [? if homosexual_rights < 2: persecuted ?][? if homosexual_rights >= 2 and homosexual_rights < 4: not that persecuted ?][? if homosexual_rights >= 4: <span style="color: #DD2D83;">revolutionary</span> ?]
+
+<span style="color: #4EDDD0;">T</span><span style="color: #E78EE0;">r</span><span style="color: #D3D3D3;">a</span><span style="color: #E78EE0;">n</span><span style="color: #4EDDD0;">s</span> Rights: [? if trans_rights == 0: what rights? ?][? if trans_rights >= 1 and trans_rights < 3: not that persecuted ?][? if trans_rights >= 3: <span style="color: #DD2D83;">revolutionary</span> ?]
 
 = Worker Affaires
 
