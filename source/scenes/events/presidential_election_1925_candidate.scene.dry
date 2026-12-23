@@ -8,7 +8,7 @@ view-if: your_mother == "President of America"
 
 = Presidential Election Candidates
 
-Text, text, text, whatever - this could easily be such a long text, trvst.
+The death of Ebert has shaken up the country. While some see the Republic endagered now, others hope precisely for a sharp turn in politics. Whatever the outcome of this election may be, it will set the tone for the next seven years - if the next president can fulfill their (realistically his) term fully.
 
 - @kpd_maintains_agreement
 - @kpd_says_fuck_you
@@ -127,9 +127,7 @@ on-arrival: reichsblock_prescan = "Karl Jarres"
 face-image: img/portraits/jarres.jpg
 go-to: center
 
-Karl Jarres has gained popularity as the "hero of the nation" during the Ruhrkampf.
-
-///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+Karl Jarres is a Jurist and <span style="color: [+ dvp_colour +];">**DVP**</span> politician where he advocates for right-wing position making him popular with the <span style="color: [+ dnvp_colour +];">**DNVP**</span> as well. His own party values his closeness to industrial interest groups and his advertisability as the "hero of the nation" since he was arrested by Belgian troops during the Ruhrkampf.
 
 @westrap_run
 view-if: westrap_run_1925
