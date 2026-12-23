@@ -15,19 +15,21 @@ How do we want not to mess up this time?
 - @tell_about_programme: Rebuild farmers' trust in our party by pointing out our programme.
 - @educate_on_antisemtism: Combat Antisemtism by holding conventions.
 - @agitate_class: Build class anger among peasants.
+- @campaign_for_no_reason: Just hold a campaign for the next election.
 - @nothing_lol: Do nothing...
 
   
 @tell_about_programme
 subtitle: (-1 resource)
 choose-if: resources >= 1
-on-arrival: resources -= 1; rural_trust += 0.5; rural_trust += 0.5 if (editorial_line == "reformist" and socialist_media >= 9); rural_trust += 0.8 if rural_strategy == "Reformism"
+on-arrival: resources -= 1; rural_trust += 0.5; rural_trust += 1.2 if (editorial_line == "reformist" and socialist_media >= 9); rural_trust += 0.8 if rural_strategy == "Reformism"; rural_trust += 0.6 if (not editorial_line == "reformist" and socialist_media >= 9)
 
+"Have you heard about land reform? Maybe we can offer some subsidies? We aren't that woke 😉."
 
 @educate_on_antisemtism
 subtitle: (-1 resource)
 choose-if: resources >= 1
-on-arrival: resources -= 1; rural_antisemitism -= 1*(rural_trust*0.4); rural_antisemitism -= 1 if rural_strategy == "Education"
+on-arrival: resources -= 1; rural_antisemitism -= 1*(rural_trust*0.5); rural_antisemitism -= 1 if rural_strategy == "Education"; rural_antisemitism -= 2 if (editorial_line == "center" and socialist_media >= 9.5)
 
 [? if rural_trust < 4: The peasants don't trust us enough to really consider our points. ?][? if rural_trust >= 4: Some peasants consider what we have to say, but we are working against centuries of predjudice. ?]
 
@@ -36,12 +38,16 @@ subtitle: (-1 resource)
 choose-if: resources >= 1
 on-arrival: resources -= 1; peasant_conciousness += 0.5; peasant_conciousness += 0.5 if ideology == "left"; peasant_conciousness += 0.8 if rural_strategy == "Class War"
 
+Thälmann wishes he could have come up with that.
+
 @nothing_lol
 
+@campaign_for_no_reason
+subtitle: (-1 resource)
+choose-if: resources >= 1
+on-arrival: resources -= 1; rural_spd += 3 if (rural_trust >= 2 or peasant_conciousness >= 2 or rural_antisemitism <= 36)
 
-
-
-
+We don't need to put work into regaining trust, we just need a few posters.
 
 
 
