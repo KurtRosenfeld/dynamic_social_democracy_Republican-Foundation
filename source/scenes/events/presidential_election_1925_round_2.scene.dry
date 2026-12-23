@@ -2,7 +2,24 @@ title: Presidential Election (agaion)
 view-if: your_mother == "presidente americano"
 max-visits: 1
 new-page: true
+face-image: img/RP1925Street.jpg
+
+= Presidential Election
+
+The second round of voting has started, many people who haven't gone to the polls for the First Round have been called up to perform their duty and try to sway the result to the lesser evil in their respective regards. Also there was an uptake in violence making the streets less safe than usually.
+
+Let's just hope for the best.
+
+- @second_round_voting: The results...
+
+@second_round_voting
 on-arrival: {!
+
+if (Q.center_prescan_votes >= Q.ddp_prescan_votes && !Q.spd_supports_ddp) {
+Q.ddp_prescan = 0; Q.ddp_z_support = 1; }
+
+if (Q.center_prescan_votes < Q.ddp_prescan_votes) {
+Q.center_prescan = 0; Q.z_ddp_support = 1; }
 
 Q.bour_unit_prescan_votes = 0;
 Q.reichsblock_prescan_votes = 0;
