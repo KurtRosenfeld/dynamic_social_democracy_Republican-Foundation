@@ -34,6 +34,7 @@ title: Scene Testing shortcuts
 - @1924_party_conference: 1924 Conference
 - @presidential_election_candidate: Presidential election
 - @round_1: Le premier tour
+- @round_2: le deuxieme tour
 - @mecklen_strez: Mecklenburg-Strelitz Election
 - @test_cabinet: Very beta test
 - @dat_thing: Other test you don't care about ";)"
@@ -48,6 +49,9 @@ go-to: presidential_election_1925_candidate
 
 @round_1
 go-to: presidential_election_1925_round_1
+
+@round_2
+go-to: presidential_election_1925_round_2
 
 @mecklen_strez
 go-to: local_elections_meck_stre
