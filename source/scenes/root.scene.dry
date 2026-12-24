@@ -1062,7 +1062,7 @@ Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
     'sa_ban', 'sh_ban', 'papen_chancellor', 'schleicher_chancellor',
     'kpd_policy', 'kpd_ultimatum', 'kpd_ultimatum_prussia', 'popular_front_dispute', 'aspd_countdown',
     'high_inflation', 'banking_crisis', 'understanding_enemy',
-    'dnf_decay', 'march_on_berlin', 'prussian_reichsexekution',
+    'dnf_decay', 'march_on_berlin', 'prussian_reichsexekution', 'hitler_prison', ludendorff_prison',
     'bruning_event', 'lvp_merger', 'lvp_merger_1', 'lvp_merger_2', 'bourgeois_merger',
     'bourgeois_negotiations_1930', 'bourgeois_negotiations_1930_aftermath', 'schleichers_schemes',
     'bourgeois_negotiations_elections_1930', 'nazi_decay', 'stegerwald_transformation', 'emergency_fundraising', 'red_general', 'weimar_rally', 'nazi_funds',
@@ -1179,6 +1179,8 @@ Q.danzig_action_timer = 0;
 Q.saar_action_timer = 0;
 
 // event timers
+Q.hitler_prison_timer = 0;
+Q.ludendorff_prison_timer = 0;
 Q.cuno_bitching_timer = 0;
 Q.aspd_countdown_timer = 999999;
 Q.uspd_decline_timer = 0;
