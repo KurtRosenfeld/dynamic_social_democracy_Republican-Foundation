@@ -263,14 +263,13 @@ for (const key of worker_support) {
 }
 
 Q.spd_wopl = Q.workers_spd === maxWorkers;
-Q.kpd_wopl = Q.workers_spd === maxWorkers;
-Q.sapd_wopl = Q.workers_spd === maxWorkers;
-Q.aspd_wopl = Q.workers_spd === maxWorkers;
-Q.uspd_wopl = Q.workers_spd === maxWorkers;
-Q.z_wopl = Q.workers_spd === maxWorkers;
-Q.dnvp_wopl = Q.workers_spd === maxWorkers;
-Q.snsdap_wopl = Q.workers_spd === maxWorkers;
-Q.spd_wopl = Q.workers_spd === maxWorkers;
+Q.kpd_wopl = Q.workers_kpd === maxWorkers;
+Q.sapd_wopl = Q.workers_sapd === maxWorkers;
+Q.aspd_wopl = Q.workers_aspd === maxWorkers;
+Q.uspd_wopl = Q.workers_uspd === maxWorkers;
+Q.z_wopl = Q.workers_z === maxWorkers;
+Q.dnvp_wopl = Q.workers_dnvp === maxWorkers;
+Q.nsdap_wopl = Q.workers_nsdap === maxWorkers;
 
 
 // Left party relation update
