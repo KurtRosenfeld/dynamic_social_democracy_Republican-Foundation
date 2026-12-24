@@ -477,7 +477,7 @@ Support for the Republic: [+ pro_republic_disp +]%
 
  *[? if not uspd_joined = 3: USPD: [+ workers_uspd_display +]% ?]*
 
-  *SPD: [+ workers_spd_display +]%*
+  [? if not spd_wopl: *SPD: [+ workers_spd_display +]%* ?][? if not spd_wopl: *<span style="color: [+ spd_colour +];">**SPD : [+ workers_spd_display +]%**</span>* ?]
 
 *[? if not lvp_formed: [+ ddp_name +]: [+ workers_ddp_display +]% ?]*
 
