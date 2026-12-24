@@ -438,7 +438,7 @@ Q.socialism_disp = Math.floor(Q.socialism);
 
 <div id="other-friends" style="display:none">
 
-  <span style="color: #226510;">**[+ dbp_name +]**</span>: [+ ors_dbp +]%
+  <span style="color: #38C538;">**[+ dbp_name +]**</span>: [+ ors_dbp +]%
 
   <span style="color: #63C489;">**DHP** 🙏</span>: [+ ors_dhp +]%
 
