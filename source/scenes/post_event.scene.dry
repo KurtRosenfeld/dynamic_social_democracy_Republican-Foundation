@@ -242,6 +242,36 @@ if (Q.unemployed <= 1) {
     Q.unemployed = 1;
 }
 
+// Test findinf demographic plurality
+
+const worker_support = [
+  "workers_spd",
+  "workers_uspd",
+  "workers_aspd",
+  "workers_kpd",
+  "workers_sapd",
+  "workers_z",
+  "workers_dnvp",
+  "workers_nsdap"
+];
+
+let maxWorkers = 0;
+for (const key of worker_support) {
+  if (Q[key] > maxWorkers) {
+    maxWorkers = Q[key];
+  }
+}
+
+Q.spd_wopl = Q.workers_spd === maxWorkers;
+Q.kpd_wopl = Q.workers_spd === maxWorkers;
+Q.sapd_wopl = Q.workers_spd === maxWorkers;
+Q.aspd_wopl = Q.workers_spd === maxWorkers;
+Q.uspd_wopl = Q.workers_spd === maxWorkers;
+Q.z_wopl = Q.workers_spd === maxWorkers;
+Q.dnvp_wopl = Q.workers_spd === maxWorkers;
+Q.snsdap_wopl = Q.workers_spd === maxWorkers;
+Q.spd_wopl = Q.workers_spd === maxWorkers;
+
 
 // Left party relation update
 
