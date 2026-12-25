@@ -39,7 +39,7 @@ unavailable-subtitle: We do not have enough leverage.
 go-to: big_time_ministries
 
 @breitscheid_fomi_us
-view-if: breitscheid_in == "USPD" and national_sapd == 1
+view-if: breitscheid_in == "USPD" and national_uspd == 1
 on-arrival: spd_leverage += 10 if foreign_minister_party == "SPD"; sapd_leverage += 5 if foreign_minister_party == "SAPD"; aspd_leverage += 5 if foreign_minister_party == aspd_name; z_leverage += 5 if foreign_minister_party == z_party_name; dvp_leverage += 5 if foreign_minister_party == "DVP"; uspd_leverage -= 5 if not foreign_minister_party == "USPD"; foreign_minister_party = "USPD"; foreign_minister = "Breitscheid"; fomi_colour = uspd_colour
 go-to: big_time_ministries
 
