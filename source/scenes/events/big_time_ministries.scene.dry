@@ -10,7 +10,7 @@ We have to prioritize our coalition partners satisfaction over our own demands. 
 
 [? if national_aspd == 1: <span style="color: [+ aspd_colour +];">**[+ aspd_name +]**</span>: [+ aspd_leverage : co_leverage +] ?]
 
-[? if national_ddp == 1: <span style="color: [+ dvp_colour +];">**[+ ddp_name +]**</span>: [+ ddp_leverage : co_leverage +] ?]
+[? if national_ddp == 1: <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>: [+ ddp_leverage : co_leverage +] ?]
 
 [? if national_dbp == 1: <span style="color: [+ dbp_colour +];">**[+ dbp_name +]**</span>: [+ dbp_leverage : co_leverage +] ?]
 
