@@ -232,6 +232,8 @@ new-page: true
      inkscape:groupmode="layer"
      id="layer1"><g
        id="g2"
+      cursor="pointer"
+onclick="window.dendryUI.dendryEngine.goToScene('finance');"
        transform="matrix(1.0706214,0,0,1.0722572,-4.6095295,-0.27905202)"
        style="display:inline"
        inkscape:label="fiance"><image
