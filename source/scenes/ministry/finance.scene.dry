@@ -1,0 +1,61 @@
+title: Finance Ministry
+subtitle: <span style="color: [+ fimi_colour +];">**[+ finance_minister_party +]**</span>
+new-page: true
+is-special: true
+
+= Finance Ministry
+
+- @spd_fimi_hilfiding: Rudolf Hilferding (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @spd_fimi_that_other_guy: Hermann Lüdemann (<span style="color: [+ spd_colour +];">**SPD**</span>)
+- @uspd_fimi_hilfiding: Rudolf Hilferding (<span style="color: [+ uspd_colour +];">**USPD**</span>)
+- @z_fimi: Köhler (<span style="color: [+ z_colour +];">**[+ z_party_name +]**</span>)
+- @ddp_fimi: Reinhold (<span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>)
+- @dvp_fimi: Moldenhauer (<span style="color: [+ dvp_colour +];">**DVP**</span>)
+- @dnvp_fimi: von Schlieben (<span style="color: [+ dnvp_colour +];">**DNVP**</span>)
+- @wp_fimi: Ladendorff (<span style="color: #b8996f;">**WP**</span>)
+
+  
+
+@spd_fimi_hilfiding
+view-if: hilferding_in == "SPD"
+choose-if: spd_leverage >= 10
+on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; z_leverage += 5 if finance_minister_party == z_party_name; wp_leverage += 5 if finance_minister_party == "WP"; ddp_leverage += 5 if finance_minister_party == ddp_name; dvp_leverage += 5 if finance_minister_party == "DVP"; dnvp_leverage += 5 if finance_minister_party == "DNVP"; spd_leverage -= 10 if not finance_minister_party == "SPD"; finance_minister_party = "SPD"; finance_minister = "Hilferding"; fimi_colour = spd_colour
+unavailable-subtitle: We do not have enough leverage.
+go-to: big_time_ministries
+
+@spd_fimi_that_other_guy
+view-if: ludemann_in == "SPD"
+choose-if: spd_leverage >= 10
+on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; z_leverage += 5 if finance_minister_party == z_party_name; wp_leverage += 5 if finance_minister_party == "WP"; ddp_leverage += 5 if finance_minister_party == ddp_name; dvp_leverage += 5 if finance_minister_party == "DVP"; dnvp_leverage += 5 if finance_minister_party == "DNVP"; spd_leverage -= 10 if not finance_minister_party == "SPD"; finance_minister_party = "SPD"; finance_minister = "Lüdemann"; fimi_colour = spd_colour
+unavailable-subtitle: We do not have enough leverage.
+go-to: big_time_ministries
+
+@uspd_fimi_hilfiding
+view-if: hilferding_in == "USPD" and national_uspd == 1
+on-arrival: spd_leverage += 10 if finance_minister_party == "SPD"; z_leverage += 5 if finance_minister_party == z_party_name; wp_leverage += 5 if finance_minister_party == "WP"; ddp_leverage += 5 if finance_minister_party == ddp_name; dvp_leverage += 5 if finance_minister_party == "DVP"; dnvp_leverage += 5 if finance_minister_party == "DNVP"; spd_leverage -= 10 if not finance_minister_party == "SPD"; finance_minister_party = "USPD"; finance_minister = "Hilferding"; fimi_colour = uspd_colour
+go-to: big_time_ministries
+  
+@z_fimi
+view-if: national_z == 1
+on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; spd_leverage += 10 if finance_minister_party == "SPD"; wp_leverage += 5 if finance_minister_party == "WP"; ddp_leverage += 5 if finance_minister_party == ddp_name; dvp_leverage += 5 if finance_minister_party == "DVP"; dnvp_leverage += 5 if finance_minister_party == "DNVP"; z_leverage -= 5 if not finance_minister_party == z_party_name; finance_minister_party = z_party_name; finance_minister = "Köhler"; fimi_colour = z_colour
+go-to: big_time_ministries
+
+@ddp_fimi
+view-if: national_ddp == 1
+on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; spd_leverage += 10 if finance_minister_party == "SPD"; wp_leverage += 5 if finance_minister_party == "WP"; z_leverage += 5 if finance_minister_party == z_party_name; dvp_leverage += 5 if finance_minister_party == "DVP"; dnvp_leverage += 5 if finance_minister_party == "DNVP"; ddp_leverage -= 5 if not finance_minister_party == ddp_name; finance_minister_party = ddp_name; finance_minister = "Reinhold"; fimi_colour = ddp_colour
+go-to: big_time_ministries
+
+@dvp_fimi
+view-if: national_dvp == 1
+on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; spd_leverage += 10 if finance_minister_party == "SPD"; wp_leverage += 5 if finance_minister_party == "WP"; ddp_leverage += 5 if finance_minister_party == ddp_name; z_leverage += 5 if finance_minister_party == z_party_name; dnvp_leverage += 5 if finance_minister_party == "DNVP"; dvp_leverage -= 5 if not finance_minister_party = "DVP"; finance_minister_party = "DVP"; finance_minister = "Moldenhauer"; fimi_colour = dvp_colour
+go-to: big_time_ministries
+
+@dnvp_fimi
+view-if: national_dnvp == 1
+on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; spd_leverage += 10 if finance_minister_party == "SPD"; wp_leverage += 5 if finance_minister_party == "WP"; ddp_leverage += 5 if finance_minister_party == ddp_name; dvp_leverage += 5 if finance_minister_party == "DVP"; z_leverage += 5 if finance_minister_party == z_party_name; dnvp_leverage -= 5 if not finance_minister_party = "DNVP"; finance_minister_party = "DNVP"; finance_minister = "von Schlieben"; fimi_colour = dnvp_colour
+go-to: big_time_ministries
+  
+@wp_fimi
+view-if: national_wp == 1
+on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; spd_leverage += 10 if finance_minister_party == "SPD"; dvp_leverage += 5 if finance_minister_party == "DVP"; ddp_leverage += 5 if finance_minister_party == ddp_name; z_leverage += 5 if finance_minister_party == z_party_name; dnvp_leverage += 5 if finance_minister_party == "DNVP"; wp_leverage -= 5 if not finance_minister_party = "WP"; finance_minister_party = "WP"; finance_minister = "Ladendorff"; fimi_colour = "#b8996f"
+go-to: big_time_ministries
