@@ -23,13 +23,13 @@ unavailable-subtitle: We do not have enough leverage.
 go-to: big_time_ministries
 
 @baade_agmi_spd
-choose-if: spd_leverage >= 10
+choose-if: spd_leverage >= 10 and baade_in == "SPD"
 on-arrival: uspd_leverage += 5 if agriculture_minister_party == "USPD"; aspd_leverage += 5 if agriculture_minister_party == aspd_name; z_leverage += 5 if agriculture_minister_party == z_party_name; kvp_leverage += 5 if agriculture_minister_party == "KVP"; ddp_leverage += 5 if agriculture_minister_party == ddp_name; dbp_leverage += 5 if agriculture_minister_party == dbp_name; kvp_leverage += 5 if agriculture_minister_party == "KVP"; bvp_leverage += 5 if agriculture_minister_party == "BVP";  cnbl_leverage += 5 if agriculture_minister_party == "CNBL"; csvd_leverage += 5 if agriculture_minister_party == "CSVD"; dnvp_leverage += 5 if agriculture_minister_party == "DNVP"; spd_leverage -= 10 if not agriculture_minister_party == "SPD"; agriculture_minister_party = "SPD"; agriculture_minister = "Baade"; agmi_colour = spd_colour
 unavailable-subtitle: We do not have enough leverage.
 go-to: big_time_ministries
 
 @braun_agmi_spd
-choose-if: spd_leverage >= 10
+choose-if: spd_leverage >= 10 and braun_in == "SPD"
 on-arrival: uspd_leverage += 5 if agriculture_minister_party == "USPD"; aspd_leverage += 5 if agriculture_minister_party == aspd_name; z_leverage += 5 if agriculture_minister_party == z_party_name; kvp_leverage += 5 if agriculture_minister_party == "KVP"; ddp_leverage += 5 if agriculture_minister_party == ddp_name; dbp_leverage += 5 if agriculture_minister_party == dbp_name; kvp_leverage += 5 if agriculture_minister_party == "KVP"; bvp_leverage += 5 if agriculture_minister_party == "BVP";  cnbl_leverage += 5 if agriculture_minister_party == "CNBL"; csvd_leverage += 5 if agriculture_minister_party == "CSVD"; dnvp_leverage += 5 if agriculture_minister_party == "DNVP"; spd_leverage -= 10 if not agriculture_minister_party == "SPD"; agriculture_minister_party = "SPD"; agriculture_minister = "Braun"; agmi_colour = spd_colour
 unavailable-subtitle: We do not have enough leverage.
 go-to: big_time_ministries
