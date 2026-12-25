@@ -1,6 +1,6 @@
 title: A new Weimar unity candidate?
 subtitle: With the stalemate in the presidential race more people call for a united candidate for the republicans.
-view-if: spd_prescan and (z_relation >= 35 or ddp_relation >= 45) and bourgeois_united_front < 11 and no_winner_in_25 == 1
+view-if: spd_prescan and (z_relation >= 35 or ddp_relation >= 45) and not bourgeois_unity_candidate and no_winner_in_25 == 1
 new-page: true
 max-visits: 1
 
