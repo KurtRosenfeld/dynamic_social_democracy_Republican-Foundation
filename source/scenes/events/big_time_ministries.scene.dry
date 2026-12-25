@@ -2,7 +2,9 @@ title: The Coalition Ministry Negotiation
 view-if: idk == "known all around"
 new-page: true
 
-= WIP, ya btchzs
+= Ministry Negotiation
+
+We have to prioritize our coalition partners satisfaction over our own demands. They will demand more ministries if they don't like the coalition arrangement in the first place.
 
 [? if national_uspd == 1: <span style="color: [+ uspd_colour +];">**USPD**</span>: [+ uspd_leverage : co_leverage +] ?]
 
