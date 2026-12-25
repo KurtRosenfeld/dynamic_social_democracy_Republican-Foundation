@@ -47,15 +47,15 @@ go-to: big_time_ministries
 
 @dvp_fimi
 view-if: national_dvp == 1
-on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; spd_leverage += 10 if finance_minister_party == "SPD"; wp_leverage += 5 if finance_minister_party == "WP"; ddp_leverage += 5 if finance_minister_party == ddp_name; z_leverage += 5 if finance_minister_party == z_party_name; dnvp_leverage += 5 if finance_minister_party == "DNVP"; dvp_leverage -= 5 if not finance_minister_party = "DVP"; finance_minister_party = "DVP"; finance_minister = "Moldenhauer"; fimi_colour = dvp_colour
+on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; spd_leverage += 10 if finance_minister_party == "SPD"; wp_leverage += 5 if finance_minister_party == "WP"; ddp_leverage += 5 if finance_minister_party == ddp_name; z_leverage += 5 if finance_minister_party == z_party_name; dnvp_leverage += 5 if finance_minister_party == "DNVP"; dvp_leverage -= 5 if not finance_minister_party == "DVP"; finance_minister_party = "DVP"; finance_minister = "Moldenhauer"; fimi_colour = dvp_colour
 go-to: big_time_ministries
 
 @dnvp_fimi
 view-if: national_dnvp == 1
-on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; spd_leverage += 10 if finance_minister_party == "SPD"; wp_leverage += 5 if finance_minister_party == "WP"; ddp_leverage += 5 if finance_minister_party == ddp_name; dvp_leverage += 5 if finance_minister_party == "DVP"; z_leverage += 5 if finance_minister_party == z_party_name; dnvp_leverage -= 5 if not finance_minister_party = "DNVP"; finance_minister_party = "DNVP"; finance_minister = "von Schlieben"; fimi_colour = dnvp_colour
+on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; spd_leverage += 10 if finance_minister_party == "SPD"; wp_leverage += 5 if finance_minister_party == "WP"; ddp_leverage += 5 if finance_minister_party == ddp_name; dvp_leverage += 5 if finance_minister_party == "DVP"; z_leverage += 5 if finance_minister_party == z_party_name; dnvp_leverage -= 5 if not finance_minister_party == "DNVP"; finance_minister_party = "DNVP"; finance_minister = "von Schlieben"; fimi_colour = dnvp_colour
 go-to: big_time_ministries
   
 @wp_fimi
 view-if: national_wp == 1
-on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; spd_leverage += 10 if finance_minister_party == "SPD"; dvp_leverage += 5 if finance_minister_party == "DVP"; ddp_leverage += 5 if finance_minister_party == ddp_name; z_leverage += 5 if finance_minister_party == z_party_name; dnvp_leverage += 5 if finance_minister_party == "DNVP"; wp_leverage -= 5 if not finance_minister_party = "WP"; finance_minister_party = "WP"; finance_minister = "Ladendorff"; fimi_colour = "#b8996f"
+on-arrival: uspd_leverage += 5 if finance_minister_party == "USPD"; spd_leverage += 10 if finance_minister_party == "SPD"; dvp_leverage += 5 if finance_minister_party == "DVP"; ddp_leverage += 5 if finance_minister_party == ddp_name; z_leverage += 5 if finance_minister_party == z_party_name; dnvp_leverage += 5 if finance_minister_party == "DNVP"; wp_leverage -= 5 if not finance_minister_party == "WP"; finance_minister_party = "WP"; finance_minister = "Ladendorff"; fimi_colour = "#b8996f"
 go-to: big_time_ministries
