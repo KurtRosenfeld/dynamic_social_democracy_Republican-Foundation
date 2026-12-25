@@ -987,6 +987,7 @@ Q.transport_minister = "vacant"; Q.transport_minister_party = "I"; Q.trmi_colour
 @get_chancellor_spd
 choose-if: spd_leverage >= 10 and not (bourgeois_united_front > 5 and total_bourgeois_leverage > spd_leverage)
 unavailable-subtitle: [? if spd_leverage < 10: We barely have leverage to get ministries in this coalition, how could we demande chancellorship? ?][? if bourgeois_united_front > 5 and total_bourgeois_leverage > spd_leverage: The bourgeois would prefer a less *controversial* chancellor. ?]
+on-arrival: chancellor_colour = spd_colour
 
 - @muller
 - @braun
