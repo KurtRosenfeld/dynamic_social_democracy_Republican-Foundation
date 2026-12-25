@@ -30,7 +30,7 @@ go-to: big_time_ministries
 
 
 @schatzel_pomi
-view-if: national_dbp == 1
+view-if: national_bvp == 1
 on-arrival: spd_leverage += 10 if postal_minister_party == "SPD"; ddp_leverage += 5 if postal_minister_party == ddp_name; z_leverage += 5 if postal_minister_party == z_party_name; bvp_leverage -= 5 if not postal_minister_party == "BVP"; postal_minister_party = "BVP"; postal_minister = "Schätzel"; pomi_colour = bvp_colour
 go-to: big_time_ministries
 
