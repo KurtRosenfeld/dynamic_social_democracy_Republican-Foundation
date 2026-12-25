@@ -1,0 +1,31 @@
+title: Hitler released from prison!
+subtitle: Has he even been there, really?
+new-page: true
+on-arrival: old_middle_nsdap += 2; new_middle_nsdap += 2
+tags: event
+view-if: hitler_prison_time == 0 and bavaria_coup == 3
+max-visits: 1
+face-image: img/sillyHitler.jpg
+priority: 1
+
+= Hitler released from prison!
+
+Well, turns out Mr. Five Years hasn't even spent a full year in prison... Adolf Hitler, the now well-known leader of the German far-right, has spent a few months in Bavarian Landsberg under relatively compfortable circumstances - it seems as if the guards held similar sympathies for the failed artist from Austria as the judge did; Hitler even got the chance to write some book nobody actually cares about (even though his closest followers already claim to have read it in full).
+
+
+- @angry: Yup, we will destroy Bavaria
+- @dontcare: Average day in Germany, these days
+
+
+@angry
+
+
+@dontcare
+
+
+
+
+
+
+
+  
