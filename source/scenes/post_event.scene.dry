@@ -755,9 +755,9 @@ Q.dnvp_rupl = Q.rural_dnvp === maxRural;
 Q.nsdap_rupl = Q.rural_nsdap === maxRural;
 
 const catholic_support = [
-  "catholic_spd",
-  "catholic_z",
-  "catholic_nsdap"
+  "catholics_spd",
+  "catholics_z",
+  "catholics_nsdap"
 ];
 
 let maxCatholic = 0;
@@ -767,9 +767,9 @@ for (const key of catholic_support) {
   }
 }
 
-Q.spd_capl = Q.catholic_spd === maxCatholic;
-Q.z_capl = Q.catholic_z === maxCatholic;
-Q.nsdap_capl = Q.catholic_nsdap === maxCatholic;
+Q.spd_capl = Q.catholics_spd === maxCatholic;
+Q.z_capl = Q.catholics_z === maxCatholic;
+Q.nsdap_capl = Q.catholics_nsdap === maxCatholic;
 
 const unemployed_support = [
   "unemployed_spd",
