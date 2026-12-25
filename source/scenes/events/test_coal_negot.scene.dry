@@ -15,6 +15,7 @@ Q.spd_leverage = Q.spd_r;
 Q.z_leverage = 0;
 Q.dvp_leverage = 0;
 Q.total_bourgeois_leverage = 0;
+Q.bouge_count = 0;
 
 Q.ddp_coal_points = Q.ddp_relation;
 if (Q.ideology == "reformist") Q.ddp_coal_points += 15;
