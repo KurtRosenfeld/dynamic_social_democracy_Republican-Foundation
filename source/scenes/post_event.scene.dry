@@ -242,35 +242,6 @@ if (Q.unemployed <= 1) {
     Q.unemployed = 1;
 }
 
-// Test findinf demographic plurality
-
-const worker_support = [
-  "workers_spd",
-  "workers_uspd",
-  "workers_aspd",
-  "workers_kpd",
-  "workers_sapd",
-  "workers_z",
-  "workers_dnvp",
-  "workers_nsdap"
-];
-
-let maxWorkers = 0;
-for (const key of worker_support) {
-  if (Q[key] > maxWorkers) {
-    maxWorkers = Q[key];
-  }
-}
-
-Q.spd_wopl = Q.workers_spd === maxWorkers;
-Q.kpd_wopl = Q.workers_kpd === maxWorkers;
-Q.sapd_wopl = Q.workers_sapd === maxWorkers;
-Q.aspd_wopl = Q.workers_aspd === maxWorkers;
-Q.uspd_wopl = Q.workers_uspd === maxWorkers;
-Q.z_wopl = Q.workers_z === maxWorkers;
-Q.dnvp_wopl = Q.workers_dnvp === maxWorkers;
-Q.nsdap_wopl = Q.workers_nsdap === maxWorkers;
-
 
 // Left party relation update
 
@@ -688,6 +659,140 @@ Q.waldeck_coalition_r = ((Q.waldeck_spd == 1 || Q.waldeck_spd == 2) ? Q.spd_r_wa
 Q.danzig_coalition_r = ((Q.danzig_spd == 1 || Q.danzig_spd == 2) ? Q.spd_r_danzig : 0) + ((Q.danzig_sapd == 1 || Q.danzig_sapd == 2) ? Q.sapd_r_danzig : 0) + ((Q.danzig_uspd == 1 || Q.danzig_uspd == 2) ? Q.uspd_r_danzig : 0) + ((Q.danzig_aspd == 1 || Q.danzig_aspd == 2) ? Q.aspd_r_danzig : 0) + ((Q.danzig_kpd == 1 || Q.danzig_kpd == 2) ? Q.kpd_r_danzig : 0) + ((Q.danzig_z == 1 || Q.danzig_z == 2) ? Q.z_r_danzig : 0) + ((Q.danzig_ddp == 1 || Q.danzig_ddp == 2) ? Q.ddp_r_danzig : 0) + ((Q.danzig_dvp == 1 || Q.danzig_dvp == 2) ? Q.dvp_r_danzig : 0) + ((Q.danzig_dnvp == 1 || Q.danzig_dnvp == 2) ? Q.dnvp_r_danzig : 0) + ((Q.danzig_kvp == 1 || Q.danzig_kvp == 2) ? Q.kvp_r_danzig : 0) + ((Q.danzig_cnbl == 1 || Q.danzig_cnbl == 2) ? Q.cnbl_r_danzig : 0) + ((Q.danzig_csvd == 1 || Q.danzig_csvd == 2) ? Q.csvd_r_danzig : 0) + ((Q.danzig_rlb == 1 || Q.danzig_rlb == 2) ? Q.rlb_r_danzig : 0) + ((Q.danzig_farm == 1 || Q.danzig_farm == 2) ? Q.farm_r_danzig : 0) + ((Q.danzig_bvp == 1 || Q.danzig_bvp == 2) ? Q.bvp_r_danzig : 0) + ((Q.danzig_lvp == 1 || Q.danzig_lvp == 2) ? Q.lvp_r_danzig : 0) + ((Q.danzig_wp == 1 || Q.danzig_wp == 2) ? Q.wp_r_danzig : 0) + ((Q.danzig_true_other == 1 || Q.danzig_true_other == 2) ? Q.true_other_r_danzig : 0) + ((Q.danzig_csp == 1 || Q.danzig_csp == 2) ? Q.csp_r_danzig : 0) + ((Q.danzig_dbp == 1 || Q.danzig_dbp == 2) ? Q.dbp_r_danzig : 0) + ((Q.danzig_dhp == 1 || Q.danzig_dhp == 2) ? Q.dhp_r_danzig : 0) + ((Q.danzig_hb == 1 || Q.danzig_hb == 2) ? Q.hb_r_danzig : 0) + ((Q.danzig_nsdap == 1 || Q.danzig_nsdap == 2) ? Q.nsdap_r_danzig : 0) + ((Q.danzig_nsfb == 1 || Q.danzig_nsfb == 2) ? Q.nsfb_r_danzig : 0) + ((Q.danzig_dvfp == 1 || Q.danzig_dvfp == 2) ? Q.dvfp_r_danzig : 0) + ((Q.danzig_dtsp == 1 || Q.danzig_dtsp == 2) ? Q.dtsp_r_danzig : 0) + ((Q.danzig_dnf == 1 || Q.danzig_dnf == 2) ? Q.dnf_r_danzig : 0) + ((Q.danzig_vrp == 1 || Q.danzig_vrp == 2) ? Q.vrp_r_danzig : 0) + ((Q.danzig_rl == 1 || Q.danzig_rl == 2) ? Q.rl_r_danzig : 0) + ((Q.danzig_bl == 1 || Q.danzig_bl == 2) ? Q.bl_r_danzig : 0) + ((Q.danzig_kpo == 1 || Q.danzig_kpo == 2) ? Q.kpo_r_danzig : 0) + ((Q.danzig_kag == 1 || Q.danzig_kag == 2) ? Q.kag_r_danzig : 0) + ((Q.danzig_right_spd == 1 || Q.danzig_right_spd == 2) ? Q.right_spd_r_danzig : 0) + ((Q.danzig_wbwb == 1 || Q.danzig_wbwb == 2) ? Q.wbwb_r_danzig : 0);
 
 
+// Finding demographic plurality (ahhhh, so much space in files!!!!)
+
+const worker_support = [
+  "workers_spd",
+  "workers_uspd",
+  "workers_aspd",
+  "workers_kpd",
+  "workers_sapd",
+  "workers_z",
+  "workers_dnvp",
+  "workers_nsdap"
+];
+
+let maxWorkers = 0;
+for (const key of worker_support) {
+  if (Q[key] > maxWorkers) {
+    maxWorkers = Q[key];
+  }
+}
+
+Q.spd_wopl = Q.workers_spd === maxWorkers;
+Q.kpd_wopl = Q.workers_kpd === maxWorkers;
+Q.sapd_wopl = Q.workers_sapd === maxWorkers;
+Q.aspd_wopl = Q.workers_aspd === maxWorkers;
+Q.uspd_wopl = Q.workers_uspd === maxWorkers;
+Q.z_wopl = Q.workers_z === maxWorkers;
+Q.dnvp_wopl = Q.workers_dnvp === maxWorkers;
+Q.nsdap_wopl = Q.workers_nsdap === maxWorkers;
+
+const newm_support = [
+  "new_middle_spd",
+  "new_middle_ddp",
+  "new_middle_dvp",
+  "new_middle_lvp",
+  "new_middle_dnvp",
+  "new_middle_nsdap"
+];
+
+let maxNewm = 0;
+for (const key of newm_support) {
+  if (Q[key] > maxNewm) {
+    maxNewm = Q[key];
+  }
+}
+
+Q.spd_nepl = Q.new_middle_spd === maxNewm;
+Q.ddp_nepl = Q.new_middle_ddp === maxNewm;
+Q.dvp_nepl = Q.new_middle_dvp === maxNewm;
+Q.lvp_nepl = Q.new_middle_lvp === maxNewm;
+Q.dnvp_nepl = Q.new_middle_dnvp === maxNewm;
+Q.nsdap_nepl = Q.new_middle_nsdap === maxNewm;
+
+const olm_support = [
+  "old_middle_spd",
+  "old_middle_ddp",
+  "old_middle_dvp",
+  "old_middle_lvp",
+  "old_middle_dnvp",
+  "old_middle_nsdap"
+];
+
+let maxOlm = 0;
+for (const key of olm_support) {
+  if (Q[key] > maxOlm) {
+    maxOlm = Q[key];
+  }
+}
+
+Q.spd_olpl = Q.old_middle_spd === maxOlm;
+Q.ddp_olpl = Q.old_middle_ddp === maxOlm;
+Q.dvp_olpl = Q.old_middle_dvp === maxOlm;
+Q.lvp_olpl = Q.old_middle_lvp === maxOlm;
+Q.dnvp_olpl = Q.old_middle_dnvp === maxOlm;
+Q.nsdap_olpl = Q.old_middle_nsdap === maxOlm;
+
+const rural_support = [
+  "rural_spd",
+  "rural_z",
+  "rural_lvp",
+  "rural_dnvp",
+  "rural_nsdap"
+];
+
+let maxRural = 0;
+for (const key of rural_support) {
+  if (Q[key] > maxRural) {
+    maxRural = Q[key];
+  }
+}
+
+Q.spd_rupl = Q.rural_spd === maxRural;
+Q.z_rupl = Q.rural_z === maxRural;
+Q.dnvp_rupl = Q.rural_dnvp === maxRural;
+Q.nsdap_rupl = Q.rural_nsdap === maxRural;
+
+const catholic_support = [
+  "catholic_spd",
+  "catholic_z",
+  "catholic_nsdap"
+];
+
+let maxCatholic = 0;
+for (const key of catholic_support) {
+  if (Q[key] > maxCatholic) {
+    maxCatholic = Q[key];
+  }
+}
+
+Q.spd_capl = Q.catholic_spd === maxCatholic;
+Q.z_capl = Q.catholic_z === maxCatholic;
+Q.nsdap_capl = Q.catholic_nsdap === maxCatholic;
+
+const unemployed_support = [
+  "unemployed_spd",
+  "unemployed_uspd",
+  "unemployed_aspd",
+  "unemployed_kpd",
+  "unemployed_sapd",
+  "unemployed_nsdap"
+];
+
+let maxUnemployed = 0;
+for (const key of unemployed_support) {
+  if (Q[key] > maxUnemployed) {
+    maxUnemployed = Q[key];
+  }
+}
+
+Q.spd_unpl = Q.unemployed_spd === maxUnemployed;
+Q.kpd_unpl = Q.unemployed_kpd === maxUnemployed;
+Q.sapd_unpl = Q.unemployed_sapd === maxUnemployed;
+Q.aspd_unpl = Q.unemployed_aspd === maxUnemployed;
+Q.uspd_unpl = Q.unemployed_uspd === maxUnemployed;
+Q.nsdap_unpl = Q.unemployed_nsdap === maxUnemployed;
 
 // re-calculate dissent.
 var total_strength = Q.left_strength + Q.center_strength + Q.labor_strength + Q.reformist_strength;
