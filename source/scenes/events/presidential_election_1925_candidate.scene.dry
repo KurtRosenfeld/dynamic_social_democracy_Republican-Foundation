@@ -102,7 +102,7 @@ if (Q.freiberg_bloodbath_seen == 1 && !Q.luther_run_1925 && !Q.simons_run_1925 &
 if (!Q.jarres_run_1925) Q.kardorff_run_1925 = 1;
 }
 
-if (Q.nsdap_leader == "Strasser" && Q.bourgeois_unity_candidate == 1 && Q.youth_wing < 1.5) Q.strasser_run_1925 = 1;
+if (Q.nsdap_leader == "Strasser" && Q.bourgeois_unity_candidate == 1 && (Q.youth_wing < 1.5 || Q.ludenforff_prison_timer >= 1)) Q.strasser_run_1925 = 1;
 if (Q.nsdap_leader == "Strasser" && Q.bourgeois_unity_candidate == 1) Q.ludendorff_run_1925 = 1;
 if (Q.bourgeois_unity_candidate == 0) Q.ludendorff_run_1925 = 1;
 
@@ -135,9 +135,7 @@ on-arrival: reichsblock_prescan = "Kuno von Westrap"
 face-image: img/portraits/Kuno_von_Westrap.jpg
 go-to: center
 
-The immense popularity of the DNVP has led Westrap to be chosen by the right.
-
-///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+The immense popularity of the DNVP has led Westrap to be chosen by the right. Kuno von Westrap is a royal Jurist and a proud German Nationalist in the <span style="color: [+ dnvp_colour +];">**DNVP**</span>. During the <span style="color: #3D3D3D;">**DVFP**</span>-split he showed himself focused on maintaining party unity and remained convinced of the unity of the right.
 
 @heinze_run
 view-if: heinze_run_1925
@@ -145,9 +143,7 @@ on-arrival: reichsblock_prescan = "Rudolf Heinze"
 face-image: img/portraits/HeinzeRudolf.jpg
 go-to: center
 
-Rudolf Heinze is a DVP politican who took a leading role in Saxon politics.
-
-///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+Rudolf Heinze is a Jurist and <span style="color: [+ dvp_colour +];">**DVP**</span> politician. He belongs to the pragmatic wing around Gustav Stresemann, allowing him to occupy ministries on a regualr basis. The fact that he is such a well-known face both in the Reich and especially in Saxony, an important battleground for this election, he has been chosen as a unity candidate of the National Right.
 
 
 @bourgeois
@@ -224,9 +220,7 @@ on-arrival: center_prescan = "Wilhelm Marx"
 face-image: img/portraits/MarxWilhelm.jpg
 go-to: bvp
 
-Wilhelm Marx is the well-established leader of the Center Party.
-
-///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+Wilhelm Marx is the well-established leader of the Center Party uniting the party around Catholicism and Republicanism where he had always been open to cooperate with various parties to protect these ideals. He has also been a supporter of Joseph Wirth as chancellor to fulfill the Treaty of Versailles - also he loves Prussia as much as Otto Braun...
 
 @stegerwald_run
 view-if: stegerwald_run_2025
@@ -244,9 +238,7 @@ on-arrival: center_prescan = "Andreas Hermes"
 face-image: img/portraits/HermesAndreas.jpg
 go-to: bvp
 
-Andreas Hermes is an established figure in the Center Party.
-
-///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+Andreas Hermes is an established figure in the Center Party and pragmatic politican. Him being chosen to lead the Centrists into the presidential race might have resulted from his contacts to Agricultural Interest Groups and long time experience which will both make him appealing to large sections of the population.
 
 @bvp
 title: for title
@@ -259,11 +251,9 @@ on-arrival: bvp_prescan = "Heinrich Held"
 face-image: img/portraits/HeldHeinrich.jpg
 go-to: ddp
 
-Heinrich Held is very Bavarian (idk).
+Heinrich Held has three principles Federalism, Christianity and Bavaria. He uses his position in Bavaria to seek closeness to the Vatican and improve states' rights. Additionally he promises to support German minority communities abroad, if elected president.
 
-The BVP is expected to be supported by some other regionalist parties.
-
-///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+The <span style="color: [+ bvp_colour +];">**BVP**</span> is expected to be supported by some other regionalist parties which align with his programme to strengthen the Länder.
 
 @ddp
 title: for title
@@ -294,9 +284,9 @@ on-arrival: ddp_prescan = "Willy Hellpach"
 face-image: img/portraits/HellpachWilly.jpg
 go-to: communist if kpd_unity_support == 0; volkisch if kpd_unity_support == 1
 
-Willy Hellpach is the DDP's most important figure in Baden, their major stronghold. There had been a lot of debate around running Otto Gessler but this seemed too risky regarding the historically tense relations with France.
+Willy Hellpach is the <span style="color: [+ ddp_colour +];">**DDP**</span>'s most important figure in Baden, their major stronghold. There had been a lot of debate around running Otto Gessler but this seemed too risky regarding the historically tense relations with France.
 
-///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+As a doctor and journalist he appeals strongly to the <span style="color: [+ ddp_colour +];">**DDP**</span>'s core demographies and is expected to perform well in major cities.
 
 @gessler_run
 view-if: gessler_run_1925
@@ -306,7 +296,7 @@ go-to: communist if kpd_unity_support == 0; volkisch if kpd_unity_support == 1
 
 Otto Gessler is a DDP military expert. There was a lot of debate around running a Reichswehr Minister but the normalization of Franco-German relations allows for his party to consider him there best chance without fearing a French military invasion.
 
-///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+Also he has a lot of experience a major of various Bavarian Cities where he proved to be a staunch republican (for Bavarian standards).
 
 @communist
 view-if: kpd_unity_support == 0
@@ -342,9 +332,9 @@ on-arrival: nsdap_prescan = "Erich Ludendorff"
 face-image: img/portraits/Ludendorff.jpg
 go-to: proletarian if spd_support_simons == 0; view_running_candidates if spd_support_simons == 1
 
-Ludendorff is the weirdest guy to ever live.
+Ludendorff is the weirdest guy to ever live. During the Great War he became part of the Supreme Army Command (*Oberste Heeresleitung*), sometimes considered to be dictator of Germany retrospectievly. After the war he became a core proponent of the Stabbed-in-the-back myth covering his own defeat in the Great War. [? if bavaria_coup == 3: Only two years ago he was part of the dumbest coup attempt this country has seen yet (and there were many contestants)[? if not ludendorff_prison_timer: though he was freed from all charges. ?] ?] Most recently he has started to get involved in esoteric ideas - while his anti-Communism and Antisemitsm offer points of identification for many voters, his opposition to Christianity might prevent him from making signicant gains beyond his core demographic (if such a thing exists in the first place...)
 
-///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+[? if ludendorff_prison_timer >= 1: Yes, hes is running from prison. ?]
 
 @strasser_run
 view-if: strasser_run_1925
@@ -355,8 +345,6 @@ go-to: proletarian if spd_support_simons == 0; view_running_candidates if spd_su
 Otto Strasser is the brother of the current NSDAP leader and advocates vor radical anti-bourgeois National Socialism. He opposes Marxism categorically as a 'Liberal Ideology'.
 
 Running Strasser appears to be part of a campaign to appeal to the youth which is realistically the only demographic they can make a lot of gains in...
-
-///TEXTttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
 
 @proletarian
 title: for title
