@@ -75,7 +75,7 @@ title: We will seek cooperation with the <span style="color: [+ kpd_colour +];">
 subtitle: The reformists might not support that government
 on-arrival: kpd_relation += 3; ddp_relation -= 4; dvp_relation -= 4; saxony_mp = "Heldt"; saxony_gov = "Social-Liberal"; saxony_kpd = 0; saxony_uspd = 0; saxony_ddp = 1; saxony_dvp = 1
 
-Only a minority of our deputies has voted for the left-wing Fleißner. The reformist majority has instead formed a coalition with the <span style="color: [+ ddp_colour +];">**DVP**</span> and <span style="color: [+ dvp_colour +];">**DVP**</span>.
+Only a minority of our deputies has voted for the left-wing Fleißner. The reformist majority has instead formed a coalition with the <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span> and <span style="color: [+ dvp_colour +];">**DVP**</span>.
 
 - @unity: There is nothing we can do.
 - @aspd_speedrun
