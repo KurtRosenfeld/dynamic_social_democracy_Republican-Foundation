@@ -1,7 +1,19 @@
 title: Presidential Election
-view-if: your_mother == "presidente americano"
+view-if: year == 1925 and month = 3
 max-visits: 1
+priority: 2
 new-page: true
+face-image: img/RP1925RF
+
+= Presidential Election
+
+It may sound strange but this is the first time that the German electorate can elect their head of state. Ebert himself was only elected indirectly via the Constituent Assembly where the support of the Weimar parties made him uncontested. Now the people are sent to the polls with a handull of names on the ballot.
+
+Let's just hope they will make a good choice.
+
+- @first_round_voting: The results...
+
+@first_round_voting
 on-arrival: {!
 
 Q.bour_unit_prescan_votes = 0;
