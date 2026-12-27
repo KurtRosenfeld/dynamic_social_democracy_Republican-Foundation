@@ -4,7 +4,7 @@ priority: 5
 max-visits: 1
 tags: event
 new-page: true
-on-arrival: president = "Simons"; president_party = "I"
+on-departure: president = "Simons"; president_party = "I"
 
 = [+ president +] resigns
 
