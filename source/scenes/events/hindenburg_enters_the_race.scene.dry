@@ -1,0 +1,31 @@
+title: A new hope for the right?
+view-if: not bourgeois_unity_candidate and no_winner_in_25 == 1 and (volksblock_formed or spd_supports_z or spd_supports_ddp or spd_support_simons) and reichsblock_prescan votes < 43
+new-page: true
+max-visits: 1
+on-departure: reichsblock_prescan = "Paul von Hindenburg"; rural_dnvp += 1; old_middle_dnvp += 1
+
+= A new hope for the right?
+
+The Reichsblock is in panic about the prospect of a republican unity candidate. It seems [+ reichsblock_prescan +] won't win the race on his own. While the DVP is calling for running an industrialist who can pourr a lot of funds into the campaign while running the Hohenzollern crown prince is popular across the board - yet still none of these candidates seem fitting.
+
+Many can agree on Paul von Hindenburg as an agreeable unity candidate to win the Right. He is a staunch monarchist known for his role during the Great War and conspiracy theories regarding the Republic.
+
+- @hindenburg_r1: Can they convince him?
+
+@hindenburg_r1
+
+No, it seems Hindenburg is not willing to occupy any position in the Republic, he appears to struggle with his health and opposes political parties and parliaments in general.
+
+- @hindenburg_r2: They keep begging him.
+
+@hindenburg_r2
+
+Hindenburg doesn't care about beggars.
+
+- @hindenburg_r3: Grand Admiral Alfred von Tirpitz tries his luck.
+
+@hindenburg_r3
+face-image: tripitz
+
+The highly decorated Grand Admiral Alfred Peter Friedrich von Tirpitz, member of the DNVP, visits Hindenburg personally to convince him to run. He claims the Fatherland is calling for it and it is a patriotic duty to re-establish order in Germany which has been conquered by Jews and Socialists. This type of polemics seems to have fully convinced the Generalfeldmarschall - Hindenburg announces his candidacy.
+
