@@ -1,0 +1,9 @@
+title: The Reichsblock grows further
+view-if: nsdap_prescan and no_winner_in_25 == 1 and reichsblock_prescan == "Paul von Hindenburg" and nsdap_leader == "Hitler"
+new-page: true
+max-visits: 1
+priority: 5
+
+= The Reichsblock grows further
+
+Hitler sees no point in supporting Ludendorff, so his former colleuge Hindenburg will do just as well...
