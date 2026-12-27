@@ -3,7 +3,7 @@ subtitle: Who is going to run?
 new-page: true
 tags: event
 max-visits: 1
-view-if: your_mother == "President of America"
+view-if: year == 1925 and month == 3
 
 
 = Presidential Election Candidates
