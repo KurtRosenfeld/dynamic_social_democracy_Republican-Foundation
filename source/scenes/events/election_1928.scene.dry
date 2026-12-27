@@ -5744,12 +5744,12 @@ choose-if: spd_leverage >= 10 and not (bourgeois_united_front > 5 and total_bour
 unavailable-subtitle: [? if spd_leverage < 10: We barely have leverage to get ministries in this coalition, how could we demande chancellorship? ?][? if bourgeois_united_front > 5 and total_bourgeois_leverage > spd_leverage: The bourgeois would prefer a less *controversial* chancellor. ?]
 on-arrival: chancellor_colour = spd_colour
 
-- @muller
-- @braun
-- @wels
+- @muller_gg
+- @braun_gg
+- @wels_gg
 
 
-@muller
+@muller_gg
 title: Hermann Müller for Chancellor
 view-if: muller_dead = 0 and muller_in == "SPD"
 subtitle: Müller is popular within the party, and is the preferred candidate of the [? if not national_gov == "Social-Liberal": [? if z_party_name != "CVP": <span style="color: #000000;">Center</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?]?][? if national_gov == "Social-Liberal": [? if not lvp_formed: <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>?][? if lvp_formed:<span style="color: #FFCC00;">**LVP**</span>?]?] and other parties.
@@ -5758,7 +5758,7 @@ go-to: big_time_ministries
 
 Müller's appointment as chancellor is approved by all our potential allies.
 
-@wels
+@wels_gg
 title: Otto Wels for Chancellor
 view-if: muller_dead = 1 and wels_in == "SPD"
 subtitle: Otto Wels is a party leader, but can he also be chancellor?
@@ -5767,22 +5767,22 @@ go-to: big_time_ministries
 
 Otto Wels's appointment as chancellor is approved by our potential allies.
 
-@braun
+@braun_gg
 title: Otto Braun for Chancellor
 view-if: not historical_mode or prussia_leader != "Braun"
 subtitle: [? if prussia_leader == "Braun": Braun is currently the Minister-President of Prussia, and is one of our most popular leaders. However, other parties may have qualms about concentrating too much power in one man. ?][? if prussia_leader != "Braun": Braun, the long-time Minister-President of Prussia, remains one of our most popular leaders. ?]
-go-to: braun_2 if prussia_leader == "Braun"; braun_4 if prussia_leader != "Braun"
+go-to: braun_2_gg if prussia_leader == "Braun"; braun_4_gg if prussia_leader != "Braun"
 
 
-@braun_2
+@braun_2_gg
 
 The [? if not national_gov == "Social-Liberal": [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?]?][? if national_gov == "Social-Liberal": [? if not lvp_formed: <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>?][? if lvp_formed:<span style="color: #FFCC00;">**LVP**</span>?]?] has significant qualms about appointing Braun as chancellor, given that he is already Minister-President of Prussia. They ask for either more cabinet positions, or for Braun to resign his state government role. The latter is completely unacceptable.
 
-- @muller
-- @wels
-- @braun_3: Let the [? if not national_gov == "Social-Liberal": [? if z_party_name != "CVP": <span style="color: #000000;">Center</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?]?][? if national_gov == "Social-Liberal": [? if not lvp_formed: <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>?][? if lvp_formed:<span style="color: #FFCC00;">**LVP**</span>?]?] have their cabinet positions.
+- @muller_gg
+- @wels_gg
+- @braun_3_gg: Let the [? if not national_gov == "Social-Liberal": [? if z_party_name != "CVP": <span style="color: #000000;">Center</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?]?][? if national_gov == "Social-Liberal": [? if not lvp_formed: <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>?][? if lvp_formed:<span style="color: #FFCC00;">**LVP**</span>?]?] have their cabinet positions.
 
-@braun_3
+@braun_3_gg
 subtitle: Otto Braun will be Chancellor.
 view-if: not historical_mode
 on-arrival: spd_in_government = 1; chancellor = "Braun"; chancellor_party = braun_in; spd_leverage -= 10; spd_leverage += 5 if (prussia_gov == "Grand" and national_gov == "Grand"); hindenburg_angry += 10
@@ -5790,7 +5790,7 @@ go-to: big_time_ministries
 
 We have promised to let the [? if not national_gov == "Social-Liberal": [? if z_party_name != "CVP": <span style="color: #000000;">Center</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?]?][? if national_gov == "Social-Liberal": [? if not lvp_formed: <span style="color: [+ ddp_colour +];">**[+ ddp_name +]**</span>?][? if lvp_formed:<span style="color: #FFCC00;">**LVP**</span>?]?] have more influence in the government in response to the appointment of Braun as chancellor.
 
-@braun_4
+@braun_4_gg
 on-arrival: spd_in_government = 1; chancellor = "Braun"; chancellor_party = braun_in; spd_leverage += 5 if (prussia_gov == "Grand" and national_gov == "Grand")
 go-to: big_time_ministries
 
