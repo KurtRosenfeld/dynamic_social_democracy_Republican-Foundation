@@ -1,5 +1,5 @@
 title: A new hope for the right?
-view-if: (bourgeois_unity_candidate == 0 or bourgeois_united_front < 11) and no_winner_in_25 == 1 and (volksblock_formed == 1 or spd_supports_z == 1 or spd_supports_ddp == 1 or spd_support_simons == 1) and reichsblock_prescan votes < 44
+view-if: (bourgeois_unity_candidate == 0 or bourgeois_united_front < 11) and no_winner_in_25 == 1 and (volksblock_formed == 1 or spd_supports_z == 1 or spd_supports_ddp == 1 or spd_support_simons == 1) and reichsblock_prescan_votes < 44
 new-page: true
 max-visits: 1
 on-departure: reichsblock_prescan = "Paul von Hindenburg"; rural_dnvp += 1; old_middle_dnvp += 1
