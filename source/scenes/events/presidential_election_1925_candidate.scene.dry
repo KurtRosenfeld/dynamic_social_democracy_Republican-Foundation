@@ -281,7 +281,7 @@ title: for title
 
 
 @simons_run
-view-if: simons_run_1925
+view-if: spd_support_simons
 on-arrival: ddp_prescan = "Walter Simons"
 face-image: img/portraits/SimonsWalter.jpg
 go-to: communist if kpd_unity_support == 0; volkisch if kpd_unity_support == 1
