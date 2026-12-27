@@ -432,7 +432,7 @@ Results:
 
 [? if bvp_prescan: <span style="color: [+ bvp_colour +];">**[+ bvp_prescan +]**</span> [+ bvp_prescan_votes +]% ?]
 
-[? if nsdap_prescan: <span style="color: [+ nsdap_colour +];">**[+ nsdap_prescan +]**</span> [+ volkisch_prescan_votes +]% ?]
+[? if nsdap_prescan: <span style="color: [? if nsdap_prescan == "Gregor Strasser": <span style="color: [+ nsdap_colour +];">**[+ nsdap_prescan +]**</span> ?][? if nsdap_prescan == "Erich Ludendorff": <span style="color: #3D3D3D;">**[+ nsdap_prescan +]**</span> ?] [+ volkisch_prescan_votes +]% ?]
 
 
 
