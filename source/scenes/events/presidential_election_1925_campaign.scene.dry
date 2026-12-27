@@ -15,6 +15,8 @@ if (Q.aspd_prs_support != "SPD") {
 
 !}
 
+= Campaigning
+
 
 [? if bourgeois_prescan == "Wilhelm Marx": <span style="color: [+ z_colour +];">**Wilhelm Marx**</span> ?][? if bourgeois_prescan == "Walter Simons": <span style="color: [+ other_colour +];">**Walter Simons**</span> ?][? if bourgeois_prescan == "Karl Jarres": <span style="color: [+ dvp_colour +];">**Karl Jarres**</span> ?][? if bourgeois_prescan == "Siegfried von Karforff": <span style="color: [+ dvp_colour +];">**Siegfried von Kardorff**</span> ?][? if bourgeois_prescan == "Hans Luther": <span style="color: [+ other_colour +];">**Hans Luther**</span> ?]
 
