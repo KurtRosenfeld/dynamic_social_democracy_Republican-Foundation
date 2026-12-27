@@ -3,6 +3,7 @@ subtitle: With the stalemate in the presidential race more people call for a uni
 view-if: volksblock_event_trigger == 1
 new-page: true
 max-visits: 1
+tags: event
 
 = A new Weimar unity candidate?
 
