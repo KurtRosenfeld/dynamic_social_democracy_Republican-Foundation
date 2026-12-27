@@ -626,12 +626,12 @@ Postal: <span style="color: [+ pomi_colour +];">[+ postal_minister +]</span> (<s
 
 
 
+- @seal_da_deal
 
+@seal_da_deal
+title: Conclude negotiations
 
-
-
-
-
+In this version of the game, there are no consequences for leaving with some parties unsatisfied - but be aware that I'll add dissent/ relation effects later.
 
 
 
