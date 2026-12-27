@@ -109,7 +109,9 @@ if (Q.aspd_prs_support != "SPD") {
 [? if bvp_prescan: - <span style="color: #38C538;">**[+ dbp_name +]**</span> ?]
 
 
-[? if nsdap_prescan: <span style="color: [+ nsdap_colour +];">**[+ nsdap_prescan +]**</span> ?]
+[? if nsdap_prescan == "Gregor Strasser": <span style="color: [+ nsdap_colour +];">**[+ nsdap_prescan +]**</span> ?]
+
+[? if nsdap_prescan == "Erich Ludendorff": <span style="color: #3D3D3D;">**[+ nsdap_prescan +]**</span> ?]
 
 [? if nsdap_prescan: - <span style="color: [+ nsdap_colour +];">**NSDAP**</span> ?]
 
@@ -185,13 +187,13 @@ go-to: campaign_rosen if spd_prescan == "Kurt Rosenfeld"; campaign_spd if (spd_p
 @pander_to_republican
 view-if: pander_to_votingbe == 0 and bourgeois_unity_candidate
 on-arrival: pander_to_votingbe = "Republican"
-
+go-to: campaign_rosen if spd_prescan == "Kurt Rosenfeld"; campaign_spd if (spd_prescan == "Otto Braun" or spd_prescan == "Philipp Scheidemann")
 
 
 @pander_to_anti_establishment
 view-if: pander_to_votingbe == 0 and bourgeois_unity_candidate
 on-arrival: pander_to_votingbe = "EA"
-
+go-to: campaign_rosen if spd_prescan == "Kurt Rosenfeld"; campaign_spd if (spd_prescan == "Otto Braun" or spd_prescan == "Philipp Scheidemann")
 
 
 @campaign_unity
@@ -245,6 +247,7 @@ go-to: campaign_thalmann
 
 
 @campaign_support
+view-if: no_spd_participation == 1 and not spd_supports_kpd
 
 I don't feel like coding this now
 
