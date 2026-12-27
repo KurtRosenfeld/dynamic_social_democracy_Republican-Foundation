@@ -4,7 +4,7 @@ tags: event
 is-card: true
 priority: 1
 max-visits: 1
-face-image: img/land/Sachsen.jpg
+face-image: img/land/Saxony.svg.webp
 view-if: year == 1924 and month == 1 and freiberg_bloodbath_seen
 on-arrival: saxony_dnvp = 0
 new-page: true
