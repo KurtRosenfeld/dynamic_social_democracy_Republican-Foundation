@@ -4,6 +4,7 @@ view-if: no_winner_in_25 == 1 and not reichsblock_prescan == "Paul von Hindenbur
 max-visits: 1
 tags: event
 priority: -4
+new-page: true
 
 = What about the KPD?
 
