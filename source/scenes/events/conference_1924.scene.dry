@@ -258,7 +258,7 @@ title: What is on the agenda?
 - @free_advisor: We are done
 
 @1926_election
-view-if: kpd_relation >= 77 and berlin_point_ten == 0
+view-if: kpd_relation >= 70 and berlin_point_ten == 0
 
 Do we want to run a real leftist and unite the working class?
 
@@ -267,7 +267,7 @@ Do we want to run a real leftist and unite the working class?
 
 @kpd_bossing
 choose-if: (left_pas_r + aufhauser_labor_pas_r) > (scheidemann_center_pas_r + reformist_pas_r + tarnow_labor_pas + neorevisionist_pas_r + other_pas_r)
-on-arrival: ledebour_unity_support += 1; rosenfeld_unity_support += 1; no_pres_can_thalmann += 1; no_pres_can_thalmann += 2 if kpd_relation >= 130; berlin_point_ten += 1
+on-arrival: ledebour_unity_support += 1; rosenfeld_unity_support += 1; no_pres_can_thalmann += 1; no_pres_can_thalmann += 2 if kpd_relation >= 129; berlin_point_ten += 1
 
 We're making progress at building a united working class movement.
 
