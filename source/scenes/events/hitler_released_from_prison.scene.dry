@@ -3,7 +3,7 @@ subtitle: Has he even been there, really?
 new-page: true
 on-arrival: old_middle_nsdap += 2; new_middle_nsdap += 2; hitler_in_prison = 0
 tags: event
-view-if: hitler_prison_time == 0 and bavaria_coup == 3 and hitler_in_prison == 1
+view-if: hitler_prison_timer == 0 and bavaria_coup == 3 and hitler_in_prison == 1
 max-visits: 1
 face-image: img/silly_Hitler.jpg
 priority: 1
