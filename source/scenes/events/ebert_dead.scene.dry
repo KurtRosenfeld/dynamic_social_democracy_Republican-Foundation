@@ -1,0 +1,32 @@
+title: Ebert dies
+subtitle: The president is dead now.
+view-if: year == 1925 and month == 2
+priority: 7
+max-visits: 1
+tags: event
+new-page: true
+on-arrival: ebert_died_in = ebert_in; ebert_in = "grave"; president = chancellor; president_party = chancellor_party
+face-image: img/portraits/EbertFriedrich.jpg
+
+= Ebert dies
+
+The 54 year old president of the Republic has just died of Peritonitis. He was the first president of the Republic which he claimed to lead as a non-partisan statesman (something that has always lead to criticism from our party). After getting accused of *stabbing Germany in the back* after the war, he lost his judicial case on insult (something, you can actually bring people to court about). During the process, he insisted on having fought the Revolution and trying everything he could to end the strikes of January 1918. Because of the trial, he didn't get the treatment for his injuries and now, died because of them.
+
+[? if ebert_died_in == "SPD": While he seemed to have forgotten this fact somewhat often, he still remained a widely mourned member of our party - yet still very controversial. ?]
+
+[? if not ebert_died_in == "SPD": A former member of our party many feel deep regret about his death - others seem to try to hide their bright smiles. ?]
+
+Let's just hope his succesor is going to be... at lest not worse.
+
+
+
+
+
+
+
+
+
+
+
+
+  
