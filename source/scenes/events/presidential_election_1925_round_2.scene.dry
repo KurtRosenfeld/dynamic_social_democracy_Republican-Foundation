@@ -319,7 +319,7 @@ Q.center_prescan_votes += Q.ddp_votes;
 
 
 // NSDAP
-if (Q.nsdap_prescan && Q.nsdap_leader == "Hitler") {
+if (Q.nsdap_prescan && Q.nsdap_leader == "Strasser") {
 
 Q.volkisch_prescan_votes += Q.nsdap_votes;
 
