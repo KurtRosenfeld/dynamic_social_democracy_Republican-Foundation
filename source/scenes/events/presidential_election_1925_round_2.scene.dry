@@ -74,15 +74,21 @@ Q.reichsblock_prescan_votes += Q.ors_rest;
 
 if (Q.nsdap_campaining == "alone") {
 
-Q.volkisch_prescan_votes += Q.dtsp_votes*0.85;
+Q.reichsblock_prescan_votes += Q.dtsp_votes*0.85;
 
-Q.volkisch_prescan_votes += Q.dvfp_votes;
+Q.reichsblock_prescan_votes += Q.dvfp_votes;
 
 }
 
 // Hindenburg kills at it
 if (Q.reichsblock_prescan == "Paul von Hindenburg") { Q.reichsblock_prescan_votes += 5;
   //like he really brought in some new ballots
+
+if (Q.nsdap_leader == "Hitler") {
+Q.reichsblock_prescan_votes += Q.nsdap_votes;
+Q.reichsblock_prescan_votes += Q.dtsp_votes;
+Q.reichsblock_prescan_votes += Q.dvfp_votes;
+}
                                                     
 } else { 
   Q.reichsblock_prescan_votes += 2;
