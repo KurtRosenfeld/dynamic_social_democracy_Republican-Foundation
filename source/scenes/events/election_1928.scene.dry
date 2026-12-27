@@ -5868,4 +5868,11 @@ go-to: ministry_assignment
 
 
 @give_up
+on-arrival: {!
+Q.national_spd = 0; Q.national_kpd = 0; Q.national_uspd = 0; Q.national_sapd = 0; Q.national_aspd = 0;
+Q.national_ddp = 0; Q.national_z = 0; Q.national_dbp = 0; Q.national_dhp = 0; Q.national_lvp = 0; 
+Q.national_dvp = 0; Q.national_bvp = 0; Q.national_vrp = 0; Q.national_other = 0; Q.national_wp = 0; 
+Q.national_csvd = 0; Q.national_cnbl = 0; Q.national_dnvp = 0; Q.national_kvp = 0; Q.national_rlb = 0; 
+Q.national_dnf = 0; Q.national_dvfp = 0; Q.national_dtsp = 0; Q.national_nsdap = 0; Q.national_nsfb = 0;
+!}
 go-to: coalition_menu
