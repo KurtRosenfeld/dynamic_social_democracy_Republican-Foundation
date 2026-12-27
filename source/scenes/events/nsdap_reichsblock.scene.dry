@@ -3,6 +3,7 @@ view-if: nsdap_prescan and no_winner_in_25 == 1 and reichsblock_prescan == "Paul
 new-page: true
 max-visits: 1
 priority: 5
+tags: event
 
 = The Reichsblock grows further
 
