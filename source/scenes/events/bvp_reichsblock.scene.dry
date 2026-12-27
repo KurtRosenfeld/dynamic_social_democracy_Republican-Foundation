@@ -1,0 +1,14 @@
+title: The Reichsblock grows
+subtitle: Why does it always have to be Bavaria...
+view-if: bourgeois_united_front < 11 and no_winner_in_25 == 1
+new-page: true
+max-visits: 1
+priority: 5
+
+= The Reichsblock grows
+
+Due to the poor peformance of [+ bvp_prescan +] the parties supporting him have switched their support to [+ reichsblock_prescan +].
+
+This will mean an automatic win for the Reichsblock in Bavaria.
+
+  
