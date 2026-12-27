@@ -1,0 +1,64 @@
+title: What about the KPD?
+subtitle: Will they run in the second round?
+view-if: no_winner_in_25 == 1 and not reichsblock_prescan == "Paul von Hindenburg" and kpd_prescan and spd_supports_kpd == 0
+max-visits: 1
+
+= What about the KPD?
+
+With the KPD candidate far from achieving a majority in the second round calls are getting louder to drop out of the race.
+
+- @spd_run_left_1: The KPD will drop out.
+- @spd_run_left_2: The KPD won't drop out.
+- @spd_run: The KPD is split about this matter.
+- @unity_run: The KPD will drop out.
+- @bourgeois_run: The KPD would never consider this.
+
+
+@spd_run_left_1
+view-if: spd_prescan == "Rosenfeld" and kpd_relation >= 30
+on-arrival: kpd_prescan = 0; kpd_relation += 3; kpd_backs_spd = 1
+
+The fact that Rosenfeld, a principeled left-winger, is running makes most KPD-members think that they should give him their vote instead and hopefully make way for a socialist majority.
+
+
+@spd_run_left_2
+view-if: spd_prescan == "Rosenfeld" and kpd_relation < 30
+
+Despite many calls to back Rosenfeld, the KPD is convinced that he will eventually betray the working class as he is still a member of the party of betrayal.
+
+
+@unity_run
+view-if: proletarian_prescan
+on-arrival: kpd_prescan = 0; kpd_relation += 3; kpd_supports_unity = 1
+
+The existance of another principaled socialist candidate makes a KPD-candidate practically useless in the eyes of many. The KPD won't run in the second round.
+
+
+@bourgeois_run:
+view-if: spd_prescan == 0 and proletarian_prescan == 0
+
+After a lot of discussion the dominant position in the party is to allow the workers in Germany to vote for a worker's candidate instead of endorsing the bourgeois because the working class is not supposed to just pick the lesser evil among their exploiters.
+
+
+@spd_run
+view-if: spd_prescan == "Scheidemann" or spd_prescan == "Braun"
+
+Yes, the KPD can't win the race but this is a matter of symbolism for them. There is another socialist candidate in the race but he stands for the betrayal of the Revolution. While many argue that an SPD-candidate will be infinately more gentle to the party than a bourgeois or even reactionary one, others argue that backing a second Ebert is just pointless.
+
+- @kpd_drops: The KPD will drop out.
+- @kpd_stays: The KPD will remain in the race.
+
+@kpd_drops
+view-if: kpd_relation >= 65 or (kpd_relation >= 50 and ideology == "left")
+on-arrival: kpd_prescan = 0; kpd_backs_spd = 1
+
+Our decent relations [? if ideology == left: and left-wing turn ?] have convinced the KPD to withdraw their candidacy.
+
+
+@kpd_stays
+view-if: kpd_relation < 50 or (kpd_relation < 65 and not ideology == "left")
+
+Our past actions weigh too heavy in this decision, in the eyes of the KPD the SPD has become just another bourgeois party.
+
+
+
