@@ -2,6 +2,7 @@ title: What about the KPD?
 subtitle: Will they run in the second round?
 view-if: no_winner_in_25 == 1 and not reichsblock_prescan == "Paul von Hindenburg" and kpd_prescan and spd_supports_kpd == 0
 max-visits: 1
+tags: event
 
 = What about the KPD?
 
