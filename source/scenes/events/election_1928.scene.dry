@@ -3994,13 +3994,13 @@ Unfortunately, the [? if not lvp_formed: <span style="color: [+ dvp_colour +];">
 - @no_majority: Thus, there is no clear majority.
 - @brauns_dilemma
 - @right_coalition_2: Perhaps a right-wing coalition may form.
-- @beg_dvp: Perhaps we could ask the <span style="color: [+ dvp_colour +];">**DVP**</span> to change their minds?
+- @beg_dvp_old: Perhaps we could ask the <span style="color: [+ dvp_colour +];">**DVP**</span> to change their minds?
 - @beg_lvp: Perhaps we could ask the <span style="color: #FFCC00;">**LVP**</span> to change their minds?
 - @unity_government
 - @coalition_menu: What are the other governing arrangements?
 
 
-@beg_dvp
+@beg_dvp_old
 view-if: dvp_relation >= 20 and not lvp_formed
 go-to: dvp_conservative if stresemann_dead == 1; dvp_majority if stresemann_dead == 0
 
