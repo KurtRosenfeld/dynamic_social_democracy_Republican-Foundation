@@ -2165,6 +2165,11 @@ go-to: coalition_menu
 - @bourgeois_coalition
 - @dnvp_coalition
 - @papen_coalition
+- @custom_beta: Form a custom coalition according to dynamic negotiations (Beta)
+
+@custom_beta
+subtitle: If this is well received, this will become the standard way of forming negotiations. Please give feedback on reddit and Discord. KPD doesn't really work yet, DHP is buggy.
+go-to: test_coal_negot
 
 @papen_coalition
 title: The <span style="color: [+ z_colour +];">**Z**</span> offers to work with the <span style="color: [+ nsdap_colour +];">**NSDAP**</span>.
