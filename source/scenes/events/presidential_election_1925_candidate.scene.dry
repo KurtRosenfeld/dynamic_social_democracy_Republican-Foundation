@@ -453,7 +453,7 @@ subtitle: He is quite experienced and appeals to our center.
 view-if: scheidemann_in == "SPD"
 choose-if: center_strength >= 25 or scheidemann_advisor == 1
 unavailable-subtitle: Scheidemann is just too old and boring.
-on-arrival: spd_prescan = "Pilipp Scheideman"
+on-arrival: spd_prescan = "Philipp Scheidemann"
 go-to: view_running_candidates
 
 
