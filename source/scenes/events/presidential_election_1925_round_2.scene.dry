@@ -1,6 +1,7 @@
-title: Presidential Election (agaion)
-view-if: your_mother == "presidente americano"
+title: The second round
+view-if: year == 1925 and month == 4
 max-visits: 1
+priority: -1
 new-page: true
 face-image: img/RP1925Street.jpg
 
@@ -190,6 +191,9 @@ Q.simons_votes += Q.spd_votes*0.65;
 
 }
 
+if (Q.z_ddp_support == 1) {
+Q.simons_votes += Q.z_minus_bvp_votes;
+}
 
 } else if (Q.ddp_prescan) {
 
@@ -203,6 +207,9 @@ Q.ddp_prescan_votes += Q.ors_aspd;
 
 }
 
+if (Q.z_ddp_support == 1) {
+Q.ddp_prescan_votes += Q.z_minus_bvp_votes;
+}
 
 if (Q.spd_supports_ddp) {
 
@@ -297,6 +304,9 @@ Q.center_prescan_votes += Q.spd_votes*0.70;
 }
 if (Q.spd_supports_nobody == 1) {
 Q.center_prescan_votes += Q.spd_votes*0.1;
+}
+if (Q.ddp_z_support == 1) {
+Q.center_prescan_votes += Q.ddp_votes;
 }
 
 } 
