@@ -1,5 +1,5 @@
 title: Presidential Election
-view-if: year == 1925 and month = 3
+view-if: will_run_automatically_trvst == 4
 max-visits: 1
 priority: 2
 new-page: true
