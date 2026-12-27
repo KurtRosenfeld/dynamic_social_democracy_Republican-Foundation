@@ -428,7 +428,9 @@ if (Q.uspd_prs_support == "SPD") {Q.spd_prescan_votes += Q.uspd_votes;}
 
 if (Q.aspd_prs_support == "SPD") {Q.spd_prescan_votes += Q.aspd_votes;}
 
-
+if (Q.kpd_backs_spd == 1) {Q.spd_prescan_votes += Q.kpd_votes;
+Q.spd_prescan_votes += 0.4;
+}
 
 
 }
