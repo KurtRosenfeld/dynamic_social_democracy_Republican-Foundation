@@ -34,7 +34,7 @@ on-arrival: kpd_prescan = 0; kpd_relation += 3; kpd_supports_unity = 1
 The existance of another principaled socialist candidate makes a KPD-candidate practically useless in the eyes of many. The KPD won't run in the second round.
 
 
-@bourgeois_run:
+@bourgeois_run
 view-if: spd_prescan == 0 and proletarian_prescan == 0
 
 After a lot of discussion the dominant position in the party is to allow the workers in Germany to vote for a worker's candidate instead of endorsing the bourgeois because the working class is not supposed to just pick the lesser evil among their exploiters.
