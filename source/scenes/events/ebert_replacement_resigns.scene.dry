@@ -1,0 +1,28 @@
+title: [+ president +] resigns
+view-if: year == 1925 and month == 3
+priority: 5
+max-visits: 1
+tags: event
+new-page: true
+on-arrival: president = "Simons"; president_party = "I"
+
+= [+ president +] resigns
+
+Turns out being chancellor and president is a lot to handle and very controversial, so Walter Simons will occupy that role until someone new is elected
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
