@@ -1,0 +1,24 @@
+title: Hindenburg has won
+subtitle: Congrats, General Field Marshal?
+view-if: year == 1925 and presdient == "Hindenburg"
+max-visits: 1
+on-arrival: monarchist_media += 2; pro_republic -= 2
+face-image: img/portraits/Hindenburg.jpg
+  
+= Hindenburg has won
+
+All nationalists seem to celebrate now. The sentiment is odd all around...
+  
+**Hail Hindenburg**
+
+*We may not have a Kaiser anymore, but the represantative of the German People is not anymore identical with that of the Revolution in November of 1918. It is a real leader heading the Reich, who - emerging from German-Prussian history, embodying and preserving it - will lead us into a better future.* it
+
+Well... Let's just hope, we can elect someone better in seven years - seven years...
+
+
+
+
+
+
+
+  
