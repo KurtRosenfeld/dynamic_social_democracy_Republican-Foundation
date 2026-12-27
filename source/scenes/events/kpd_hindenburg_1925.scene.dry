@@ -1,0 +1,28 @@
+title: What about the KPD?
+subtitle: Will they run in the second round?
+view-if: no_winner_in_25 == 1 and reichsblock_prescan == "Paul von Hindenburg" and kpd_prescan and spd_supports_kpd == 0
+max-visits: 1
+
+= What about the KPD?
+
+With the staunchly conservative Hindenburg enterring the race calls are getting louder to drop out. The Comintern has even called on the party to drop their candidate and many party journalists share that sentiment.
+
+- @marx_running: The KPD won't do that
+- @spd_running: The KPD will drop out
+
+@marx_running
+view-if: not spd_prescan
+  
+The KPD is convinced that endorsing one bourgeois over another won't move them an inch further to their goals. Against a lot of yelling critique from one side and thunderous applause form the other, [+ kpd_prescan +] will run for the second turn.
+
+@spd_running  
+view-if: spd_prescan
+on-arrival: kpd_prescan = 0; kpd_backs_spd = 1
+
+It took some time, a lot of debate and convincing efforts but the moderates in the KPD have actually won out and backed us against Hindenburg.
+
+
+
+
+
+  
