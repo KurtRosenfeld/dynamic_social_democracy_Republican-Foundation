@@ -1,6 +1,6 @@
 title: The Reichsblock grows
 subtitle: Why does it always have to be Bavaria...
-view-if: bourgeois_unity_candidate == 0 and no_winner_in_25 == 1
+view-if: bvp_prescan and no_winner_in_25 == 1
 new-page: true
 max-visits: 1
 priority: 5
