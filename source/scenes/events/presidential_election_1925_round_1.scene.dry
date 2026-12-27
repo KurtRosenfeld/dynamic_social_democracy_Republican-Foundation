@@ -3,7 +3,7 @@ view-if: will_run_automatically_trvst == 4
 max-visits: 1
 priority: 2
 new-page: true
-face-image: img/RP1925RF
+face-image: img/RP1925RF.jpg
 
 = Presidential Election
 
