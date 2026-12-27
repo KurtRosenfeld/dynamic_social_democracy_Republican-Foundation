@@ -2,7 +2,7 @@ title: Hindenburg has won
 subtitle: Congrats, General Field Marshal?
 view-if: year == 1925 and presdient == "Hindenburg"
 max-visits: 1
-on-arrival: monarchist_media += 2; pro_republic -= 2; france_relation -= 5; uk_relation -= 4; belgium_relation -= 4; poland_relation -= 2; czech_relation -= 2; lithuania_relation -= 2; soviet_relation -= 5
+on-arrival: monarchist_media += 2; pro_republic -= 2; france_relation -= 5; uk_relation -= 4; belgium_relation -= 4; poland_relation -= 2; czech_relation -= 2; lithuania_relation -= 2; soviet_relation -= 5; hindenburg_angry = 0; hindenburg_grr_amount = 0
 face-image: img/portraits/Hindenburg.jpg
 tags: event
   
