@@ -554,7 +554,7 @@ Results:
 
 [? if not ddp_prescan == "Walter Simons" and ddp_prescan: <span style="color: [+ ddp_colour +];">**[+ ddp_prescan +]**</span> [+ ddp_prescan_votes +]% ?]
 
-[? if nsdap_prescan and nsdap_leaader == "Strasser": <span style="color: [+ nsdap_colour +];">**[+ nsdap_prescan +]**</span> [+ volkisch_prescan_votes +]% ?]
+[? if nsdap_prescan and nsdap_leaader == "Strasser": [? if nsdap_prescan == "Gregor Strasser": <span style="color: [+ nsdap_colour +];">**[+ nsdap_prescan +]**</span> ?][? if nsdap_prescan == "Erich Ludendorff": <span style="color: #3D3D3D;">**[+ nsdap_prescan +]**</span> ?] [+ volkisch_prescan_votes +]% ?]
 
 
 @z_win
