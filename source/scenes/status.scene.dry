@@ -242,7 +242,7 @@ Economic growth: [+ economic_growth_2 +]%
 
 [? if dsu_exist: <span class="tooltip-text" title="German Social Union" style="color: #6A1E1E;">**DSU**</span>: [? if not dsu_alt: Strasserism?][? if dsu_alt: Center Nazism?] ([+ dsu_leader +])?]
 
-[? if not ddp_name: UNINITIALIZED ?][? if ddp_name != 0 and not nsfb_exists: <span class="tooltip-text" title="National-Socialist German Worker's Party (Nazis)" style="color: [+ nsdap_colour +];">**NSDAP**</span>: [? if nsdap_leader == "Hitler": Hitlerism ?][? if nsdap_leader == "Göring": Big Tent Antisemitism ?][? if nsdap_leader == "Goebbels": Big Tent National Socialism ?] ([+ nsdap_leader +])?]
+[? if not ddp_name: UNINITIALIZED ?][? if ddp_name != 0 and not nsfb_exists: <span class="tooltip-text" title="National-Socialist German Worker's Party (Nazis)" style="color: [+ nsdap_colour +];">**NSDAP**</span>: [? if nsdap_leader == "Hitler": Hitlerism ?][? if nsdap_leader == "Göring": Big Tent Antisemitism ?][? if nsdap_leader == "Goebbels": Big Tent National Socialism ?][? if nsdap_leader == "Strasser": Strasserism and more ?] ([+ nsdap_leader +])?]
 
 [? if nsfb_exists: <span class="tooltip-text" title="National-Socialist Freedom Movement" style="color: [+ nsdap_colour +];">**NSFB**</span>: Antisemitic Big Tent ([+ nsfb_leader +])?]
 
