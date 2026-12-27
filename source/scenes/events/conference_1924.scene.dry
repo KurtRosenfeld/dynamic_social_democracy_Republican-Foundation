@@ -251,11 +251,30 @@ title: What is on the agenda?
 - @expelling_ebert_from_the_party: Expelling Ebert from the party
 - @reichswehr_etat: The Reichswehr Etat
 - @iah_and_membership: SPD members in the International Worker's Relief
+- @1926_election: The 1926 presidential election.
 - @paramilitary: The <span style="color: [+ rb_colour +];">**[+ reichsbanner_name +]**</span>
 - @rural_electoral_strategy: Rural electoral strategy
 - @party_leader_election: Party leader election
 - @free_advisor: We are done
 
+@1926_election
+view-if: kpd_relation >= 77 and berlin_point_ten == 0
+
+Do we want to run a real leftist and unite the working class?
+
+- @kpd_bossing: Yes ([+ left_pas_r + aufhauser_labor_pas_r +]%)
+- @nuah: No ([+ scheidemann_center_pas_r + reformist_pas_r + tarnow_labor_pas + neorevisionist_pas_r + other_pas_r +]%)
+
+@kpd_bossing
+choose-if: (left_pas_r + aufhauser_labor_pas_r) > (scheidemann_center_pas_r + reformist_pas_r + tarnow_labor_pas + neorevisionist_pas_r + other_pas_r)
+on-arrival: ledebour_unity_support += 1; rosenfeld_unity_support += 1; no_pres_can_thalmann += 1; no_pres_can_thalmann += 2 if kpd_relation >= 130; berlin_point_ten += 1
+
+We're making progress at building a united working class movement.
+
+@nuah
+choose-if: (left_pas_r + aufhauser_labor_pas_r) <= (scheidemann_center_pas_r + reformist_pas_r + tarnow_labor_pas + neorevisionist_pas_r + other_pas_r)
+
+This won't happen. We will probably just run Ebert again.
 
 @expelling_ebert_from_the_party
 subtitle: A group in Frankfurt has demanded the expulsion of Ebert from the SPD.
