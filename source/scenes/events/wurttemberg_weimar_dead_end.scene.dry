@@ -24,7 +24,7 @@ We keep tolerating the coalition we have just withrawn from in order to prevent 
 
 @fuck_you_bolz
 subtitle: This could provoke a further shift to the right.
-on-arrival: wurttemberg_spd = 0; z_relation -= 3; spd_z_wurttemberg_hate += 3
+on-arrival: wurttemberg_spd = 0; z_relation -= 3; spd_z_wurttemberg_hate += 3; ddp_relation -= 6
 
 We won't cooperate with the <span style="color: [+ z_colour +];">**Center Party**</span> in Württemberg.
 
