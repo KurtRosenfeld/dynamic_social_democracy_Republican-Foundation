@@ -19,7 +19,7 @@ With the KPD candidate far from achieving a majority in the second round calls a
 
 @spd_run_left_1
 view-if: spd_prescan == "Rosenfeld" and kpd_relation >= 30
-on-arrival: kpd_prescan = 0; kpd_relation += 3; kpd_backs_spd = 1
+on-arrival: kpd_prescan = 0; kpd_relation += 3; kpd_backs_spd = 1; bourgeois_united_front += 2
 
 The fact that Rosenfeld, a principeled left-winger, is running makes most KPD-members think that they should give him their vote instead and hopefully make way for a socialist majority.
 
@@ -32,7 +32,7 @@ Despite many calls to back Rosenfeld, the KPD is convinced that he will eventual
 
 @unity_run
 view-if: proletarian_prescan
-on-arrival: kpd_prescan = 0; kpd_relation += 3; kpd_supports_unity = 1
+on-arrival: kpd_prescan = 0; kpd_relation += 3; kpd_supports_unity = 1; bourgeois_united_front += 2
 
 The existance of another principaled socialist candidate makes a KPD-candidate practically useless in the eyes of many. The KPD won't run in the second round.
 
@@ -53,7 +53,7 @@ Yes, the KPD can't win the race but this is a matter of symbolism for them. Ther
 
 @kpd_drops
 view-if: kpd_relation >= 55 or (kpd_relation >= 40 and ideology == "left")
-on-arrival: kpd_prescan = 0; kpd_backs_spd = 1
+on-arrival: kpd_prescan = 0; kpd_backs_spd = 1; bourgeois_united_front += 2
 
 Our decent relations [? if ideology == left: and left-wing turn ?] have convinced the KPD to withdraw their candidacy.
 
