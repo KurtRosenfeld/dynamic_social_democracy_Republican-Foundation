@@ -1,0 +1,145 @@
+title: 1924 Italian Legislative Elections
+view-if: year == 1924 and month == 4 and when_im == "done"
+new-page: true
+tags: event
+priority: 2
+on-display: {!  
+    var cardEl = document.createElement('div');  
+    cardEl.className = "face-figure2";  
+
+    var image = new Image();  
+    image.className = "face-img";  
+    image.src = "img/france_flag.png";  
+
+    cardEl.appendChild(image);  
+    var contentDiv = document.querySelector("#page #mid_panel #content");
+    contentDiv.appendChild(cardEl);
+!}
+max-visits: 1
+set-bg: img/france_map.jpg
+
+= Elections, [+ month : month +] [+ year +]
+
+The French Third Republic are to hold their legislative elections now.
+
+The parties of the Left Cartel have not agreed on a united programme beyond vague opposition to the president and the church. Yet still the cooperation of Liberal Radicals and Socialists offers a promising opportunity.
+
+- @italy: May our <span style="color: #ff0000;">socialist</span> comrades do their best...
+
+@italy
+on-arrival: {!
+
+Q.old_it_pci_seats = Q.it_pci_seats;
+Q.old_it_psi_seats = Q.it_psi_seats;
+Q.old_it_psu_seats = Q.it_psu_seats;
+Q.old_it_pri_seats = Q.it_pri_seats;
+Q.old_it_pdr_seats = Q.it_pdr_seats;
+Q.old_it_min_seats = Q.it_min_seats;
+Q.old_it_pp_seats = Q.it_pp_seats;
+Q.old_it_idc_seats = Q.it_idc_seats;
+Q.old_it_lassale_seats = Q.it_lassale_seats;
+Q.old_it_pl_seats = Q.it_pl_seats;
+Q.old_it_fidc_seats = Q.it_fidc_seats;
+
+Q.old_it_pci_vote = 0;
+Q.old_it_psi_vote = 24.7;
+Q.old_it_psu_vote = 0;
+Q.old_it_pri_vote = 1.9;
+Q.old_it_pdr_vote = 1.9;
+Q.old_it_min_vote = 1.3;
+Q.old_it_pp_vote = 20.4;
+Q.old_it_idc_vote = 3.0;
+Q.old_it_lassale_vote = 4.7;
+Q.old_it_pl_vote = 7.1;
+Q.old_it_fidc_vote = 0.5;
+
+
+var italy_adjustment_factors = {
+    pci: 1.0,
+psi: 1.0,
+psu: 1.0,
+  pri: 1.0,
+    min: 1.0,
+      pp: 1.0,
+        idc: 1.0,
+  lassale: 1.0,
+    pl: 1.0,
+      fdic: 1.0
+};
+
+Q.it_pci_vote = 3.7;
+Q.it_psi_vote = 5.0;
+Q.it_psu_vote = 5.9;
+Q.it_pri_vote = 1.9;
+Q.it_min_vote = 1.2;
+Q.it_pp_vote = 9.0;
+Q.it_idc_vote = 3.5;
+Q.it_lassale_vote = 1.5;
+Q.it_pl_vote = 3.3;
+Q.it_fidc_vote = 60.1;
+Q.it_pnf_vote = 4.9;
+// I know that that naming makes zero sense
+
+
+if (Q.psu_boost) {
+italy_adjustment_factors.psu += (Q.psu_boost)*0.07;
+}
+
+if (Q.psi_boost) {
+italy_adjustment_factors.psi += (Q.psi_boost)*0.07;
+}
+
+Q.it_pci_vote = Q.it_pci_vote * italy_adjustment_factors.pci;
+Q.it_psi_vote = Q.it_psi_vote * italy_adjustment_factors.psi;
+Q.it_psu_vote = Q.it_psu_vote * italy_adjustment_factorspsu.;
+Q.it_pri_vote = Q.it_pri_vote * italy_adjustment_factors.pri;
+Q.it_min_vote = Q.it_min_vote * italy_adjustment_factors.min;
+Q.it_pp_vote = Q.it_pp_vote * italy_adjustment_factors.pp;
+Q.it_idc_vote = Q.it_idc_vote * italy_adjustment_factors.idc;
+Q.it_lassale_vote = Q.it_lassale_vote * italy_adjustment_factors.lassale;
+Q.it_pl_vote = Q.it_pl_vote * italy_adjustment_factors.pl;
+Q.it_fidc_vote = Q.it_fidc_vote * italy_adjustment_factors.fidc;
+Q.it_pnf_vote = Q.it_pnf_vote * italy_adjustment_factors.pnf;
+
+Q.total_votes_italy = Q.it_pci_vote + Q.it_psi_vote + Q.it_psu_vote + Q.it_pri_vote + Q.it_min_vote + Q.it_pp_vote + Q.it_idc_vote + Q.it_fidc_vote + Q.it_pnf_vote + Q.it_pl_vote + Q.it_lassale_vote;
+
+if (Q.total_votes_italy > 0) {
+Q.it_pci_vote = (Q.it_pci_vote / Q.total_votes_italy) * 100;
+Q.it_psi_vote = (Q.it_psi_vote / Q.total_votes_italy) * 100;
+Q.it_psu_vote = (Q.it_psu_vote / Q.total_votes_italy) * 100;
+Q.it_pri_vote = (Q.it_pri_vote / Q.total_votes_italy) * 100;
+Q.it_min_vote = (Q.it_min_vote / Q.total_votes_italy) * 100;
+Q.it_pp_vote = (Q.it_pp_vote / Q.total_votes_italy) * 100;
+Q.it_idc_vote = (Q.it_idc_vote / Q.total_votes_italy) * 100;
+Q.it_lassale_vote = (Q.it_lassale_vote / Q.total_votes_italy) * 100;
+Q.it_pl_vote = (Q.it_pl_vote / Q.total_votes_italy) * 100;
+Q.it_fidc_vote = (Q.it_fidc_vote / Q.total_votes_italy) * 100;
+Q.it_pnf_vote = (Q.it_pnf_vote / Q.total_votes_italy) * 100;
+}
+
+Q.it_pci_vote = (Q.it_pci_vote != undefined ? parseFloat(Q.it_pci_vote.toFixed(1)) : 0);
+Q.it_psi_vote = (Q.it_psi_vote != undefined ? parseFloat(Q.it_psi_vote.toFixed(1)) : 0);
+Q.it_psu_vote = (Q.it_psu_vote != undefined ? parseFloat(Q.it_psu_vote.toFixed(1)) : 0);
+Q.it_pri_vote = (Q.it_pri_vote != undefined ? parseFloat(Q.it_pri_vote.toFixed(1)) : 0);
+Q.it_min_vote = (Q.it_min_vote != undefined ? parseFloat(Q.it_min_vote.toFixed(1)) : 0);
+Q.it_pp_vote = (Q.it_pp_vote != undefined ? parseFloat(Q.it_pp_vote.toFixed(1)) : 0);
+Q.it_idc_vote = (Q.it_idc_vote != undefined ? parseFloat(Q.it_idc_vote.toFixed(1)) : 0);
+Q.it_lassale_vote = (Q.it_lassale_vote != undefined ? parseFloat(Q.it_lassale_vote.toFixed(1)) : 0);
+Q.it_pl_vote = (Q.it_pl_vote != undefined ? parseFloat(Q.it_pl_vote.toFixed(1)) : 0);             
+Q.it_fidc_vote = (Q.it_fidc_vote != undefined ? parseFloat(Q.it_fidc_vote.toFixed(1)) : 0);
+Q.it_pnf_vote = (Q.it_pnf_vote != undefined ? parseFloat(Q.it_pnf_vote.toFixed(1)) : 0);
+
+Q.it_fidc_seats = 66.7;
+
+// add that seats are proportional to votes but because of that dumb Mussolini law they'll have to be readjusted later
+// also they weren't actually proportional... I'll basically do the France thing with that one big 67 thing
+
+
+
+
+    
+
+
+
+
+             
