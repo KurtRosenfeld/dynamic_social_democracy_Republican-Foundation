@@ -73,13 +73,23 @@ Q.pdp_assembly_vote = 3.2;
 Q.cons_assembly_vote = 4.2;
 
 
+if (Q.sio_boost >= 1) {
+france_adjustment_factors.sfio += (Q.sfio_boost)*0.05;
+}
 
+if (Q.ruhr_occupation_seen == 0) {
+france_adjustment_factors.ad += 0.4;
+france_adjustment_factors.i_rad += 0.3;
+france_adjustment_factors.prrrs -= 0.3;
+france_adjustment_factors.prs -= 0.1;
+france_adjustment_factors.sfio -= 0.05;
+}
 
-
-
-
-
-
+if (Q.france_relation >= 60) {
+france_adjustment_factors.prrrs += 0.02;
+france_adjustment_factors.prs += 0.02;
+france_adjustment_factors.cons -= 0.02;
+}
 
 Q.sfio_assembly_vote = Q.sfio_assembly_vote * france_adjustment_factors.sfio;
 Q.ad_assembly_vote   = Q.ad_assembly_vote   * france_adjustment_factors.ad;
