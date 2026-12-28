@@ -75,7 +75,7 @@ Q.bvp_prescan_votes += Q.ors_dhp;
   
 Q.reichsblock_prescan_votes += Q.ors_rest;
 
-if (Q.nsdap_campaining == "alone") {
+if (Q.nsdap_campaining == "alone" && Q.nasap_leader == "Strasser") {
 
 Q.reichsblock_prescan_votes += Q.dtsp_votes*0.85;
 
