@@ -1,6 +1,6 @@
 title: Bourgeois Unity?
 view-if: year == 1925 and month == 3 and bourgeois_united_front >= 2 and (ledebour_unity_support >= 2 or rosenfeld_unity_support >= 2)
-priority: -1
+priority: 3
 max-visits: 1
 tags: event
 new-page: true
@@ -11,8 +11,8 @@ face-image: img/portraits/ernst_scholz.jpg
 
 Our recent negotiations with other worker's parties on running a united candidate for the working class haven't gone by unnoticed to the bourgeois. The right was already mad about having to deal with Ebert and is virtually outraged about the prospect of an actual socialist in power. So the <span style="color: [+ dvp_colour +];">**DVP**</span> made an effort to unite all parties ranging form the <span style="color: [+ ddp_colour +];">**DDP**</span> to the <span style="color: [+ dnvp_colour +];">**DNVP**</span> to rally behind one candidate. This proposal obviously made many people upset while others view it as a necessary evil.
 
-- @ddp_right_wing_turn: The parties can't make an agreement.
-- @bro_who_are_you_even: Bourgeois unity it will be.
+- @ddp_right_wing_turn: Bourgeois unity it will be.
+- @bro_who_are_you_even: The parties can't make an agreement. 
 
 
 @ddp_right_wing_turn
