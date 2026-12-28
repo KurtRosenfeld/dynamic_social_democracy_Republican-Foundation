@@ -268,11 +268,13 @@ Do we want to run a real leftist and unite the working class?
 @kpd_bossing
 choose-if: (left_pas_r + aufhauser_labor_pas_r) > (scheidemann_center_pas_r + reformist_pas_r + tarnow_labor_pas + neorevisionist_pas_r + other_pas_r)
 on-arrival: ledebour_unity_support += 1; rosenfeld_unity_support += 1; no_pres_can_thalmann += 1; no_pres_can_thalmann += 2 if kpd_relation >= 129; berlin_point_ten += 1
+go-to: berlin_menu
 
 We're making progress at building a united working class movement.
 
 @nuah
 choose-if: (left_pas_r + aufhauser_labor_pas_r) <= (scheidemann_center_pas_r + reformist_pas_r + tarnow_labor_pas + neorevisionist_pas_r + other_pas_r)
+go-to: berlin_menu
 
 This won't happen. We will probably just run Ebert again.
 
