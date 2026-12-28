@@ -19,19 +19,19 @@ There has been a lot of debate who should pave the way for whom to win, Ernst Sc
 
 @z_for_rb
 view-if: center_prescan_votes < reichsblock_prescan_votes
-on-arrival: bour_unit_prescan = reichsblock_prescan; reichsblock_prescan = 0; center_prescan = 0; rural_z -= 3; catholic_z -= 2; new_middle_ddp -= 3; bour_unit_prescan = "Siegfred von Kardorff" if bour_unit_prescan == "Kuno von Westrap"
+on-arrival: bourgeois_prescan = reichsblock_prescan; reichsblock_prescan = 0; center_prescan = 0; rural_z -= 3; catholic_z -= 2; new_middle_ddp -= 3; bourgeois_prescan = "Siegfred von Kardorff" if bourgeois_prescan == "Kuno von Westrap"
 
-The Centrists will endorse [+ bour_unit_prescan +].
+The Centrists will endorse [+ bourgeois_prescan +].
 
 @rb_for_z
 view-if: center_prescan_votes > reichsblock_prescan_votes
-on-departure: bour_unit_prescan = "Adam Stegerwald"; reichsblock_prescan = 0; center_prescan = 0; rural_dnvp -= 3; old_middle_dnvp -= 2; old_middle_others -= 3
+on-departure: bourgeois_prescan = "Adam Stegerwald"; reichsblock_prescan = 0; center_prescan = 0; rural_dnvp -= 3; old_middle_dnvp -= 2; old_middle_others -= 3
 
 The Right will endorse Adam Stegerwald. [? if not center_prescan == "Adam Stegerwald": He seems to be more amendable to the right than [+ center_prescan +]. ?]
 
 @both_hijj
 view-if: center_prescan_votes == reichsblock_prescan_votes
-on-arrival: bour_unit_prescan = "Walter Simons"; reichsblock_prescan = 0; center_prescan = 0; rural_others += 4; old_middle_others += 3
+on-arrival: bourgeois_prescan = "Walter Simons"; reichsblock_prescan = 0; center_prescan = 0; rural_others += 4; old_middle_others += 3
 
 The bourgeois parties will rally behind Walter Simons, the consensus candidate who just happens to already be president.
 
