@@ -409,7 +409,7 @@ Rosenfeld is a lawyer and established politician in the outer left of our party.
 @abandon_unity_kpd
 view-if: kpd_unity_support == 1
 subtitle: The KPD would be outraged!
-on-arrival: kpd_prescan = "Ernst Thälmann"; kpd_relation -= 12; uspd_relation -= 7; sb_relation -= 10; workers_spd -= 5; unemployed_spd -= 3
+on-arrival: kpd_prescan = "Ernst Thälmann"; kpd_relation -= 12; uspd_relation -= 7; sb_relation -= 10; workers_spd -= 5; unemployed_spd -= 3; kpd_unity_support = 0
 go-to: spd_alone
 
 
