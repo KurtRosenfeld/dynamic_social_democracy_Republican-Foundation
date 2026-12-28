@@ -549,7 +549,7 @@ on-arrival: president = "Scheidemann"; president_party = scheidemann_in; preside
 
 
 @no_majority_round1
-on-arrival: no_winner_in_25 = 1; volksblock_event_trigger = 1 if (spd_prescan and (z_relation >= 35 or ddp_relation >= 45) and not bourgeois_unity_candidate)
+on-arrival: no_winner_in_25 = 1; volksblock_event_trigger = 1 if (spd_prescan and (z_relation >= 35 or ddp_relation >= 45) and not bourgeois_unity_candidate); bourgeois_united_front += 5 if pro_unit_prescan_votes >= 30; bourgeois_united_front += 4 if (spd_prescan_votes >= 30 and (spd_prescan == "Rosenfeld" or kpd_relation >= 65))
 
 No majority could be reached in the first round. The constitution says that the candidate reaching a plurality in the next round will win the presidency.
 
