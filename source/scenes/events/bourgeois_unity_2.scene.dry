@@ -1,0 +1,46 @@
+title: Bourgeois Unity?
+view-if: bourgeois_united_front >= 11 and no_winner_in_25 == 1 and reichsblock_prescan
+priority: -9
+max-visits: 1
+tags: event
+new-page: true
+on-arrival: bourgeois_united_front += 2
+face-image: img/portraits/ernst_scholz.jpg
+
+= Bourgeois Unity?
+
+Turns out the prospect of a socialist win in the presidential elections made the bourgeois parties anxious...
+
+There has been a lot of debate who should pave the way for whom to win, Ernst Scholz (<span style="color: [+ dvp_colour +];">**DVP**</span>) proposed the one with the larger vote share should lead naturally.
+
+- @z_for_rb: [+ center_prescan +] will drop out
+- @rb_for_z: [+ reichsblock_prescan +] will drop out
+- @both_hijj: [+ center_prescan +] and [+ reichsblock_prescan +] will drop out
+
+@z_for_rb
+view-if: center_prescan_votes < reichsblock_prescan_votes
+on-arrival: bour_unit_prescan = reichsblock_prescan; reichsblock_prescan = 0; center_prescan = 0; rural_z -= 3; catholic_z -= 2; new_middle_ddp -= 3
+
+The Centrists will endorse [+ bour_unit_prescan +].
+
+@rb_for_z
+view-if: center_prescan_votes > reichsblock_prescan_votes
+on-arrival: bour_unit_prescan = center_prescan; reichsblock_prescan = 0; center_prescan = 0; rural_dnvp -= 3; old_middle_dnvp -= 2; old_middle_others -= 3
+
+The Right will endorse [+ bour_unit_prescan +].
+
+@both_hijj
+view-if: center_prescan_votes == reichsblock_prescan_votes
+on-arrival: bour_unit_prescan = "Walter Simons"; reichsblock_prescan = 0; center_prescan = 0; rural_others += 4
+
+The bourgeois parties will rally behind Walter Simons, the consensus candidate who just happens to already be president.
+
+
+
+
+
+
+
+
+  
+  
