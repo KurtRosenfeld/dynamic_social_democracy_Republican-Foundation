@@ -12,6 +12,8 @@ tags: event
 
 The second round of voting has started, many people who haven't gone to the polls for the First Round have been called up to perform their duty and try to sway the result to the lesser evil in their respective regards. Also there was an uptake in violence making the streets less safe than usually.
 
+[? if kpd_prescan_votes >= 27: The extraordinary performane of [+ kpd_prescan +] has led the bourgeois press to go wild and to write daily articles about the coming end of Germany. Many former non-voters have decided to vote for whoever is running for the establishment to prevent the coming end of the world. ?]
+
 Let's just hope for the best.
 
 - @second_round_voting: The results...
@@ -53,6 +55,9 @@ Q.bour_unit_prescan_votes += Q.other_votes;
 
 Q.bour_unit_prescan_votes += Q.dnvp_votes;
 // addsome völkisch dissenters stuff or dvfp bourgeois support depending on candidate
+
+if (Q.kpd_prescan) { Q.bour_unit_prescan_votes += 4;}
+// KPD unity makes everyone anxious
 
 }
 
