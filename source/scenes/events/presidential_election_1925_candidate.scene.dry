@@ -338,7 +338,7 @@ if ((Q.nsdap_votes + Q.dtsp_votes + Q.dvfp_votes) > 5) { Q.nsdap_campaining = "t
 
 !}
 
-- @ludendorff_run: The NSDAP will support Erich von Ludendorff
+- @ludendorff_run: The NSDAP will support Erich Ludendorff
 - @strasser_run: The NSDAP will run Otto Strasser
 
 
