@@ -1,5 +1,5 @@
 title: Bourgeois Unity?
-view-if: year == 1925 and month == 3 bourgeois_united_front >= 2 and (ledebour_unity_support >= 2 or rosenfeld_unity_support >= 2)
+view-if: year == 1925 and month == 3 and bourgeois_united_front >= 2 and (ledebour_unity_support >= 2 or rosenfeld_unity_support >= 2)
 priority: -1
 max-visits: 1
 tags: event
