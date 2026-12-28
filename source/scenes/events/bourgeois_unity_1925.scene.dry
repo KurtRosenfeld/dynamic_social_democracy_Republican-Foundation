@@ -1,0 +1,28 @@
+title: Bourgeois Unity?
+view-if: year == 1925 and month == 3 bourgeois_united_front >= 2 and (ledebour_unity_support >= 2 or rosenfeld_unity_support >= 2)
+priority: -1
+max-visits: 1
+tags: event
+new-page: true
+on-arrival: bourgeois_united_front += 5
+face-image: img/portraits/ernst_scholz.jpg
+
+= Bourgeois Unity?
+
+Our recent negotiations with other worker's parties on running a united candidate for the working class haven't gone by unnoticed to the bourgeois. The right was already mad about having to deal with Ebert and is virtually outraged about the prospect of an actual socialist in power. So the <span style="color: [+ dvp_colour +];">**DVP**</span> made an effort to unite all parties ranging form the <span style="color: [+ ddp_colour +];">**DDP**</span> to the <span style="color: [+ dnvp_colour +];">**DNVP**</span> to rally behind one candidate. This proposal obviously made many people upset while others view it as a necessary evil.
+
+- @ddp_right_wing_turn: The parties can't make an agreement.
+- @bro_who_are_you_even: Bourgeois unity it will be.
+
+
+@ddp_right_wing_turn
+view-if: bourgeois_united_front >= 11
+on-arrival: bourgeois_united_front += 1; ddp_relation -= 10; z_relation -= 10; bvp_relation -= 3; dvp_relation -= 5
+
+Despite their internal differences, the bourgeois parties still support the same order (capitalism, duh), so they will try to agree on one non-controversial person to support.
+
+@bro_who_are_you_even
+view-if: bourgeois_united_front < 11
+on-arrival: ddp_relation -= 4; z_relation -= 4; bvp_relation -= 2; dvp_relation -= 4; new_middle_dnvp += 4; old_middle_dnvp += 3; rural_dnvp += 2; catholic_dnvp += 3
+
+The negotiations were long and hard, but the moderate parties couldn't accept running a united candidate with the <span style="color: [+ dnvp_colour +];">**DNVP**</span> and possibly even it's right-wing splits. The <span style="color: [+ dnvp_colour +];">**DNVP**</span> on the other hand spent years rallying against the Republicans and thinks their image would get hurt when openly endorsing one...
