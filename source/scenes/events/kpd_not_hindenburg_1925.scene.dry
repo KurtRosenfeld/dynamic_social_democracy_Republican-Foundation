@@ -52,14 +52,14 @@ Yes, the KPD can't win the race but this is a matter of symbolism for them. Ther
 - @kpd_stays: The KPD will remain in the race.
 
 @kpd_drops
-view-if: kpd_relation >= 65 or (kpd_relation >= 50 and ideology == "left")
+view-if: kpd_relation >= 55 or (kpd_relation >= 40 and ideology == "left")
 on-arrival: kpd_prescan = 0; kpd_backs_spd = 1
 
 Our decent relations [? if ideology == left: and left-wing turn ?] have convinced the KPD to withdraw their candidacy.
 
 
 @kpd_stays
-view-if: kpd_relation < 50 or (kpd_relation < 65 and not ideology == "left")
+view-if: kpd_relation < 40 or (kpd_relation < 55 and not ideology == "left")
 
 Our past actions weigh too heavy in this decision, in the eyes of the KPD the SPD has become just another bourgeois party.
 
