@@ -75,6 +75,7 @@ on-arrival: comintern_relation -= 0.2
 subtitle: Use LSI resources to support member parties.
 choose-if: lsi_funding >= 1
 on-arrival: lsi_funding -= 1
+unavailable-subtitle: We are broke.
 
 - @sfio: Support <span style="color: #ff0000;">**SFIO**</span> in France
 - @sdapo: Support <span style="color: #cc0000;">**SDAPÖ**</span> in Austria
@@ -84,7 +85,8 @@ on-arrival: lsi_funding -= 1
 - @uspd: Support <span style="color: [+ uspd_colour +];">**USPD**</span> in Germany
  
 @sfio
-choose-if: gfdgdgdfsdgrgs == 23
+on-arrival: sfio_boost += 1.1
+
 
 @sdapo
 choose-if: gfdgdgdfsdgrgs == 23
