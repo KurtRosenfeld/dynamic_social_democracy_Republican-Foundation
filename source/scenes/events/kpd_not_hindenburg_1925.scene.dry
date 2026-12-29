@@ -18,14 +18,14 @@ With the KPD candidate far from achieving a majority in the second round calls a
 
 
 @spd_run_left_1
-view-if: spd_prescan == "Rosenfeld" and kpd_relation >= 30
+view-if: spd_prescan == "Kurt Rosenfeld" and kpd_relation >= 30
 on-arrival: kpd_prescan = 0; kpd_relation += 3; kpd_backs_spd = 1; bourgeois_united_front += 2
 
 The fact that Rosenfeld, a principeled left-winger, is running makes most KPD-members think that they should give him their vote instead and hopefully make way for a socialist majority.
 
 
 @spd_run_left_2
-view-if: spd_prescan == "Rosenfeld" and kpd_relation < 30
+view-if: spd_prescan == "Kurt Rosenfeld" and kpd_relation < 30
 
 Despite many calls to back Rosenfeld, the KPD is convinced that he will eventually betray the working class as he is still a member of the party of betrayal.
 
@@ -44,7 +44,7 @@ After a lot of discussion the dominant position in the party is to allow the wor
 
 
 @spd_run
-view-if: spd_prescan == "Scheidemann" or spd_prescan == "Braun"
+view-if: spd_prescan == "Philipp Scheidemann" or spd_prescan == "Otto Braun"
 
 Yes, the KPD can't win the race but this is a matter of symbolism for them. There is another socialist candidate in the race but he stands for the betrayal of the Revolution. While many argue that an SPD-candidate will be infinately more gentle to the party than a bourgeois or even reactionary one, others argue that backing a second Ebert is just pointless.
 
