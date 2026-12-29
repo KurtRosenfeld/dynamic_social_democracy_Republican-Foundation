@@ -35,7 +35,7 @@ title: Scene Testing shortcuts
 - @presidential_election_candidate: Presidential election
 - @round_1: Le premier tour
 - @round_2: le deuxieme tour
-- @mecklen_strez: Mecklenburg-Strelitz Election
+- @italy_voote: Italy
 - @test_cabinet: Very beta test
 - @dat_thing: Other test you don't care about ";)"
 - @test_coal: Even less good test (only loosers press this button.)
@@ -53,8 +53,8 @@ go-to: presidential_election_1925_round_1
 @round_2
 go-to: presidential_election_1925_round_2
 
-@mecklen_strez
-go-to: local_elections_meck_stre
+@italy_voote
+go-to: italian_election_1924
 
 @test_cabinet
 go-to: test_cabinet_drippp
