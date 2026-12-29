@@ -444,7 +444,7 @@ subtitle: He is the preferred candidate of the left.
 view-if: rosenfeld_in == "SPD"
 choose-if: left_strength >= 35 or spd_party_leader_3 == "Rosenfeld"
 unavailable-subtitle: Rosenfeld is too left-wing for the party
-on-arrival: spd_prescan = "Kurt Rosenfeld"
+on-arrival: spd_prescan = "Kurt Rosenfeld"; bourgeois_united_front += 3
 go-to: view_running_candidates
 
 
@@ -634,7 +634,7 @@ on-arrival: spd_supports_ddp = 1
 
 @them_communists
 go-to: conclude_candidacies
-on-arrival: spd_supports_kpd = 1
+on-arrival: spd_supports_kpd = 1; bourgeois_united_front += 4
 
 @noone
 go-to: conclude_candidacies
@@ -655,7 +655,7 @@ view-if: no_spd_participation == 0
 @uspd_endorsement
 view-if: uspd_joined < 3 and uspd_prs_support == "none"
 choose-if: (uspd_relation >= 70 and uspd_leader == "Liebknecht" and left_strength > reformist_strength) or (not uspd_leader == "Liebknecht" and uspd_relation >= 55)
-on-arrival: uspd_prs_support = "SPD"
+on-arrival: uspd_prs_support = "SPD"; bourgeois_united_front += 1
 unavailable-subtitle: The <span style="color: [+ uspd_colour +];">**USPD**</span> does not consider this. They will most likely abstain.
 go-to: conclude_candidacies
 
