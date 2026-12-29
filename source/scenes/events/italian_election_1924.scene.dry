@@ -49,7 +49,7 @@ Q.old_it_pri_vote = 1.9;
 Q.old_it_pdr_vote = 1.9;
 Q.old_it_min_vote = 1.3;
 Q.old_it_pp_vote = 20.4;
-Q.old_it_idc_vote = 3.0;
+Q.old_it_idc_vote = 15.2;
 Q.old_it_lassale_vote = 4.7;
 Q.old_it_pl_vote = 7.1;
 Q.old_it_fidc_vote = 0.5;
@@ -395,7 +395,7 @@ go-to: there_is_only_one_coalition
 
 Mussolini Coalition (<span style="color: #212121;" class="tooltip-text" title="National Listy">**LN**</span>): [+ mussolini_seats +]%
 
-United Socialist Coalition ([? if not strong_communism_italy: <span style="color: #A30000;" class="tooltip-text" title="Communist Party of Italy">**PCd'I**</span> + ?]<span style="color: #DD462D;" class="tooltip-text" title="Italian Socialist Party">**PSI**</span> + <span style="color: #DD462D;" class="tooltip-text" title="Unitary Socialist Party">**PSU**</span>): [+ united_italian_socialist_coalition +]%
+United Socialist Coalition ([? if not strong_communism_italy: <span style="color: #A30000;" class="tooltip-text" title="Communist Party of Italy">**PCd'I**</span> + ?]<span style="color: #E02051;" class="tooltip-text" title="Italian Socialist Party">**PSI**</span> + <span style="color: #DD462D;" class="tooltip-text" title="Unitary Socialist Party">**PSU**</span>): [+ united_italian_socialist_coalition +]%
 
 All of the Opposition: [+ (100 - mussolini_seats) +]%
 
