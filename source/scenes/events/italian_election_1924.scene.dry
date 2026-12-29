@@ -357,7 +357,7 @@ if (window && d3) {
     parliament.width(width).height(height).innerRadiusCoef(0.4);
     parliament.enter.fromCenter(true).smallToBig(true);
     parliament.exit.toCenter(false).bigToSmall(true);
-    d3.select("#italy_chaber").datum(data).call(parliament);
+    d3.select("#italy_chamber").datum(data).call(parliament);
 }
 !}
 go-to: there_is_only_one_coalition
