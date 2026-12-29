@@ -40,6 +40,7 @@ Q.old_it_idc_seats = (Q.it_idc_seats + Q.it_pri_seats + Q.it_pldi_seats);
 Q.old_it_lassale_seats = Q.it_lassale_seats;
 Q.old_it_pl_seats = Q.it_pl_seats;
 Q.old_it_fidc_seats = Q.it_fidc_seats;
+Q.old_it_pnf_seats = 0;
 
 if (Q.it_pci_seats > 0) Q.old_it_pci_vote = 0;
 Q.old_it_psi_vote = 24.7;
@@ -52,6 +53,7 @@ Q.old_it_idc_vote = 3.0;
 Q.old_it_lassale_vote = 4.7;
 Q.old_it_pl_vote = 7.1;
 Q.old_it_fidc_vote = 0.5;
+Q.old_it_pnf_vote = 0;
 
 
 var italy_adjustment_factors = {
@@ -96,7 +98,7 @@ italy_adjustment_factors.psi += 0.04;
 
 Q.it_pci_vote = Q.it_pci_vote * italy_adjustment_factors.pci;
 Q.it_psi_vote = Q.it_psi_vote * italy_adjustment_factors.psi;
-Q.it_psu_vote = Q.it_psu_vote * italy_adjustment_factors.psu.;
+Q.it_psu_vote = Q.it_psu_vote * italy_adjustment_factors.psu;
 Q.it_pri_vote = Q.it_pri_vote * italy_adjustment_factors.pri;
 Q.it_min_vote = Q.it_min_vote * italy_adjustment_factors.min;
 Q.it_pp_vote = Q.it_pp_vote * italy_adjustment_factors.pp;
