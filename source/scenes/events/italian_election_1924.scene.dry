@@ -89,15 +89,15 @@ Q.it_pnf_vote = 4.9;
 
 
 if (Q.psu_boost) {
-italy_adjustment_factors.psu += (Q.psu_boost)*0.07;
+italy_adjustment_factors.psu += (Q.psu_boost)*0.46;
 }
 
 if (Q.psi_boost) {
-italy_adjustment_factors.psi += (Q.psi_boost)*0.07;
+italy_adjustment_factors.psi += (Q.psi_boost)*0.5;
 }
 
 if (Q.strong_communism_italy) {
-italy_adjustment_factors.psi += 0.04;
+italy_adjustment_factors.psi += 0.44;
 }
 
 Q.it_pci_vote = Q.it_pci_vote * italy_adjustment_factors.pci;
