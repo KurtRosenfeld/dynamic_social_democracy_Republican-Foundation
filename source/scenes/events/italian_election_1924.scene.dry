@@ -374,27 +374,27 @@ go-to: there_is_only_one_coalition
 
 {!<table>!} 
 {!<tr><td>Party</td><td>Vote share</td><td>% Change</td><td>Assembly Seats</td><td>% Change</td></tr>!}
-[? if not strong_communism_italy: {!<tr><td><div class="box" style='background-color:#A30000'></div> !}<span class="tooltip-text" title="Communist Party of Italy">PCd'I</span>: {!</td><td>!} **[+ it_pci_vote +]%** {!</td><td>!} **[+ str_votes_change_it_pci_vote +]** {!</td><td>!} **[+ it_pci_seats +]%** {!</td><td>!} **[+ str_change_it_pci_seats +]** {!</td></tr>!} ?]
+[? if not strong_communism_italy: {!<tr><td><div class="box" style='background-color:#A30000'></div> !}<span class="tooltip-text" title="Communist Party of Italy">PCd'I</span>: {!</td><td>!} [+ it_pci_vote +]% {!</td><td>!} [+ str_votes_change_it_pci_vote +] {!</td><td>!} [+ it_pci_seats +]% {!</td><td>!} [+ str_change_it_pci_seats +] {!</td></tr>!} ?]
 
-{!<tr><td><div class="box" style='background-color:#E02051'> </div> !} <span class="tooltip-text" title="Italian Socialist Party">PSI</span> {!</td><td>!} **[+ it_psi_vote +]%** {!</td><td>!} **[+ str_votes_change_it_psi_vote +]** {!</td><td>!} **[+ it_psi_seats +]%** {!</td><td>!} **[+ str_change_it_psi_seats +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#E02051'> </div> !} <span class="tooltip-text" title="Italian Socialist Party">PSI</span> {!</td><td>!} [+ it_psi_vote +]% {!</td><td>!} [+ str_votes_change_it_psi_vote +] {!</td><td>!} [+ it_psi_seats +]% {!</td><td>!} [+ str_change_it_psi_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#DD462D'> </div> !} <span class="tooltip-text" title="Unitary Socialist Party">PSU</span> {!</td><td>!} **[+ it_psu_vote +]%** {!</td><td>!} **[+ str_votes_change_it_psu_vote +]** {!</td><td>!} **[+ it_psu_seats +]%** {!</td><td>!} **[+ str_change_it_psu_seats +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#DD462D'> </div> !} <span class="tooltip-text" title="Unitary Socialist Party">PSU</span> {!</td><td>!} [+ it_psu_vote +]% {!</td><td>!} [+ str_votes_change_it_psu_vote +] {!</td><td>!} [+ it_psu_seats +]% {!</td><td>!} [+ str_change_it_psu_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#18B20F'> </div> !} <span class="tooltip-text" title="Italian Republican Party">PRI</span> {!</td><td>!} **[+ it_pri_vote +]%** {!</td><td>!} **[+ str_votes_change_it_pri_vote +]** {!</td><td>!} **[+ it_pri_seats +]%** {!</td><td>!} **[+ str_change_it_pri_seats +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#18B20F'> </div> !} <span class="tooltip-text" title="Italian Republican Party">PRI</span> {!</td><td>!} [+ it_pri_vote +]% {!</td><td>!} [+ str_votes_change_it_pri_vote +] {!</td><td>!} [+ it_pri_seats +]% {!</td><td>!} [+ str_change_it_pri_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#B4351D'> </div> !} <span class="tooltip-text" title="List of Germans and Slavs - Sardinian Action Party">Minorities</span> {!</td><td>!} **[+ it_min_vote +]%** {!</td><td>!} **[+ str_votes_change_it_min_vote +]** {!</td><td>!} **[+ it_min_seats +]%** {!</td><td>!} **[+ str_change_it_min_seats +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#B4351D'> </div> !} <span class="tooltip-text" title="List of Germans and Slavs - Sardinian Action Party">Minorities</span> {!</td><td>!} [+ it_min_vote +]% {!</td><td>!} [+ str_votes_change_it_min_vote +] {!</td><td>!} [+ it_min_seats +]% {!</td><td>!} [+ str_change_it_min_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#72E7E2'> </div> !} <span class="tooltip-text" title="Italian Peoples' Party">PP</span> {!</td><td>!} **[+ it_pp_vote +]%** {!</td><td>!} **[+ str_votes_change_it_pp_vote +]** {!</td><td>!} **[+ it_pp_seats +]%** {!</td><td>!} **[+ str_change_it_pp_seats +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#72E7E2'> </div> !} <span class="tooltip-text" title="Italian Peoples' Party">PP</span> {!</td><td>!} [+ it_pp_vote +]% {!</td><td>!} [+ str_votes_change_it_pp_vote +] {!</td><td>!} [+ it_pp_seats +]% {!</td><td>!} [+ str_change_it_pp_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#837BA5'> </div> !} <span class="tooltip-text" title="Constitutional Opposition Lists - Peasant's Party - National Fasces">Others</span> {!</td><td>!} **[+ it_idc_vote +]%** {!</td><td>!} **[+ str_votes_change_it_idc_vote +]** {!</td><td>!} **[+ it_idc_seats +]%** {!</td><td>!} **[+ str_change_it_idc_seats +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#837BA5'> </div> !} <span class="tooltip-text" title="Constitutional Opposition Lists - Peasant's Party - National Fasces">Others</span> {!</td><td>!} [+ it_idc_vote +]% {!</td><td>!} [+ str_votes_change_it_idc_vote +] {!</td><td>!} [+ it_idc_seats +]% {!</td><td>!} [+ str_change_it_idc_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#4A50D8'> </div> !} <span class="tooltip-text" title="Social Democracy">DS</span> {!</td><td>!} **[+ it_lassale_vote +]%** {!</td><td>!} **[+ str_votes_change_it_lassale_vote +]** {!</td><td>!} **[+ it_lassale_seats +]%** {!</td><td>!} **[+ str_change_it_lassale_seats +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#4A50D8'> </div> !} <span class="tooltip-text" title="Social Democracy">DS</span> {!</td><td>!} [+ it_lassale_vote +]% {!</td><td>!} [+ str_votes_change_it_lassale_vote +] {!</td><td>!} [+ it_lassale_seats +]% {!</td><td>!} [+ str_change_it_lassale_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#28A3DD'> </div> !} <span class="tooltip-text" title="Liberal Party and others">Liberals</span> {!</td><td>!} **[+ it_pl_vote +]%** {!</td><td>!} **[+ str_votes_change_it_pl_vote +]** {!</td><td>!} **[+ it_pl_seats +]%** {!</td><td>!} **[+ str_change_it_pl_seats +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#28A3DD'> </div> !} <span class="tooltip-text" title="Liberal Party and others">Liberals</span> {!</td><td>!} [+ it_pl_vote +]% {!</td><td>!} [+ str_votes_change_it_pl_vote +] {!</td><td>!} [+ it_pl_seats +]% {!</td><td>!} [+ str_change_it_pl_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#212121'> </div> !} <span class="tooltip-text" title="National List">LN</span> {!</td><td>!} **[+ it_pnf_vote +]%** {!</td><td>!} **[+ str_votes_change_it_pnf_vote +]** {!</td><td>!} **[+ it_pnf_seats +]%** {!</td><td>!} **[+ str_change_it_pnf_seats +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#212121'> </div> !} <span class="tooltip-text" title="National List">LN</span> {!</td><td>!} [+ it_pnf_vote +]% {!</td><td>!} [+ str_votes_change_it_pnf_vote +] {!</td><td>!} [+ it_pnf_seats +]% {!</td><td>!} [+ str_change_it_pnf_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#212121'> </div> !} <span class="tooltip-text" title="National List">LN</span> {!</td><td>!} **[+ it_fidc_vote +]%** {!</td><td>!} **[+ str_votes_change_it_fidc_vote +]** {!</td><td>!} **[+ it_fidc_seats +]%** {!</td><td>!} **[+ str_change_it_fidc_seats +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#212121'> </div> !} <span class="tooltip-text" title="National List">LN</span> {!</td><td>!} [+ it_fidc_vote +]% {!</td><td>!} [+ str_votes_change_it_fidc_vote +] {!</td><td>!} [+ it_fidc_seats +]% {!</td><td>!} [+ str_change_it_fidc_seats +] {!</td></tr>!}
 
 {!</table>!}
 <hr id="read-marker">
