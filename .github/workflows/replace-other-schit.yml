@@ -29,8 +29,12 @@ jobs:
           replacements = [
              
               # End the Schaumburg Lippe insanity
-          ('schaumburg_lippe', 'schaum_lippe'),
-
+          ('president_ideology == "right"', 'president_ideology == "Right"'),
+           ('president_ideology = "right"', 'president_ideology = "Right"'),
+           ('president_ideology == "left"', 'president_ideology == "Left"'),
+             ('president_ideology = "left"', 'president_ideology = "Left"'),
+           ('president_ideology == "moderate"', 'president_ideology == "Moderate"'),
+           ('president_ideology = "moderate"', 'president_ideology = "Moderate"'),
           
               
           ]
