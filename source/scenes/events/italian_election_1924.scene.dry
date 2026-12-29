@@ -1,5 +1,5 @@
 title: 1924 Italian Legislative Elections
-view-if: year == 1924 and month == 4 and when_im == "done"
+view-if: year == 1924 and month == 4
 new-page: true
 tags: event
 priority: 2
@@ -9,39 +9,39 @@ on-display: {!
 
     var image = new Image();  
     image.className = "face-img";  
-    image.src = "img/france_flag.png";  
+    image.src = "img/Vote_Mussolini.webp";  
 
     cardEl.appendChild(image);  
     var contentDiv = document.querySelector("#page #mid_panel #content");
     contentDiv.appendChild(cardEl);
 !}
 max-visits: 1
-set-bg: img/france_map.jpg
+set-bg: img/italy_map.jpg
 
 = Elections, [+ month : month +] [+ year +]
 
-The French Third Republic are to hold their legislative elections now.
+The Kingdom of Italy is to hold new legislative elections now.
 
-The parties of the Left Cartel have not agreed on a united programme beyond vague opposition to the president and the church. Yet still the cooperation of Liberal Radicals and Socialists offers a promising opportunity.
+Since his march on Rome, Mussolini has been heading a nationalist coalition government. Now he sees his time for a Fascist majority government come...
 
-- @italy: May our <span style="color: #ff0000;">socialist</span> comrades do their best...
+- @italy: May our <span style="color: #DD462D;">socialist</span> <span style="color: #DD462D;">comrades</span> do their best...
 
 @italy
 on-arrival: {!
 
-Q.old_it_pci_seats = Q.it_pci_seats;
+if (Q.it_pci_seats > 0) Q.old_it_pci_seats = Q.it_pci_seats;
 Q.old_it_psi_seats = Q.it_psi_seats;
 Q.old_it_psu_seats = Q.it_psu_seats;
 Q.old_it_pri_seats = Q.it_pri_seats;
 Q.old_it_pdr_seats = Q.it_pdr_seats;
 Q.old_it_min_seats = Q.it_min_seats;
 Q.old_it_pp_seats = Q.it_pp_seats;
-Q.old_it_idc_seats = Q.it_idc_seats;
+Q.old_it_idc_seats = (Q.it_idc_seats + Q.it_pri_seats + Q.it_pldi_seats);
 Q.old_it_lassale_seats = Q.it_lassale_seats;
 Q.old_it_pl_seats = Q.it_pl_seats;
 Q.old_it_fidc_seats = Q.it_fidc_seats;
 
-Q.old_it_pci_vote = 0;
+if (Q.it_pci_seats > 0) Q.old_it_pci_vote = 0;
 Q.old_it_psi_vote = 24.7;
 Q.old_it_psu_vote = 0;
 Q.old_it_pri_vote = 1.9;
@@ -64,7 +64,8 @@ psu: 1.0,
         idc: 1.0,
   lassale: 1.0,
     pl: 1.0,
-      fdic: 1.0
+      fdic: 1.0,
+      pnf: 1.0
 };
 
 Q.it_pci_vote = 3.7;
@@ -89,9 +90,13 @@ if (Q.psi_boost) {
 italy_adjustment_factors.psi += (Q.psi_boost)*0.07;
 }
 
+if (Q.strong_communism_italy) {
+italy_adjustment_factors.psi += 0.04;
+}
+
 Q.it_pci_vote = Q.it_pci_vote * italy_adjustment_factors.pci;
 Q.it_psi_vote = Q.it_psi_vote * italy_adjustment_factors.psi;
-Q.it_psu_vote = Q.it_psu_vote * italy_adjustment_factorspsu.;
+Q.it_psu_vote = Q.it_psu_vote * italy_adjustment_factors.psu.;
 Q.it_pri_vote = Q.it_pri_vote * italy_adjustment_factors.pri;
 Q.it_min_vote = Q.it_min_vote * italy_adjustment_factors.min;
 Q.it_pp_vote = Q.it_pp_vote * italy_adjustment_factors.pp;
@@ -129,17 +134,292 @@ Q.it_pl_vote = (Q.it_pl_vote != undefined ? parseFloat(Q.it_pl_vote.toFixed(1)) 
 Q.it_fidc_vote = (Q.it_fidc_vote != undefined ? parseFloat(Q.it_fidc_vote.toFixed(1)) : 0);
 Q.it_pnf_vote = (Q.it_pnf_vote != undefined ? parseFloat(Q.it_pnf_vote.toFixed(1)) : 0);
 
-Q.it_fidc_seats = 66.7;
 
-// add that seats are proportional to votes but because of that dumb Mussolini law they'll have to be readjusted later
-// also they weren't actually proportional... I'll basically do the France thing with that one big 67 thing
+Q.it_fidc_seats = 66.4;
+
+Q.it_pci_seats = (Q.it_pci_vote += 0.3);
+Q.it_psi_seats = (Q.it_psi_vote += 0.3);
+Q.it_psu_seats = (Q.it_psu_vote -= 0.2);
+Q.it_pri_seats = (Q.it_pri_vote += 0.3);
+Q.it_min_seats = (Q.it_min_vote -= 0.3);
+Q.it_pp_seats = (Q.it_pp_vote -= 0.1);
+Q.it_idc_seats = (Q.it_idc_vote += 0.5);
+Q.it_lassale_seats = (Q.it_lassale_vote += 0.5);
+Q.it_pl_seats = (Q.it_pl_vote -= 0.4);
+Q.it_pnf_seats = (Q.it_pnf_vote -= 0.8);
+
+Q.total_not_mussolini_r = 0;
+
+if (Q.it_pci_seats) Q.total_not_mussolini_r += Q.it_pci_seats;
+if (Q.it_psi_seats) Q.total_not_mussolini_r += Q.it_psi_seats;    
+if (Q.it_psu_seats) Q.total_not_mussolini_r += Q.it_psu_seats;
+if (Q.it_pri_seats) Q.total_not_mussolini_r += Q.it_pri_seats;
+if (Q.it_min_seats) Q.total_not_mussolini_r += Q.it_min_seats;
+if (Q.it_pp_seats) Q.total_not_mussolini_r += Q.it_pp_seats;
+if (Q.it_idc_seats) Q.total_not_mussolini_r += Q.it_idc_seats;
+if (Q.it_lassale_seats) Q.total_not_mussolini_r += Q.it_lassale_seats;
+if (Q.it_pnf_seats) Q.total_not_mussolini_r += Q.it_pnf_seats;
+
+if (Q.total_not_mussolini_r > 0) {
+Q.it_pci_seats = (Q.it_pci_seats / Q.total_not_mussolini_r) * 33.6;
+Q.it_psi_seats = (Q.it_psi_seats / Q.total_not_mussolini_r) * 33.6;
+Q.it_psu_seats = (Q.it_psu_seats / Q.total_not_mussolini_r) * 33.6;
+Q.it_pri_seats = (Q.it_pri_seats / Q.total_not_mussolini_r) * 33.6;
+Q.it_min_seats = (Q.it_min_seats / Q.total_not_mussolini_r) * 33.6;
+Q.it_pp_seats = (Q.it_pp_seats / Q.total_not_mussolini_r) * 33.6;
+Q.it_idc_seats = (Q.it_idc_seats / Q.total_not_mussolini_r) * 33.6;
+Q.it_lassale_seats = (Q.it_lassale_seats / Q.total_not_mussolini_r) * 33.6;
+Q.it_pl_seats = (Q.it_pl_seats / Q.total_not_mussolini_r) * 33.6;
+Q.it_pnf_seats = (Q.it_pnf_seats / Q.total_not_mussolini_r) * 33.6;
+}
+
+Q.it_pci_seats = (Q.it_pci_seats != undefined ? parseFloat(Q.it_pci_seats.toFixed(1)) : 0);
+Q.it_psi_seats = (Q.it_psi_seats != undefined ? parseFloat(Q.it_psi_seats.toFixed(1)) : 0);
+Q.it_psu_seats = (Q.it_psu_seats != undefined ? parseFloat(Q.it_psu_seats.toFixed(1)) : 0);
+Q.it_pri_seats = (Q.it_pri_seats != undefined ? parseFloat(Q.it_pri_seats.toFixed(1)) : 0);
+Q.it_min_seats = (Q.it_min_seats != undefined ? parseFloat(Q.it_min_seats.toFixed(1)) : 0);
+Q.it_pp_seats = (Q.it_pp_seats != undefined ? parseFloat(Q.it_pp_seats.toFixed(1)) : 0);
+Q.it_idc_seats = (Q.it_idc_seats != undefined ? parseFloat(Q.it_idc_seats.toFixed(1)) : 0);
+Q.it_lassale_seats = (Q.it_lassale_seats != undefined ? parseFloat(Q.it_lassale_seats.toFixed(1)) : 0);
+Q.it_pl_seats = (Q.it_pl_seats != undefined ? parseFloat(Q.it_pl_seats.toFixed(1)) : 0);
+Q.it_pnf_seats = (Q.it_pnf_seats != undefined ? parseFloat(Q.it_pnf_seats.toFixed(1)) : 0);
+Q.it_fidc_seats = (Q.it_fidc_seats != undefined ? parseFloat(Q.it_fidc_seats.toFixed(1)) : 0);
 
 
+Q.united_italian_socialist_coalition = parseFloat((Q.it_pci_seats + Q.it_psi_seats + Q.it_psu_seats).toFixed(1));
+
+Q.italian_parties = ['pci', 'psi', 'psu', 'pri', 'min', 'pp', 'idc', 'lassale', 'pl', 'pnf', 'fidc'];
+
+if (Q.strong_communism_italy == 1) {
+Q.it_psi_seats += Q.it_pci_seats; 
+Q.it_pci_seats = 0;
+}
+
+for (var party of Q.italian_parties) {
+    Q['change_it_' + party + '_seats'] =
+        Q['it_' + party + '_seats'] - Q['old_it_' + party + '_seats'];
+    var seatChange = Q['change_it_' + party + '_seats'];
+    var sign = seatChange > 0
+        ? '<img src="img/arrowup.png"> '
+        : seatChange < 0
+            ? '<img src="img/arrowdown.png"> '
+            : '<img src="img/steady.png"> ';
+
+    Q['change_it_' + party + '_seats'] = Math.abs(seatChange);
+    Q['str_change_it_' + party + '_seats'] =
+        sign + parseFloat(Q['change_it_' + party + '_seats']).toFixed(1);
+    Q['change_it_' + party + '_vote'] =
+        Q['it_' + party + '_vote'] - Q['old_it_' + party + '_vote'];
+    if (Q['old_it_' + party + '_vote'] === undefined) {
+        Q['change_it_' + party + '_vote'] = Q['it_' + party + '_vote'];
+    }
+    var voteChange = Q['change_it_' + party + '_vote'];
+
+    var sign2 = voteChange > 0
+        ? '<img src="img/arrowup.png"> '
+        : voteChange < 0
+            ? '<img src="img/arrowdown.png"> '
+            : '<img src="img/steady.png"> ';
+    Q['str_votes_change_it_' + party + '_vote'] =
+        sign2 + Math.abs(voteChange).toFixed(1);
+}
 
 
-    
+//why not
+Q.it_pci_vote = (Q.it_pci_vote != undefined ? parseFloat(Q.it_pci_vote.toFixed(1)) : 0);
+Q.it_psi_vote = (Q.it_psi_vote != undefined ? parseFloat(Q.it_psi_vote.toFixed(1)) : 0);
+Q.it_psu_vote = (Q.it_psu_vote != undefined ? parseFloat(Q.it_psu_vote.toFixed(1)) : 0);
+Q.it_pri_vote = (Q.it_pri_vote != undefined ? parseFloat(Q.it_pri_vote.toFixed(1)) : 0);
+Q.it_min_vote = (Q.it_min_vote != undefined ? parseFloat(Q.it_min_vote.toFixed(1)) : 0);
+Q.it_pp_vote = (Q.it_pp_vote != undefined ? parseFloat(Q.it_pp_vote.toFixed(1)) : 0);
+Q.it_idc_vote = (Q.it_idc_vote != undefined ? parseFloat(Q.it_idc_vote.toFixed(1)) : 0);
+Q.it_lassale_vote = (Q.it_lassale_vote != undefined ? parseFloat(Q.it_lassale_vote.toFixed(1)) : 0);
+Q.it_pl_vote = (Q.it_pl_vote != undefined ? parseFloat(Q.it_pl_vote.toFixed(1)) : 0);             
+Q.it_fidc_vote = (Q.it_fidc_vote != undefined ? parseFloat(Q.it_fidc_vote.toFixed(1)) : 0);
+Q.it_pnf_vote = (Q.it_pnf_vote != undefined ? parseFloat(Q.it_pnf_vote.toFixed(1)) : 0);
 
+Q.it_pci_seats = (Q.it_pci_seats != undefined ? parseFloat(Q.it_pci_seats.toFixed(1)) : 0);
+Q.it_psi_seats = (Q.it_psi_seats != undefined ? parseFloat(Q.it_psi_seats.toFixed(1)) : 0);
+Q.it_psu_seats = (Q.it_psu_seats != undefined ? parseFloat(Q.it_psu_seats.toFixed(1)) : 0);
+Q.it_pri_seats = (Q.it_pri_seats != undefined ? parseFloat(Q.it_pri_seats.toFixed(1)) : 0);
+Q.it_min_seats = (Q.it_min_seats != undefined ? parseFloat(Q.it_min_seats.toFixed(1)) : 0);
+Q.it_pp_seats = (Q.it_pp_seats != undefined ? parseFloat(Q.it_pp_seats.toFixed(1)) : 0);
+Q.it_idc_seats = (Q.it_idc_seats != undefined ? parseFloat(Q.it_idc_seats.toFixed(1)) : 0);
+Q.it_lassale_seats = (Q.it_lassale_seats != undefined ? parseFloat(Q.it_lassale_seats.toFixed(1)) : 0);
+Q.it_pl_seats = (Q.it_pl_seats != undefined ? parseFloat(Q.it_pl_seats.toFixed(1)) : 0);
+Q.it_pnf_seats = (Q.it_pnf_seats != undefined ? parseFloat(Q.it_pnf_seats.toFixed(1)) : 0);
+Q.it_fidc_seats = (Q.it_fidc_seats != undefined ? parseFloat(Q.it_fidc_seats.toFixed(1)) : 0);
 
+Q.mussolini_seats = (Q.it_pnf_seats + Q.it_fidc_seats);
 
+!}
+on-display: {!
+data = [{
+ "id": "pcf",
+    "legend": "PCI",
+    "name": "PCI",
+    "seats": Math.round(Q.it_pci_seats * 5.35),
+}];
 
+data = data.concat([{
+    "id": "psi",
+    "legend": "PSI",
+    "name": "PSI",
+    "seats": Math.round(Q.it_psi_seats * 5.35),
+}]);
+
+if (Q.it_psu_seats) {
+    data.push({
+        "id": "psu",
+        "legend": "PSU",
+        "name": "PSU",
+        "seats": Math.round(Q.it_psu_seats * 5.35),
+    });
+}
+
+if (Q.it_pri_seats) {
+    data.push({
+        "id": "pri",
+        "legend": "PRI",
+        "name": "PRI",
+        "seats": Math.round(Q.it_pri_seats * 5.35),
+    });
+}
              
+if (Q.it_min_seats) {
+    data.push({
+        "id": "itmin",
+        "legend": "Minorities",
+        "name": "Minorities",
+        "seats": Math.round(Q.it_min_seats * 5.35),
+    });
+}
+
+if (Q.it_pp_seats) {
+    data.push({
+        "id": "pp",
+        "legend": "PP",
+        "name": "PP",
+        "seats": Math.round(Q.it_pp_seats * 5.35),
+    });
+}
+
+if (Q.it_idc_seats) {
+    data.push({
+        "id": "italian_other",
+        "legend": "IDC",
+        "name": "Opposition",
+        "seats": Math.round(Q.it_idc_seats * 5.35),
+    });
+}
+
+if (Q.it_lassale_seats) {
+    data.push({
+        "id": "lassale_respect",
+        "legend": "SD",
+        "name": "DS",
+        "seats": Math.round(Q.it_lassale_seats * 5.35),
+    });
+}
+
+if (Q.it_pl_seats) {
+    data.push({
+        "id": "pl",
+        "legend": "PL",
+        "name": "Liberals",
+        "seats": Math.round(Q.it_pl_seats * 5.35),
+    });
+}
+  
+if (Q.mussolini_seats) {
+    data.push({
+        "id": "pnf",
+        "legend": "LN",
+        "name": "LN",
+        "seats": Math.round(Q.mussolini_seats * 5.35),
+    });
+}
+
+if (window && d3) {
+    var width = 500;
+    var height = 500;
+    var screenWidth = document.getElementById('content').offsetWidth;
+    if (screenWidth < width - 50) {
+        width = screenWidth - 50;
+        height = width;
+        document.getElementById("italy_chamber").style.height = screenWidth/2 + "px";
+    }
+    var parliament = d3.parliament();
+    parliament.width(width).height(height).innerRadiusCoef(0.4);
+    parliament.enter.fromCenter(true).smallToBig(true);
+    parliament.exit.toCenter(false).bigToSmall(true);
+    d3.select("#italy_chaber").datum(data).call(parliament);
+}
+!}
+go-to: there_is_only_one_coalition
+
+**Italian results:**
+
+{!<svg id="italy_chamber" style="width: 500px; height: 250px;"> </svg>!}
+
+{!<table>!} 
+{!<tr><td>Party</td><td>Vote share</td><td>% Change</td><td>Assembly Seats</td><td>% Change</td></tr>!}
+[? if not strong_communism_italy: {!<tr><td><div class="box" style='background-color:#A30000'></div> !}<span class="tooltip-text" title="Communist Party of Italy">PCd'I</span>: {!</td><td>!} [+ it_pci_vote +]% {!</td><td>!} [+ str_votes_change_it_pci_vote +] {!</td><td>!} [+ it_pci_seats +]% {!</td><td>!} [+ str_change_it_pci_seats +] {!</td></tr>!} ?]
+
+{!<tr><td><div class="box" style='background-color:#E02051'> </div> !} <span class="tooltip-text" title="Italian Socialist Party">PSI</span> {!</td><td>!} **[+ it_psi_vote +]%** {!</td><td>!} **[+ str_votes_change_it_psi_vote +]** {!</td><td>!} **[+ it_psi_seats +]%** {!</td><td>!} **[+ str_change_it_psi_seats +]** {!</td></tr>!}
+
+{!<tr><td><div class="box" style='background-color:#DD462D'> </div> !} <span class="tooltip-text" title="Unitary Socialist Party">PSU</span> {!</td><td>!} **[+ it_psu_vote +]%** {!</td><td>!} **[+ str_votes_change_it_psu_vote +]** {!</td><td>!} **[+ it_psu_seats +]%** {!</td><td>!} **[+ str_change_it_psu_seats +]** {!</td></tr>!}
+
+{!<tr><td><div class="box" style='background-color:#18B20F'> </div> !} <span class="tooltip-text" title="Italian Republican Party">PRI</span> {!</td><td>!} **[+ it_pri_vote +]%** {!</td><td>!} **[+ str_votes_change_it_pri_vote +]** {!</td><td>!} **[+ it_pri_seats +]%** {!</td><td>!} **[+ str_change_it_pri_seats +]** {!</td></tr>!}
+
+{!<tr><td><div class="box" style='background-color:#B4351D'> </div> !} <span class="tooltip-text" title="List of Germans and Slavs - Sardinian Action Party">Minorities</span> {!</td><td>!} **[+ it_min_vote +]%** {!</td><td>!} **[+ str_votes_change_it_min_vote +]** {!</td><td>!} **[+ it_min_seats +]%** {!</td><td>!} **[+ str_change_it_min_seats +]** {!</td></tr>!}
+
+{!<tr><td><div class="box" style='background-color:#72E7E2'> </div> !} <span class="tooltip-text" title="Italian Peoples' Party">PP</span> {!</td><td>!} **[+ it_pp_vote +]%** {!</td><td>!} **[+ str_votes_change_it_pp_vote +]** {!</td><td>!} **[+ it_pp_seats +]%** {!</td><td>!} **[+ str_change_it_pp_seats +]** {!</td></tr>!}
+
+{!<tr><td><div class="box" style='background-color:#837BA5'> </div> !} <span class="tooltip-text" title="Constitutional Opposition Lists - Peasant's Party - National Fasces">Others</span> {!</td><td>!} **[+ it_idc_vote +]%** {!</td><td>!} **[+ str_votes_change_it_idc_vote +]** {!</td><td>!} **[+ it_idc_seats +]%** {!</td><td>!} **[+ str_change_it_idc_seats +]** {!</td></tr>!}
+
+{!<tr><td><div class="box" style='background-color:#4A50D8'> </div> !} <span class="tooltip-text" title="Social Democracy">DS</span> {!</td><td>!} **[+ it_lassale_vote +]%** {!</td><td>!} **[+ str_votes_change_it_lassale_vote +]** {!</td><td>!} **[+ it_lassale_seats +]%** {!</td><td>!} **[+ str_change_it_lassale_seats +]** {!</td></tr>!}
+
+{!<tr><td><div class="box" style='background-color:#28A3DD'> </div> !} <span class="tooltip-text" title="Liberal Party and others">Liberals</span> {!</td><td>!} **[+ it_pl_vote +]%** {!</td><td>!} **[+ str_votes_change_it_pl_vote +]** {!</td><td>!} **[+ it_pl_seats +]%** {!</td><td>!} **[+ str_change_it_pl_seats +]** {!</td></tr>!}
+
+{!<tr><td><div class="box" style='background-color:#212121'> </div> !} <span class="tooltip-text" title="National List">LN</span> {!</td><td>!} **[+ it_pnf_vote +]%** {!</td><td>!} **[+ str_votes_change_it_pnf_vote +]** {!</td><td>!} **[+ it_pnf_seats +]%** {!</td><td>!} **[+ str_change_it_pnf_seats +]** {!</td></tr>!}
+
+{!<tr><td><div class="box" style='background-color:#212121'> </div> !} <span class="tooltip-text" title="National List">LN</span> {!</td><td>!} **[+ it_fdci_vote +]%** {!</td><td>!} **[+ str_votes_change_it_fdci_vote +]** {!</td><td>!} **[+ it_fdci_seats +]%** {!</td><td>!} **[+ str_change_it_fdci_seats +]** {!</td></tr>!}
+
+{!</table>!}
+<hr id="read-marker">
+
+Mussolini Coalition (<span style="color: #212121;" class="tooltip-text" title="National Listy">**LN**</span>): [+ mussolini_seats +]%
+
+United Socialist Coalition ([? if not strong_communism_italy: <span style="color: #A30000;" class="tooltip-text" title="Communist Party of Italy">**PCd'I**</span> + ?]<span style="color: #DD462D;" class="tooltip-text" title="Italian Socialist Party">**PSI**</span> + <span style="color: #DD462D;" class="tooltip-text" title="Unitary Socialist Party">**PSU**</span>): [+ united_italian_socialist_coalition +]%
+
+All of the Opposition: [+ (100 - mussolini_seats) +]%
+
+@there_is_only_one_coalition
+
+<hr id="read-marker">
+Due to the Acerbo Law, which grants the largest party (above 25%) a two-thirs-majority of all seats, Mussolini has secured a compfortable majority.
+
+[? if united_italian_socialist_coalition >= 23: The fact that our socialist allies have lost so many seats to this law alone is used to agitate against the government - other opposition parties like the <span style="color: #72E7E2;" class="tooltip-text" title="Italian Peoples's Party">**PP**</span> join the criticism in a braoder sense. ?]
+
+- @mussolini_win_historical
+
+
+
+@mussolini_win_historical
+title: Mussolini sits more firmly in power now.
+subtitle: <span style="color: #212121;">**LN**</span> ([+ mussolini_seats +]%)
+set-bg: img/map_2.jpg
+
+Has Italy finally fallen?
+
+
+
+
+
+
+
+
+
+
+
