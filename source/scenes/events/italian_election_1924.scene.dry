@@ -1,5 +1,5 @@
 title: 1924 Italian Legislative Elections
-view-if: year == 1924 and month == 4
+view-if: year == 1924 and month == 4 and we_may_wait == "a bit more"
 new-page: true
 tags: event
 priority: 2
@@ -139,16 +139,16 @@ Q.it_pnf_vote = (Q.it_pnf_vote != undefined ? parseFloat(Q.it_pnf_vote.toFixed(1
 
 Q.it_fidc_seats = 66.4;
 
-Q.it_pci_seats = (Q.it_pci_vote += 0.3);
-Q.it_psi_seats = (Q.it_psi_vote += 0.3);
-Q.it_psu_seats = (Q.it_psu_vote -= 0.2);
-Q.it_pri_seats = (Q.it_pri_vote += 0.3);
-Q.it_min_seats = (Q.it_min_vote -= 0.3);
-Q.it_pp_seats = (Q.it_pp_vote -= 0.1);
-Q.it_idc_seats = (Q.it_idc_vote += 0.5);
-Q.it_lassale_seats = (Q.it_lassale_vote += 0.5);
-Q.it_pl_seats = (Q.it_pl_vote -= 0.4);
-Q.it_pnf_seats = (Q.it_pnf_vote -= 0.8);
+Q.it_pci_seats = (Q.it_pci_vote + 0.3);
+Q.it_psi_seats = (Q.it_psi_vote + 0.3);
+Q.it_psu_seats = (Q.it_psu_vote - 0.2);
+Q.it_pri_seats = (Q.it_pri_vote + 0.3);
+Q.it_min_seats = (Q.it_min_vote - 0.3);
+Q.it_pp_seats = (Q.it_pp_vote - 0.1);
+Q.it_idc_seats = (Q.it_idc_vote + 0.5);
+Q.it_lassale_seats = (Q.it_lassale_vote + 0.5);
+Q.it_pl_seats = (Q.it_pl_vote - 0.4);
+Q.it_pnf_seats = (Q.it_pnf_vote - 0.8);
 
 Q.total_not_mussolini_r = 0;
 
@@ -253,6 +253,8 @@ Q.it_pnf_seats = (Q.it_pnf_seats != undefined ? parseFloat(Q.it_pnf_seats.toFixe
 Q.it_fidc_seats = (Q.it_fidc_seats != undefined ? parseFloat(Q.it_fidc_seats.toFixed(1)) : 0);
 
 Q.mussolini_seats = (Q.it_pnf_seats + Q.it_fidc_seats);
+
+Q.mussolini_seats = (Q.mussolini_seats != undefined ? parseFloat(Q.mussolini_seats.toFixed(1)) : 0);
 
 !}
 on-display: {!
@@ -386,7 +388,7 @@ go-to: there_is_only_one_coalition
 
 {!<tr><td><div class="box" style='background-color:#212121'> </div> !} <span class="tooltip-text" title="National List">LN</span> {!</td><td>!} **[+ it_pnf_vote +]%** {!</td><td>!} **[+ str_votes_change_it_pnf_vote +]** {!</td><td>!} **[+ it_pnf_seats +]%** {!</td><td>!} **[+ str_change_it_pnf_seats +]** {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#212121'> </div> !} <span class="tooltip-text" title="National List">LN</span> {!</td><td>!} **[+ it_fdci_vote +]%** {!</td><td>!} **[+ str_votes_change_it_fdci_vote +]** {!</td><td>!} **[+ it_fdci_seats +]%** {!</td><td>!} **[+ str_change_it_fdci_seats +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#212121'> </div> !} <span class="tooltip-text" title="National List">LN</span> {!</td><td>!} **[+ it_fidc_vote +]%** {!</td><td>!} **[+ str_votes_change_it_fidc_vote +]** {!</td><td>!} **[+ it_fidc_seats +]%** {!</td><td>!} **[+ str_change_it_fidc_seats +]** {!</td></tr>!}
 
 {!</table>!}
 <hr id="read-marker">
