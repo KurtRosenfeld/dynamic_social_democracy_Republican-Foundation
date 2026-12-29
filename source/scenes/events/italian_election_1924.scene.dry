@@ -29,6 +29,10 @@ Since his march on Rome, Mussolini has been heading a nationalist coalition gove
 @italy
 on-arrival: {!
 
+Q.it_pldi_seats = 0;
+Q.it_pdr_seats = 0;
+Q.it_bn_seats = 0;
+
 if (Q.it_pci_seats > 0) Q.old_it_pci_seats = Q.it_pci_seats;
 Q.old_it_psi_seats = Q.it_psi_seats;
 Q.old_it_psu_seats = Q.it_psu_seats;
