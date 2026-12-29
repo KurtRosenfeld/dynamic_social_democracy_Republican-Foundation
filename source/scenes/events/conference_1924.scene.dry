@@ -259,7 +259,7 @@ title: What is on the agenda?
 - @free_advisor: We are done
 
 @1926_election
-view-if: kpd_relation >= 70 and berlin_point_ten == 0
+view-if: (kpd_relation >= 55 or uspd_relation >= 80) and berlin_point_ten == 0
 
 Do we want to run a real leftist and unite the working class?
 
