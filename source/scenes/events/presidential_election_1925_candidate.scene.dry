@@ -544,7 +544,7 @@ go-to: view_running_candidates
 
 [? if not ddp_prescan == "Simons": <span style="color: [+ ddp_colour +];">**[+ ddp_prescan +]**</span> ?]
 
-[? if ddp_prescan: - <span style="color: [+ ddp_colour +];">**DDP**</span> ?]
+[? if ddp_prescan and not ddp_prescan == "Simons": - <span style="color: [+ ddp_colour +];">**DDP**</span> ?]
 
 
 [? if bvp_prescan: <span style="color: [+ bvp_colour +];">**[+ bvp_prescan +]**</span> ?]
