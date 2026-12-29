@@ -588,47 +588,47 @@ go-to: rosenfeld_win if spd_prescan == "Kurt Rosenfeld"; braun_win if spd_presca
 
 
 @simons_win
-on-arrival: president = "Simons"; president_party = "I"; president_ideology = "moderate"
+on-arrival: president = "Simons"; president_party = "I"; president_ideology = "Moderate"
 
 Walter Simons has won the presidency. He wasn't supposed to be more than a placeholder in office until a different candidate was elected into office - but we have managed to keep him around. Let's just hope he will do a good job.
 
 @marx_win 
-on-arrival: president = "Marx"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
+on-arrival: president = "Marx"; president_party = "Z"; president_ideology = "Moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
 
 Wilhelm Marx has won the presidential election, highlighting his centrist non-partisan course as the only acceptable way over the extremes running against him. He won't be very different from Ebert in most regards.
 
 @hermes_win
-on-arrival: president = "Hermes"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
+on-arrival: president = "Hermes"; president_party = "Z"; president_ideology = "Moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
 
 Andreas Hermes has won the presidential election, highlighting his centrist non-partisan course as the only acceptable way over the extremes running against him. He won't be very different from Ebert in most regards.
 
 @stegerwald_win
-on-arrival: president = "Stegerwald"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3; workers_z += 3
+on-arrival: president = "Stegerwald"; president_party = "Z"; president_ideology = "Moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3; workers_z += 3
 
 Adam Stegerwald has won the presidency. He claims to reconcile Germany, after it's numerous divions along religious and class lines, into a united people that will make economic progress beyond it's current confines.
 
 @gessler_win 
-on-arrival: president = "Gessler"; president_party = "DDP"; president_ideology = "moderate"; rural_ddp += 1; old_middle_ddp += 4; new_middle_ddp += 3
+on-arrival: president = "Gessler"; president_party = "DDP"; president_ideology = "Moderate"; rural_ddp += 1; old_middle_ddp += 4; new_middle_ddp += 3
 
 Otto Gessler has won the presidential race. His military background may still make a bad impression abroad, despite the massive improvement in our western relations.
 
 @hellpach_win
-on-arrival: president = "Hellpach"; president_party = "DDP"; president_ideology = "moderate"; rural_ddp += 2; old_middle_ddp += 4; new_middle_ddp += 3
+on-arrival: president = "Hellpach"; president_party = "DDP"; president_ideology = "Moderate"; rural_ddp += 2; old_middle_ddp += 4; new_middle_ddp += 3
 
 The fact that Willy Hellpach managed to win is utilized by the DDP to show that they are infact still a political force to be considered, as opposed to the dying party they were made to be...
 
 @jarres_win
-on-arrival: president = "Jarres"; president_party = "DVP"; president_ideology = "right"; rural_dvp += 3; old_middle_dvp += 4; new_middle_dvp += 4
+on-arrival: president = "Jarres"; president_party = "DVP"; president_ideology = "Right"; rural_dvp += 3; old_middle_dvp += 4; new_middle_dvp += 4
 
 Oh boy...
 
 @heinze_win
-on-arrival: president = "Heinze"; president_party = "DVP"; president_ideology = "right"; rural_dvp += 3; old_middle_dvp += 4; new_middle_dvp += 4
+on-arrival: president = "Heinze"; president_party = "DVP"; president_ideology = "Right"; rural_dvp += 3; old_middle_dvp += 4; new_middle_dvp += 4
 
 Oh boy...
 
 @westrap_win
-on-arrival: president = "von Westrap"; president_party = "DNVP"; president_ideology = "right"; rural_dnvp += 4; old_middle_dnvp += 4; new_middle_dnvp += 4; catholic_dnvp += 1
+on-arrival: president = "von Westrap"; president_party = "DNVP"; president_ideology = "Right"; rural_dnvp += 4; old_middle_dnvp += 4; new_middle_dnvp += 4; catholic_dnvp += 1
 
 Oh buoooy...
 
@@ -638,62 +638,62 @@ on-arrival: president = "Hindenburg"; president_party = "I"; president_ideology 
 It seems as if the staunchly anti-republican Hindenburg just became head of the Republic...
   
 @simons_win_unity
-on-arrival: president = "Simons"; president_party = "I"; president_ideology = "moderate"
+on-arrival: president = "Simons"; president_party = "I"; president_ideology = "Moderate"
 
 Walter Simons highlights his moderate course proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
 
 @marx_win_unity
-on-arrival: president = "Marx"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
+on-arrival: president = "Marx"; president_party = "Z"; president_ideology = "Moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3
 
 Wilhelm Marx highlights his moderate course proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
 
 @stegerwald_win_unity
-on-arrival: president = "Stegerwald"; president_party = "Z"; president_ideology = "moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3; workers_z += 3
+on-arrival: president = "Stegerwald"; president_party = "Z"; president_ideology = "Moderate"; rural_z += 3; old_middle_z += 3; new_middle_z += 3; workers_z += 3
 
 Adam Stegerwald has won the presidency. He claims to reconcile Germany, after it's numerous divions along religious and class lines, into a united people that will make economic progress beyond it's current confines and root out divise elements like socialism.
 
 @luther_win_unity
-on-arrival: president = "Luther"; president_party = "I"; president_ideology = "moderate"
+on-arrival: president = "Luther"; president_party = "I"; president_ideology = "Moderate"
 
 Hans Luther highlights his moderate course proclaims that he will keep the Reich safe from socialist plundering. Is... that directed against us?
 
 @jarres_win_unity
-on-arrival: president = "Jarres"; president_party = "DVP"; president_ideology = "right"; rural_dvp += 3; old_middle_dvp += 3; new_middle_dvp += 3
+on-arrival: president = "Jarres"; president_party = "DVP"; president_ideology = "Right"; rural_dvp += 3; old_middle_dvp += 3; new_middle_dvp += 3
 
 Karl Jarres has won the presidency. He immediately declares war against the enemies of the nations who want to turn Germany into a second Russia and destroy all that superior culture with Bolshevik ideas. Are we dead?
 
 @heinze_win_unity
-on-arrival: president = "Heinze"; president_party = "DVP"; president_ideology = "right"; rural_dvp += 3; old_middle_dvp += 3; new_middle_dvp += 3
+on-arrival: president = "Heinze"; president_party = "DVP"; president_ideology = "Right"; rural_dvp += 3; old_middle_dvp += 3; new_middle_dvp += 3
 
 Rudolf Heinze has won the presidency. He immediately declares war against the enemies of the nations who want to turn Germany into a second Russia and destroy all that superior culture with Bolshevik ideas. Are we dead?
 
 @kardorff_win_unity
-on-arrival: president = "von Kardorff"; president_party = "DVP"; president_ideology = "right"; rural_dvp += 4; old_middle_dvp += 4; new_middle_dvp += 3
+on-arrival: president = "von Kardorff"; president_party = "DVP"; president_ideology = "Right"; rural_dvp += 4; old_middle_dvp += 4; new_middle_dvp += 3
 
 Siegfred von Kardorff has won the presidency. He immediately declares war against the enemies of the nations who want to turn Germany into a second Russia and destroy all that superior culture with Bolshevik ideas. Are we dead?
 
 @thaelmann_win
-on-arrival: president = "Thälmann"; president_party = "KPD"; president_ideology = "left"; workers_kpd += 4; unemployed_kpd += 3; rural_kpd += 1
+on-arrival: president = "Thälmann"; president_party = "KPD"; president_ideology = "Left"; workers_kpd += 4; unemployed_kpd += 3; rural_kpd += 1
 
 Dear player, I don't feel like coding this stuff, so please don't do Thälmann and just stick to Ledebour next time, ok?
 
 @ledebour_win
-on-arrival: president = "Ledebour"; president_party = ledebour_in; president_ideology = "left"; sb_influence *= 2 if ledebour_in == "SB"; workers_uspd += 4 if ledebour_in == "USPD"
+on-arrival: president = "Ledebour"; president_party = ledebour_in; president_ideology = "Left"; sb_influence *= 2 if ledebour_in == "SB"; workers_uspd += 4 if ledebour_in == "USPD"
 
 Ledebour proclaims, he will serve as the president of the working class; and all opressed people. This is a historic win - some even say: 1919 is avenged...
 
 @rosenfeld_win
-on-arrival: president = "Rosenfeld"; president_party = rosenfeld_in; president_ideology = "left"; sb_influence *= 2 if rosenfeld_in == "SB"; workers_uspd += 4 if rosenfeld_in == "USPD"; workers_spd += 4 if rosenfeld_in == "SPD"
+on-arrival: president = "Rosenfeld"; president_party = rosenfeld_in; president_ideology = "Left"; sb_influence *= 2 if rosenfeld_in == "SB"; workers_uspd += 4 if rosenfeld_in == "USPD"; workers_spd += 4 if rosenfeld_in == "SPD"
 
 Rosenfeld proclaims, he will serve as the president of the working class; and all opressed people. This is a historic win - some even say: 1919 is avenged...
 
 @braun_win
-on-arrival: president = "Braun"; president_party = braun_in; president_ideology = "left"; reformist_dissent -= 12; rural_spd += 3; new_middle_spd += 2
+on-arrival: president = "Braun"; president_party = braun_in; president_ideology = "Left"; reformist_dissent -= 12; rural_spd += 3; new_middle_spd += 2
 
 Our guy was won the race! This is a massive win for the SPD.
 
 @scheidemann_win
-on-arrival: president = "Scheidemann"; president_party = scheidemann_in; president_ideology = "left"; center_dissent -= 12; rural_spd += 1; new_middle_spd += 2; workers_spd += 2
+on-arrival: president = "Scheidemann"; president_party = scheidemann_in; president_ideology = "Left"; center_dissent -= 12; rural_spd += 1; new_middle_spd += 2; workers_spd += 2
 
 Our guy was won the race! This is a massive win for the SPD.
 
