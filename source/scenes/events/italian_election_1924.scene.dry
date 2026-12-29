@@ -374,7 +374,7 @@ go-to: there_is_only_one_coalition
 
 {!<table>!} 
 {!<tr><td>Party</td><td>Vote share</td><td>% Change</td><td>Assembly Seats</td><td>% Change</td></tr>!}
-[? if not strong_communism_italy: {!<tr><td><div class="box" style='background-color:#A30000'></div> !}<span class="tooltip-text" title="Communist Party of Italy">PCd'I</span>: {!</td><td>!} [+ it_pci_vote +]% {!</td><td>!} [+ str_votes_change_it_pci_vote +] {!</td><td>!} [+ it_pci_seats +]% {!</td><td>!} [+ str_change_it_pci_seats +] {!</td></tr>!} ?]
+[? if not strong_communism_italy: {!<tr><td><div class="box" style='background-color:#A30000'></div> !}<span class="tooltip-text" title="Communist Party of Italy">PCd'I</span>: {!</td><td>!} **[+ it_pci_vote +]%** {!</td><td>!} **[+ str_votes_change_it_pci_vote +]** {!</td><td>!} **[+ it_pci_seats +]%** {!</td><td>!} **[+ str_change_it_pci_seats +]** {!</td></tr>!} ?]
 
 {!<tr><td><div class="box" style='background-color:#E02051'> </div> !} <span class="tooltip-text" title="Italian Socialist Party">PSI</span> {!</td><td>!} **[+ it_psi_vote +]%** {!</td><td>!} **[+ str_votes_change_it_psi_vote +]** {!</td><td>!} **[+ it_psi_seats +]%** {!</td><td>!} **[+ str_change_it_psi_seats +]** {!</td></tr>!}
 
