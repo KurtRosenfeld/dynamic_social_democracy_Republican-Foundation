@@ -1,5 +1,5 @@
 title: 1924 Italian Legislative Elections
-view-if: year == 1924 and month == 4 and we_may_wait == "a bit more"
+view-if: year == 1924 and month == 4
 new-page: true
 tags: event
 priority: 2
@@ -24,7 +24,7 @@ The Kingdom of Italy is to hold new legislative elections now.
 
 Since his march on Rome, Mussolini has been heading a nationalist coalition government. Now he sees his time for a Fascist majority government come...
 
-- @italy: May our <span style="color: #DD462D;">socialist</span> <span style="color: #DD462D;">comrades</span> do their best...
+- @italy: May our <span style="color: #E02051;">socialist</span> <span style="color: #DD462D;">comrades</span> do their best...
 
 @italy
 on-arrival: {!
@@ -66,7 +66,7 @@ psu: 1.0,
         idc: 1.0,
   lassale: 1.0,
     pl: 1.0,
-      fdic: 1.0,
+      fidc: 1.0,
       pnf: 1.0
 };
 
