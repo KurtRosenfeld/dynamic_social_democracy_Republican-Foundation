@@ -52,7 +52,7 @@ if (Q.aspd_prs_support != "SPD") {
 
 [? if proletarian_prescan: - <span style="color: [+ spd_colour +];">**SPD**</span> ?]
 
-[? if kpd_unity_support == 1: - <span style="color: [+ kpd_colour +];">**KPD**</span> ?]
+[? if proletarian_prescan and kpd_unity_support == 1: - <span style="color: [+ kpd_colour +];">**KPD**</span> ?]
 
 [? if proletarian_prescan == "Ledebour" and ledebour_in == "USPD": - <span style="color: [+ uspd_colour +];">**USPD**</span> ?]
 
