@@ -511,7 +511,7 @@ go-to: view_running_candidates
 
 [? if kpd_unity_support == 1: - <span style="color: [+ kpd_colour +];">**KPD**</span> ?]
 
-[? if proletarian_prescan == "Ledebour" and ledebour_in == "USPD": - <span style="color: [+ uspd_colour +];">**USPD**</span> ?]
+[? if proletarian_prescan and proletarian_prescan == "Ledebour" and ledebour_in == "USPD": - <span style="color: [+ uspd_colour +];">**USPD**</span> ?]
 
 [? if proletarian_prescan == "Rosenfeld" and rosenfeld_in == "USPD": - <span style="color: [+ uspd_colour +];">**USPD**</span> ?]
 
