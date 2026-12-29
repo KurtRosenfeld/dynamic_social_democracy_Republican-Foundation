@@ -190,6 +190,8 @@ Q.it_fidc_seats = (Q.it_fidc_seats != undefined ? parseFloat(Q.it_fidc_seats.toF
 
 Q.united_italian_socialist_coalition = parseFloat((Q.it_pci_seats + Q.it_psi_seats + Q.it_psu_seats).toFixed(1));
 
+Q.republican_opposition_coalition =  parseFloat((Q.it_pp_seats + Q.it_pri_seats + Q.it_psu_seats + Q.it_min_seats + Q.it_idc_seats + Q.it_lassale_seats).toFixed(1));
+
 Q.italian_parties = ['pci', 'psi', 'psu', 'pri', 'min', 'pp', 'idc', 'lassale', 'pl', 'pnf', 'fidc'];
 
 if (Q.strong_communism_italy == 1) {
@@ -397,7 +399,7 @@ Mussolini Coalition (<span style="color: #212121;" class="tooltip-text" title="N
 
 United Socialist Coalition ([? if not strong_communism_italy: <span style="color: #A30000;" class="tooltip-text" title="Communist Party of Italy">**PCd'I**</span> + ?]<span style="color: #E02051;" class="tooltip-text" title="Italian Socialist Party">**PSI**</span> + <span style="color: #DD462D;" class="tooltip-text" title="Unitary Socialist Party">**PSU**</span>): [+ united_italian_socialist_coalition +]%
 
-All of the Opposition: [+ (100 - mussolini_seats) +]%
+Republican Opposition Coalition (<span style="color: #E02051;" class="tooltip-text" title="Italian People's Party">**PP**</span> + <span style="color: #DD462D;" class="tooltip-text" title="Unitary Socialist Party">**PSU**</span> + <span style="color: #18B20F;" class="tooltip-text" title="Italian Republican Party">**PRI**</span> + <span style="color: #B4351D;" class="tooltip-text" title="Minorities">**Minorities**</span> + <span style="color: #4A50D8;" class="tooltip-text" title="Social Democracy">**DS**</span> + <span style="color: #837BA5;" class="tooltip-text" title="other parties and dissidents">**Others**</span>): [+ republican_opposition_coalition +]%
 
 @there_is_only_one_coalition
 
