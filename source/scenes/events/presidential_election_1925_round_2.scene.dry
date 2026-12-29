@@ -578,7 +578,7 @@ go-to: jarres_win if reichsblock_prescan == "Karl Jarres"; heinze_win if reichsb
 go-to: marx_win if volksblock_prescan == "Wilhelm Marx"; stegerwald_win if volksblock_prescan == "Adam Stegerwald"; hermes_win if volksblock_prescan == "Andreas Hermes"; simons_win if volksblock_prescan == "Walter Simons"; gessler_win if volksblock_prescan == "Otto Gessler"; hellpach_win if volksblock_prescan == "Willy Hellpach" 
   
 @bourgeois_unity_win
-go-to: marx_win_unity if bourgeois_prescan == "Wilhelm Marx"; stegerwald_win_unity if bourgeois_prescan == "Adam Stegerwald"; luther_win_unity if bourgeois_prescan == "Hans Luther"; simons_unity_win if bourgeois_prescan == "Walter Simons"; jarres_win_unity if bourgeois_prescan == "Karl Jarres"; heinze_win_unity if bourgeois_prescan == "Rudolf Heinze"; kardorff_win_unity if bourgeois_prescan == "Siegfred von Kardorff"
+go-to: marx_win_unity if bourgeois_prescan == "Wilhelm Marx"; stegerwald_win_unity if bourgeois_prescan == "Adam Stegerwald"; luther_win_unity if bourgeois_prescan == "Hans Luther"; simons_win_unity if bourgeois_prescan == "Walter Simons"; jarres_win_unity if bourgeois_prescan == "Karl Jarres"; heinze_win_unity if bourgeois_prescan == "Rudolf Heinze"; kardorff_win_unity if bourgeois_prescan == "Siegfred von Kardorff"
 
 @proletarian_unity_win
 go-to: ledebour_win if proletarian_prescan == "Georg Ledebour"; rosenfeld_win if proletarian_prescan == "Kurt Rosenfeld"
