@@ -89,15 +89,15 @@ Q.it_pnf_vote = 4.9;
 
 
 if (Q.psu_boost) {
-italy_adjustment_factors.psu += (Q.psu_boost)*0.46;
+italy_adjustment_factors.psu += (Q.psu_boost)*0.74;
 }
 
 if (Q.psi_boost) {
-italy_adjustment_factors.psi += (Q.psi_boost)*0.5;
+italy_adjustment_factors.psi += (Q.psi_boost)*0.8;
 }
 
 if (Q.strong_communism_italy) {
-italy_adjustment_factors.psi += 0.44;
+italy_adjustment_factors.psi += 0.7;
 }
 
 Q.it_pci_vote = Q.it_pci_vote * italy_adjustment_factors.pci;
@@ -403,14 +403,14 @@ Mussolini Coalition (<span style="color: #212121;" class="tooltip-text" title="N
 
 United Socialist Coalition ([? if not strong_communism_italy: <span style="color: #A30000;" class="tooltip-text" title="Communist Party of Italy">**PCd'I**</span> + ?]<span style="color: #E02051;" class="tooltip-text" title="Italian Socialist Party">**PSI**</span> + <span style="color: #DD462D;" class="tooltip-text" title="Unitary Socialist Party">**PSU**</span>): [+ united_italian_socialist_coalition +]%
 
-Republican Opposition Coalition (<span style="color: #E02051;" class="tooltip-text" title="Italian People's Party">**PP**</span> + <span style="color: #DD462D;" class="tooltip-text" title="Unitary Socialist Party">**PSU**</span> + <span style="color: #18B20F;" class="tooltip-text" title="Italian Republican Party">**PRI**</span> + <span style="color: #B4351D;" class="tooltip-text" title="Minorities">**Minorities**</span> + <span style="color: #4A50D8;" class="tooltip-text" title="Social Democracy">**DS**</span> + <span style="color: #837BA5;" class="tooltip-text" title="other parties and dissidents">**Others**</span>): [+ republican_opposition_coalition +]%
+Republican Opposition Coalition (<span style="color: #72E7E2;" class="tooltip-text" title="Italian People's Party">**PP**</span> + <span style="color: #DD462D;" class="tooltip-text" title="Unitary Socialist Party">**PSU**</span> + <span style="color: #18B20F;" class="tooltip-text" title="Italian Republican Party">**PRI**</span> + <span style="color: #B4351D;" class="tooltip-text" title="Minorities">**Minorities**</span> + <span style="color: #4A50D8;" class="tooltip-text" title="Social Democracy">**DS**</span> + <span style="color: #837BA5;" class="tooltip-text" title="other parties and dissidents">**Others**</span>): [+ republican_opposition_coalition +]%
 
 @there_is_only_one_coalition
 
 <hr id="read-marker">
 Due to the Acerbo Law, which grants the largest party (above 25%) a two-thirs-majority of all seats, Mussolini has secured a compfortable majority.
 
-[? if united_italian_socialist_coalition >= 23: The fact that our socialist allies have lost so many seats to this law alone is used to agitate against the government - other opposition parties like the <span style="color: #72E7E2;" class="tooltip-text" title="Italian Peoples's Party">**PP**</span> join the criticism in a braoder sense. ?]
+[? if united_italian_socialist_coalition >= 17: The fact that our socialist allies have lost so many seats to this law alone is used to agitate against the government - other opposition parties like the <span style="color: #72E7E2;" class="tooltip-text" title="Italian Peoples's Party">**PP**</span> join the criticism in a braoder sense. ?]
 
 - @mussolini_win_historical
 
