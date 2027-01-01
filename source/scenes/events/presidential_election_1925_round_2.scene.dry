@@ -327,7 +327,7 @@ Q.center_prescan_votes += Q.ddp_votes;
 
 
 // NSDAP
-if (Q.nsdap_prescan && Q.nsdap_leader == "Strasser") {
+if (Q.nsdap_prescan && (!Q.reichsblock_prescan == "Paul von Hindenburg" || Q.nsdap_leader == "Strasser")) {
 
 Q.volkisch_prescan_votes += Q.nsdap_votes;
 
@@ -559,7 +559,7 @@ Results:
 
 [? if not ddp_prescan == "Walter Simons" and ddp_prescan: <span style="color: [+ ddp_colour +];">**[+ ddp_prescan +]**</span> [+ ddp_prescan_votes +]% ?]
 
-[? if nsdap_prescan and nsdap_leaader == "Strasser": [? if nsdap_prescan == "Gregor Strasser": <span style="color: [+ nsdap_colour +];">**[+ nsdap_prescan +]**</span> ?][? if nsdap_prescan == "Erich Ludendorff": <span style="color: #3D3D3D;">**[+ nsdap_prescan +]**</span> ?] [+ volkisch_prescan_votes +]% ?]
+[? if volkisch_prescan_votes > 0: [? if nsdap_prescan == "Otto Strasser": <span style="color: [+ nsdap_colour +];">**[+ nsdap_prescan +]**</span> ?][? if nsdap_prescan == "Erich Ludendorff": <span style="color: #3D3D3D;">**[+ nsdap_prescan +]**</span> ?] [+ volkisch_prescan_votes +]% ?]
 
 
 @z_win
@@ -690,12 +690,12 @@ Rosenfeld proclaims, he will serve as the president of the working class; and al
 @braun_win
 on-arrival: president = "Braun"; president_party = braun_in; president_ideology = "Left"; reformist_dissent -= 12; rural_spd += 3; new_middle_spd += 2
 
-Our guy was won the race! This is a massive win for the SPD.
+Our guy has won the race! This is a massive win for the SPD.
 
 @scheidemann_win
 on-arrival: president = "Scheidemann"; president_party = scheidemann_in; president_ideology = "Left"; center_dissent -= 12; rural_spd += 1; new_middle_spd += 2; workers_spd += 2
 
-Our guy was won the race! This is a massive win for the SPD.
+Our guy has won the race! This is a massive win for the SPD.
 
 
 
