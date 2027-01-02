@@ -1,5 +1,5 @@
 title: The second round
-view-if: year == 1925 and month == 4
+view-if: year == 1925 and month == 4 and no_winner_in_25 == 1
 max-visits: 1
 priority: 0
 new-page: true
