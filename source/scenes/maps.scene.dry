@@ -3373,7 +3373,8 @@ class="trigger-group" data-tooltip="egypt-tooltip"
   <div style="font-size: 0.8em; margin-top: 8px; color: #666;">
 <p>Reichstag:</p>
 <div class="parliament-chart" data-state="reichstag" style="width: 340px; height: 170px;"></div>
-<p>Reichsrat (TBA - WIP):</p>
+<p>Reichsrat (WIP):</p>
+<div class="parliament-chart" data-state="reichsrat" style="width: 340px; height: 170px;"></div>
     <p>Population: ~62.411.000</p>
     <p>Head of State: [+ president +] ([+ president_party +])</p>
     <p>Federal Republic</p>
