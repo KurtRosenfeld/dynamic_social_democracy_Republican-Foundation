@@ -16,7 +16,7 @@ Ebert asks us to join Stresemann's cabinet. This time we are asked to pass and e
 - @fuck_stressy: We won't elect this government.
   
 @join_stresemann
-on-arrival: early_enabling_act = 1; spd_in_government = 1; dvp_in_government = 1; z_in_government = 1; ddp_in_government = 1; national_gov = "Grand"; leverage = spd_votes; workers_spd -= 5; unemployed_spd -= 4; new_middle_spd -= 2; eight_hours = 4.3; kpd_relation -= 9; uspd_relation -= 5; sb_relation -= 5; ddp_relation += 2; dvp_relation += 3; z_relation += 1; economic_growth += 0.05; left_dissent += 5; labor_dissent = 5; center_dissent += 2; workers_dtsp += 2; new_middle_other += 2
+on-arrival: national_spd = 1; early_enabling_act = 1; spd_in_government = 1; dvp_in_government = 1; z_in_government = 1; ddp_in_government = 1; national_gov = "Grand"; leverage = spd_votes; workers_spd -= 5; unemployed_spd -= 4; new_middle_spd -= 2; eight_hours = 4.3; kpd_relation -= 9; uspd_relation -= 5; sb_relation -= 5; ddp_relation += 2; dvp_relation += 3; z_relation += 1; economic_growth += 0.05; left_dissent += 5; labor_dissent = 5; center_dissent += 2; workers_dtsp += 2; new_middle_other += 2
 subtitle: We'd have to accept a compromise on the eight hour question.
 choose-if: reformist_strength >= (left_strength) and early_dvp_cooperation >= 1 and dvp_relation >= 25
 unavailable-subtitle: [? if (reformist_strength < (left_strength) or early_dvp_cooperation < 1): Our party does not support this. ?][? if dvp_relation < 25: The DVP doesn't want us to join the coalition. ?]
@@ -301,11 +301,11 @@ Robert Schmidt of the <span style="color: [+ spd_colour +];">**SPD**</span> has 
 title: End negotiations
 
 @tolerate_stress
-on-arrival: early_enabling_act = 1; in_toleration = 1; kpd_relation -= 7; z_relation += 2; unemployed_spd -= 5; workers_spd -= 3; new_middle_spd -= 1; sb_relation -= 3
+on-arrival: early_enabling_act = 1; in_toleration = 1; kpd_relation -= 7; z_relation += 2; unemployed_spd -= 5; workers_spd -= 3; new_middle_spd -= 1; sb_relation -= 3; national_spd = 2; national_gov = "Bourgeois"
 
 @fuck_stressy
 subtitle: The DNVP would profit from that
-on-arrival: old_middle_dnvp += 3; catholic_nsdap += 2; new_middle_dvfp += 2; unemployed_spd += 1; workers_spd += 1; bourgeois_united_front += 4; chancellor = "vacant"
+on-arrival: old_middle_dnvp += 3; catholic_nsdap += 2; new_middle_dvfp += 2; unemployed_spd += 1; workers_spd += 1; bourgeois_united_front += 4; chancellor = "vacant"; national_spd = 0; national_gov = "Bourgeois"
 
 The DNVP won't support Stresemann either, so there needs to be another one to attempt government formation.
 
