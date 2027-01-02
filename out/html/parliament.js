@@ -2160,6 +2160,9 @@ anhalt: {
         ]
       }
     },
+
+    computedData: {},
+    
     
 buildData: function(stateId) {
   var Q = window.dendryUI.dendryEngine.state.qualities;
