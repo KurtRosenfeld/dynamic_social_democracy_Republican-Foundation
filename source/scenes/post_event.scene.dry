@@ -797,6 +797,364 @@ Q.aspd_unpl = Q.unemployed_aspd === maxUnemployed;
 Q.uspd_unpl = Q.unemployed_uspd === maxUnemployed;
 Q.nsdap_unpl = Q.unemployed_nsdap === maxUnemployed;
 
+
+// permanent Reichsrat, mostly aesthaetic
+Q.kpd_r_reichsrat = 0;
+Q.left_r_reichsrat = 0;
+Q.socdem_r_reichsrat = 0;
+Q.spd_r_reichsrat = 0;
+Q.popular_front_r_reichsrat = 0;
+Q.weimar_r_reichsrat = 0;
+Q.soc_lib_r_reichsrat = 0;
+Q.soc_christ_r_reichsrat = 0;
+Q.grand_r_reichsrat = 0;
+Q.bourgeois_r_reichsrat = 0;
+Q.bourgeois_right_r_reichsrat = 0;
+Q.nsdap_r_reichsrat = 0;
+Q.bvp_r_reichsrat = 0;
+Q.anti_bvp_r_reichsrat = 0;
+
+// Prussia (26 seats) - 13 from the central government, 13 from local ones (but a few had roughly always the same arrangement)
+if (Q.prussia_gov == "Left") Q.left_r_reichsrat = (Q.left_r_reichsrat + 16);
+if (Q.prussia_gov == "Social-Democratic") Q.socdem_r_reichsrat = (Q.socdem_r_reichsrat + 16);
+if (Q.prussia_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 16);
+if (Q.prussia_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 16);
+if (Q.prussia_gov == "Grand") Q.grand_r_reichsrat = (Q.grand_r_reichsrat + 16);
+if (Q.prussia_gov == "Popular-Front") Q.popular_front_r_reichsrat = (Q.popular_front_r_reichsrat + 16);
+if (Q.prussia_gov == "Social-Catholic") Q.soc_christ_r_reichsrat = (Q.soc_christ_r_reichsrat + 16);
+if (Q.prussia_gov == "Right") Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 16);
+if (Q.prussia_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 16);
+if (Q.prussia_gov == "Far-Right") Q.bourgeois_right_r_reichsrat = (Q.far_right_r_reichsrat + 16);
+
+
+// Berlin
+if (Q.kpd_relation >= 55) Q.left_r_reichsrat = (Q.left_r_reichsrat + 1);
+if (Q.kpd_relation < 55)  Q.grand_r_reichsrat = (Q.grand_r_reichsrat + 1);
+
+// East Prussia
+if (Q.dnvp_votes >= 14) Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 1);
+if (Q.dnvp_votes < 14 && Q.dnvp_votes >= 7)  Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
+if (Q.dnvp_votes < 7 && Q.spd_votes >= 60) Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
+
+// Deaply Catholic Provinces
+if (Q.prussia_gov == "Social-Catholic") Q.soc_christ_r_reichsrat = (Q.soc_christ_r_reichsrat + 3);
+if (!Q.prussia_gov == "Social-Catholic" && Q.z_relation < 55) Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 3);
+if (!Q.prussia_gov == "Social-Catholic" && Q.z_relation >= 55) Q.soc_christ_r_reichsrat = (Q.soc_christ_r_reichsrat + 3);
+
+// Prussian Saxony
+if (Q.spd_votes >= 37) Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
+if (Q.spd_votes < 37 && Q.spd_votes >= 29 && Q.kpd_relation >= 55) Q.left_r_reichsrat = (Q.left_r_reichsrat + 1);
+if (Q.spd_votes < 37 && Q.dvp_relation >= 40) Q.grand_r_reichsrat = (Q.grand_r_reichsrat + 1);
+if (Q.spd_votes < 37 && Q.dvp_relation < 40 && Q.kpd_relation < 55) Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 1);
+
+// others
+if (Q.nsdap_votes < 15) Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 4);
+if (Q.nsdap_votes >= 15 && Q.nsdap_votes < 30) Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 4);
+if (Q.nsdap_votes >= 30) Q.nsdap_r_reichsrat = (Q.nsdap_r_reichsrat + 4);
+
+// Bavaria (11 seats)
+if (Q.bavaria_gov == "Right") Q.bourgeois_right_r_reichsrat = (Q.bourgeois_right_r_reichsrat + 11);
+if (Q.bavaria_gov == "Bourgeois") Q.bourgeois_r_reichsrat = (Q.bourgeois_r_reichsrat + 11);
+if (Q.bavaria_gov == "BVP") Q.bvp_r_reichsrat = (Q.bvp_r_reichsrat + 11);
+if (Q.bavaria_gov == "Anti-BVP") Q.anti_bvp_r_reichsrat = (Q.anti_bvp_r_reichsrat + 11);
+if (Q.bavaria_gov == "Traffic") Q.anti_bvp_r_reichsrat = (Q.anti_bvp_r_reichsrat + 11);
+if (Q.bavaria_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 11);
+if (Q.bavaria_gov == "Left") Q.left_r_reichsrat = (Q.left_r_reichsrat + 11);
+if (Q.bavaria_gov == "Weimar") Q.weimar_r_reichsrat = (Q.weimar_r_reichsrat + 11);
+if (Q.bavaria_gov == "Grand") Q.grand_r_reichsrat = (Q.grand_r_reichsrat + 11);
+if (Q.bavaria_gov == "Social-Catholic") Q.soc_chirst_r_reichsrat = (Q.soc_christ_r_reichsrat + 11);
+
+// Saxony (7 seats)
+if (Q.saxony_gov == "Left") Q.left_r_reichsrat += 7;
+if (Q.saxony_gov == "Social-Democratic") Q.socdem_r_reichsrat += 7;
+if (Q.saxony_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 7);
+if (Q.saxony_gov == "Popular Front") Q.popfront_r_reichsrat += 7;
+if (Q.saxony_gov == "Progressive") Q.progressive_r_reichsrat += 7;
+if (Q.saxony_gov == "Weimar") Q.weimar_r_reichsrat += 7;
+if (Q.saxony_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 7;
+if (Q.saxony_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 7;
+if (Q.saxony_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 7;
+if (Q.saxony_gov == "Grand") Q.grand_r_reichsrat += 7;
+if (Q.saxony_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 7;
+if (Q.saxony_gov == "Right") Q.bourgeois_right_r_reichsrat += 7;
+if (Q.saxony_gov == "Far-Right") Q.far_right_r_reichsrat += 7;
+if (Q.saxony_gov == "NSDAP") Q.nsdap_r_reichsrat += 7;
+if (Q.saxony_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 7;
+if (Q.saxony_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 7;
+
+// Württemberg (4 seats)
+if (Q.wurttemberg_gov == "Left") Q.left_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "Social-Democratic") Q.socdem_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 4);
+if (Q.wurttemberg_gov == "Popular Front") Q.popfront_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "Progressive") Q.progressive_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "Weimar") Q.weimar_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "Grand") Q.grand_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "Right") Q.bourgeois_right_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "Far-Right") Q.far_right_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "NSDAP") Q.nsdap_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 4;
+if (Q.wurttemberg_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 4;
+
+// Baden (3 seats)
+if (Q.baden_gov == "Left") Q.left_r_reichsrat += 3;
+if (Q.baden_gov == "Social-Democratic") Q.socdem_r_reichsrat += 3;
+if (Q.baden_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 3);
+if (Q.baden_gov == "Popular Front") Q.popfront_r_reichsrat += 3;
+if (Q.baden_gov == "Progressive") Q.progressive_r_reichsrat += 3;
+if (Q.baden_gov == "Weimar") Q.weimar_r_reichsrat += 3;
+if (Q.baden_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 3;
+if (Q.baden_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 3;
+if (Q.baden_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 3;
+if (Q.baden_gov == "Grand") Q.grand_r_reichsrat += 3;
+if (Q.baden_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 3;
+if (Q.baden_gov == "Right") Q.bourgeois_right_r_reichsrat += 3;
+if (Q.baden_gov == "Far-Right") Q.far_right_r_reichsrat += 3;
+if (Q.baden_gov == "NSDAP") Q.nsdap_r_reichsrat += 3;
+if (Q.baden_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 3;
+if (Q.baden_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 3;
+
+// Thuringia (2 seats)
+if (Q.thuringia_gov == "Left") Q.left_r_reichsrat += 2;
+if (Q.thuringia_gov == "Social-Democratic") Q.socdem_r_reichsrat += 2;
+if (Q.thuringia_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 2);
+if (Q.thuringia_gov == "Popular Front") Q.popfront_r_reichsrat += 2;
+if (Q.thuringia_gov == "Progressive") Q.progressive_r_reichsrat += 2;
+if (Q.thuringia_gov == "Weimar") Q.weimar_r_reichsrat += 2;
+if (Q.thuringia_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 2;
+if (Q.thuringia_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 2;
+if (Q.thuringia_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 2;
+if (Q.thuringia_gov == "Grand") Q.grand_r_reichsrat += 2;
+if (Q.thuringia_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 2;
+if (Q.thuringia_gov == "Right") Q.bourgeois_right_r_reichsrat += 2;
+if (Q.thuringia_gov == "Far-Right") Q.far_right_r_reichsrat += 2;
+if (Q.thuringia_gov == "NSDAP") Q.nsdap_r_reichsrat += 2;
+if (Q.thuringia_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 2;
+if (Q.thuringia_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 2;
+
+// Hesse (2 seats)
+if (Q.hesse_gov == "Left") Q.left_r_reichsrat += 2;
+if (Q.hesse_gov == "Social-Democratic") Q.socdem_r_reichsrat += 2;
+if (Q.hesse_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 2);
+if (Q.hesse_gov == "Popular Front") Q.popfront_r_reichsrat += 2;
+if (Q.hesse_gov == "Progressive") Q.progressive_r_reichsrat += 2;
+if (Q.hesse_gov == "Weimar") Q.weimar_r_reichsrat += 2;
+if (Q.hesse_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 2;
+if (Q.hesse_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 2;
+if (Q.hesse_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 2;
+if (Q.hesse_gov == "Grand") Q.grand_r_reichsrat += 2;
+if (Q.hesse_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 2;
+if (Q.hesse_gov == "Right") Q.bourgeois_right_r_reichsrat += 2;
+if (Q.hesse_gov == "Far-Right") Q.far_right_r_reichsrat += 2;
+if (Q.hesse_gov == "NSDAP") Q.nsdap_r_reichsrat += 2;
+if (Q.hesse_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 2;
+if (Q.hesse_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 2;
+
+// Hamburg (2 seats)
+if (Q.hamburg_gov == "Left") Q.left_r_reichsrat += 2;
+if (Q.hamburg_gov == "Social-Democratic") Q.socdem_r_reichsrat += 2;
+if (Q.hamburg_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 2);
+if (Q.hamburg_gov == "Popular Front") Q.popfront_r_reichsrat += 2;
+if (Q.hamburg_gov == "Progressive") Q.progressive_r_reichsrat += 2;
+if (Q.hamburg_gov == "Weimar") Q.weimar_r_reichsrat += 2;
+if (Q.hamburg_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 2;
+if (Q.hamburg_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 2;
+if (Q.hamburg_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 2;
+if (Q.hamburg_gov == "Grand") Q.grand_r_reichsrat += 2;
+if (Q.hamburg_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 2;
+if (Q.hamburg_gov == "Right") Q.bourgeois_right_r_reichsrat += 2;
+if (Q.hamburg_gov == "Far-Right") Q.far_right_r_reichsrat += 2;
+if (Q.hamburg_gov == "NSDAP") Q.nsdap_r_reichsrat += 2;
+if (Q.hamburg_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 2;
+if (Q.hamburg_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 2;
+
+// Bremen (you name it)
+if (Q.bremen_gov == "Left") Q.left_r_reichsrat += 1;
+if (Q.bremen_gov == "Social-Democratic") Q.socdem_r_reichsrat += 1;
+if (Q.bremen_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
+if (Q.bremen_gov == "Popular Front") Q.popfront_r_reichsrat += 1;
+if (Q.bremen_gov == "Progressive") Q.progressive_r_reichsrat += 1;
+if (Q.bremen_gov == "Weimar") Q.weimar_r_reichsrat += 1;
+if (Q.bremen_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 1;
+if (Q.bremen_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 1;
+if (Q.bremen_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 1;
+if (Q.bremen_gov == "Grand") Q.grand_r_reichsrat += 1;
+if (Q.bremen_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 1;
+if (Q.bremen_gov == "Right") Q.bourgeois_right_r_reichsrat += 1;
+if (Q.bremen_gov == "Far-Right") Q.far_right_r_reichsrat += 1;
+if (Q.bremen_gov == "NSDAP") Q.nsdap_r_reichsrat += 1;
+if (Q.bremen_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 1;
+if (Q.bremen_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 1;
+
+// Anhalt
+if (Q.anhalt_gov == "Left") Q.left_r_reichsrat += 1;
+if (Q.anhalt_gov == "Social-Democratic") Q.socdem_r_reichsrat += 1;
+if (Q.anhalt_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
+if (Q.anhalt_gov == "Popular Front") Q.popfront_r_reichsrat += 1;
+if (Q.anhalt_gov == "Progressive") Q.progressive_r_reichsrat += 1;
+if (Q.anhalt_gov == "Weimar") Q.weimar_r_reichsrat += 1;
+if (Q.anhalt_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 1;
+if (Q.anhalt_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 1;
+if (Q.anhalt_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 1;
+if (Q.anhalt_gov == "Grand") Q.grand_r_reichsrat += 1;
+if (Q.anhalt_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 1;
+if (Q.anhalt_gov == "Right") Q.bourgeois_right_r_reichsrat += 1;
+if (Q.anhalt_gov == "Far-Right") Q.far_right_r_reichsrat += 1;
+if (Q.anhalt_gov == "NSDAP") Q.nsdap_r_reichsrat += 1;
+if (Q.anhalt_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 1;
+if (Q.anhalt_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 1;
+
+// Brunswick
+if (Q.brunswick_gov == "Left") Q.left_r_reichsrat += 1;
+if (Q.brunswick_gov == "Social-Democratic") Q.socdem_r_reichsrat += 1;
+if (Q.brunswick_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
+if (Q.brunswick_gov == "Popular Front") Q.popfront_r_reichsrat += 1;
+if (Q.brunswick_gov == "Progressive") Q.progressive_r_reichsrat += 1;
+if (Q.brunswick_gov == "Weimar") Q.weimar_r_reichsrat += 1;
+if (Q.brunswick_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 1;
+if (Q.brunswick_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 1;
+if (Q.brunswick_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 1;
+if (Q.brunswick_gov == "Grand") Q.grand_r_reichsrat += 1;
+if (Q.brunswick_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 1;
+if (Q.brunswick_gov == "Right") Q.bourgeois_right_r_reichsrat += 1;
+if (Q.brunswick_gov == "Far-Right") Q.far_right_r_reichsrat += 1;
+if (Q.brunswick_gov == "NSDAP") Q.nsdap_r_reichsrat += 1;
+if (Q.brunswick_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 1;
+if (Q.brunswick_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 1;
+
+// Lippe
+if (Q.lippe_gov == "Left") Q.left_r_reichsrat += 1;
+if (Q.lippe_gov == "Social-Democratic") Q.socdem_r_reichsrat += 1;
+if (Q.lippe_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
+if (Q.lippe_gov == "Popular Front") Q.popfront_r_reichsrat += 1;
+if (Q.lippe_gov == "Progressive") Q.progressive_r_reichsrat += 1;
+if (Q.lippe_gov == "Weimar") Q.weimar_r_reichsrat += 1;
+if (Q.lippe_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 1;
+if (Q.lippe_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 1;
+if (Q.lippe_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 1;
+if (Q.lippe_gov == "Grand") Q.grand_r_reichsrat += 1;
+if (Q.lippe_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 1;
+if (Q.lippe_gov == "Right") Q.bourgeois_right_r_reichsrat += 1;
+if (Q.lippe_gov == "Far-Right") Q.far_right_r_reichsrat += 1;
+if (Q.lippe_gov == "NSDAP") Q.nsdap_r_reichsrat += 1;
+if (Q.lippe_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 1;
+if (Q.lippe_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 1;
+
+// Lübeck
+if (Q.luebeck_gov == "Left") Q.left_r_reichsrat += 1;
+if (Q.luebeck_gov == "Social-Democratic") Q.socdem_r_reichsrat += 1;
+if (Q.luebeck_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
+if (Q.luebeck_gov == "Popular Front") Q.popfront_r_reichsrat += 1;
+if (Q.luebeck_gov == "Progressive") Q.progressive_r_reichsrat += 1;
+if (Q.luebeck_gov == "Weimar") Q.weimar_r_reichsrat += 1;
+if (Q.luebeck_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 1;
+if (Q.luebeck_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 1;
+if (Q.luebeck_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 1;
+if (Q.luebeck_gov == "Grand") Q.grand_r_reichsrat += 1;
+if (Q.luebeck_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 1;
+if (Q.luebeck_gov == "Right") Q.bourgeois_right_r_reichsrat += 1;
+if (Q.luebeck_gov == "Far-Right") Q.far_right_r_reichsrat += 1;
+if (Q.luebeck_gov == "NSDAP") Q.nsdap_r_reichsrat += 1;
+if (Q.luebeck_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 1;
+if (Q.luebeck_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 1;
+
+// Meck-Schwe
+if (Q.meck_schwe_gov == "Left") Q.left_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "Social-Democratic") Q.socdem_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
+if (Q.meck_schwe_gov == "Popular Front") Q.popfront_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "Progressive") Q.progressive_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "Weimar") Q.weimar_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "Grand") Q.grand_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "Right") Q.bourgeois_right_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "Far-Right") Q.far_right_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "NSDAP") Q.nsdap_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 1;
+if (Q.meck_schwe_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 1;
+
+// Meck-Stre
+if (Q.meck_stre_gov == "Left") Q.left_r_reichsrat += 1;
+if (Q.meck_stre_gov == "Social-Democratic") Q.socdem_r_reichsrat += 1;
+if (Q.meck_stre_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
+if (Q.meck_stre_gov == "Popular Front") Q.popfront_r_reichsrat += 1;
+if (Q.meck_stre_gov == "Progressive") Q.progressive_r_reichsrat += 1;
+if (Q.meck_stre_gov == "Weimar") Q.weimar_r_reichsrat += 1;
+if (Q.meck_stre_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 1;
+if (Q.meck_stre_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 1;
+if (Q.meck_stre_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 1;
+if (Q.meck_stre_gov == "Grand") Q.grand_r_reichsrat += 1;
+if (Q.meck_stre_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 1;
+if (Q.meck_stre_gov == "Right") Q.bourgeois_right_r_reichsrat += 1;
+if (Q.meck_stre_gov == "Far-Right") Q.far_right_r_reichsrat += 1;
+if (Q.meck_stre_gov == "NSDAP") Q.nsdap_r_reichsrat += 1;
+if (Q.meck_stre_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 1;
+if (Q.meck_stre_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 1;
+
+// Oldenburg
+if (Q.oldenburg_gov == "Left") Q.left_r_reichsrat += 1;
+if (Q.oldenburg_gov == "Social-Democratic") Q.socdem_r_reichsrat += 1;
+if (Q.oldenburg_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
+if (Q.oldenburg_gov == "Popular Front") Q.popfront_r_reichsrat += 1;
+if (Q.oldenburg_gov == "Progressive") Q.progressive_r_reichsrat += 1;
+if (Q.oldenburg_gov == "Weimar") Q.weimar_r_reichsrat += 1;
+if (Q.oldenburg_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 1;
+if (Q.oldenburg_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 1;
+if (Q.oldenburg_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 1;
+if (Q.oldenburg_gov == "Grand") Q.grand_r_reichsrat += 1;
+if (Q.oldenburg_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 1;
+if (Q.oldenburg_gov == "Right") Q.bourgeois_right_r_reichsrat += 1;
+if (Q.oldenburg_gov == "Far-Right") Q.far_right_r_reichsrat += 1;
+if (Q.oldenburg_gov == "NSDAP") Q.nsdap_r_reichsrat += 1;
+if (Q.oldenburg_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 1;
+if (Q.oldenburg_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 1;
+
+// Schaumburg-Lippe (just here for da memes)
+if (Q.schaum_lippe_gov == "Left") Q.left_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "Social-Democratic") Q.socdem_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
+if (Q.schaum_lippe_gov == "Popular Front") Q.popfront_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "Progressive") Q.progressive_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "Weimar") Q.weimar_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "Grand") Q.grand_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "Right") Q.bourgeois_right_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "Far-Right") Q.far_right_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "NSDAP") Q.nsdap_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 1;
+if (Q.schaum_lippe_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 1;
+
+// Waldeck (the nonsense goat)
+if (Q.waldeck_gov == "Left") Q.left_r_reichsrat += 1;
+if (Q.waldeck_gov == "Social-Democratic") Q.socdem_r_reichsrat += 1;
+if (Q.waldeck_gov == "SPD") Q.spd_r_reichsrat = (Q.spd_r_reichsrat + 1);
+if (Q.waldeck_gov == "Popular Front") Q.popfront_r_reichsrat += 1;
+if (Q.waldeck_gov == "Progressive") Q.progressive_r_reichsrat += 1;
+if (Q.waldeck_gov == "Weimar") Q.weimar_r_reichsrat += 1;
+if (Q.waldeck_gov == "Social-Liberal") Q.soc_lib_r_reichsrat += 1;
+if (Q.waldeck_gov == "Social-Catholic") Q.soc_christ_r_reichsrat += 1;
+if (Q.waldeck_gov == "Social-Agrarian") Q.soc_ag_r_reichsrat += 1;
+if (Q.waldeck_gov == "Grand") Q.grand_r_reichsrat += 1;
+if (Q.waldeck_gov == "Bourgeois") Q.bourgeois_r_reichsrat += 1;
+if (Q.waldeck_gov == "Right") Q.bourgeois_right_r_reichsrat += 1;
+if (Q.waldeck_gov == "Far-Right") Q.far_right_r_reichsrat += 1;
+if (Q.waldeck_gov == "NSDAP") Q.nsdap_r_reichsrat += 1;
+if (Q.waldeck_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 1;
+if (Q.waldeck_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 1;
+
+
+
+
 // re-calculate dissent.
 var total_strength = Q.left_strength + Q.center_strength + Q.labor_strength + Q.reformist_strength;
 if (Q.neorevisionism) {
