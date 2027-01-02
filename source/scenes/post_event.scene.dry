@@ -1152,7 +1152,11 @@ if (Q.waldeck_gov == "NSDAP") Q.nsdap_r_reichsrat += 1;
 if (Q.waldeck_gov == "Social-Monarchist") Q.soc_mon_r_reichsrat += 1;
 if (Q.waldeck_gov == "National Social-Liberal") Q.nat_lib_r_reichsrat += 1;
 
-
+// Calculate total Reichsrat seats (totally forgot this one)
+Q.total_reichsrat_seats = Q.kpd_r_reichsrat + Q.left_r_reichsrat + Q.socdem_r_reichsrat + 
+                          Q.spd_r_reichsrat + Q.popular_front_r_reichsrat + Q.weimar_r_reichsrat + Q.soc_lib_r_reichsrat + Q.soc_christ_r_reichsrat + Q.grand_r_reichsrat + 
+                          Q.bourgeois_r_reichsrat + Q.bourgeois_right_r_reichsrat + Q.nsdap_r_reichsrat + Q.bvp_r_reichsrat + Q.anti_bvp_r_reichsrat +
+                          Q.progressive_r_reichsrat + Q.soc_ag_r_reichsrat + Q.nat_lib_r_reichsrat + Q.soc_mon_r_reichsrat + Q.far_right_r_reichsrat;
 
 
 // re-calculate dissent.
