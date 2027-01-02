@@ -1723,6 +1723,114 @@ anhalt: {
       },
 
 
+          reichstag: {
+  totalSeatsKey: 'total_reichsrat_seats',
+             conditionalParties: [
+          {
+            id: 'kpd', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'kpd_r_reichsrat',
+            condition: function(Q) { return Q.kpd_r_reichsrat; }
+          },
+               {
+            id: 'pcf', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'left_r_reichsrat',
+            condition: function(Q) { return Q.left_r_reichsrat; }
+          },
+               {
+            id: 'socdem', legend: 'KPD', name: 'KPD', // legend and name don't matter anyways, lol
+            qualityKey: 'socdem_r_reichsrat',
+            condition: function(Q) { return Q.socdem_r_reichsrat; }
+          },
+{
+            {
+            id: 'spd', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'spd_r_reichsrat',
+            condition: function(Q) { return Q.spd_r_reichsrat; }
+          },
+             {
+            id: 'popfront', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'popular_front_r_reichsrat',
+            condition: function(Q) { return Q.popular_front_r_reichsrat; }
+          },
+               {
+            id: 'progressive', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'progressive_r_reichsrat',
+            condition: function(Q) { return Q.progressive_r_reichsrat; }
+          },
+               {
+            id: 'weimar', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'weimar_r_reichsrat',
+            condition: function(Q) { return Q.weimar_r_reichsrat; }
+          },
+               {
+            id: 'soclib', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'soc_lib_r_reichsrat',
+            condition: function(Q) { return Q.soc_lib_r_reichsrat; }
+          },
+               {
+            id: 'soccath', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'soc_christ_r_reichsrat',
+            condition: function(Q) { return Q.soc_christ_r_reichsrat; }
+          },
+               {
+            id: 'notbvp', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'anti_bvp_r_reichsrat',
+            condition: function(Q) { return Q.anti_bvp_r_reichsrat; }
+          },
+               {
+            id: 'social_agrarian', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'soc_ag_r_reichsrat',
+            condition: function(Q) { return Q.soc_ag_r_reichsrat; }
+          },
+               {
+            id: 'grand', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'grand_r_reichsrat',
+            condition: function(Q) { return Q.grand_r_reichsrat; }
+          },
+               {
+            id: 'national_social_liberal', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'nat_lib_r_reichsrat',
+            condition: function(Q) { return Q.nat_lib_r_reichsrat; }
+          },
+                   {
+            id: 'other', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'bourgeois_r_reichsrat',
+            condition: function(Q) { return Q.bourgeois_r_reichsrat; }
+          },
+                   {
+            id: 'bvp', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'bvp_r_reichsrat',
+            condition: function(Q) { return Q.bvp_r_reichsrat; }
+          },
+          {
+            id: 'social_monarchist', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'soc_mon_r_reichsrat',
+            condition: function(Q) { return Q.soc_mon_r_reichsrat; }
+          },
+                {
+            id: 'social_fascist', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'soc_fat_r_reichsrat',
+            condition: function(Q) { return Q.soc_fat_r_reichsrat; }
+          },
+                {
+            id: 'bourgeois_right', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'bourgeois_right_r_reichsrat',
+            condition: function(Q) { return Q.bourgeois_right_r_reichsrat; }
+          },
+                {
+            id: 'rl', legend: 'KPD', name: 'KPD', 
+            qualityKey: 'far_right_r_reichsrat',
+            condition: function(Q) { return Q.far_right_r_reichsrat; }
+          },
+          {
+            id: 'nsdap', legend: 'NSDAP', name: 'NSDAP', 
+            qualityKey: 'nsdap_r_reichsrat',
+            condition: function(Q) { return Q.nsdap_r_reichsrat; }
+          }
+        ]
+      },
+
+
    france_senat: {
   totalSeatsKey: 'french_senat_seats',
   conditionalParties: [
@@ -2054,8 +2162,6 @@ anhalt: {
       }
     },
     
-    computedData: {},
-    
 buildData: function(stateId) {
   var Q = window.dendryUI.dendryEngine.state.qualities;
   var config = this.configs[stateId];
@@ -2070,22 +2176,28 @@ buildData: function(stateId) {
 
   if (config.conditionalParties) {
     config.conditionalParties.forEach(function(party) {
-      if (party.condition(Q)) {
-        var rawValue = Q[party.qualityKey];
-        if (typeof rawValue !== 'number' || isNaN(rawValue)) rawValue = 0;
+      if (!party.condition(Q)) return;
 
-        // All *_r_* qualities are on the 0-100 scale.
-        var seats = Math.round((rawValue / 100) * totalSeats);
+      var rawValue = Q[party.qualityKey];
+      if (typeof rawValue !== 'number' || isNaN(rawValue)) rawValue = 0;
 
-        if (seats > 0) {
-          data.push({
-            id: party.id,
-            legend: typeof party.legend === 'function' ? party.legend(Q) : party.legend,
-            name: typeof party.name === 'function' ? party.name(Q) : party.name,
-            seats: seats,
-            color: party.color
-          });
-        }
+      var seats;
+     if (typeof party.qualityKey === 'string' && party.qualityKey.indexOf('_reichsrat') !== -1) { // thanks again for the string advice
+        // unique Reichsrtat path
+        seats = rawValue;
+      } else {
+        // All *_r_* qualities are on the 0-100 scale (as known).
+        seats = Math.round((rawValue / 100) * totalSeats);
+      }
+
+      if (seats > 0) {
+        data.push({
+          id: party.id,
+          legend: typeof party.legend === 'function' ? party.legend(Q) : party.legend,
+          name: typeof party.name === 'function' ? party.name(Q) : party.name,
+          seats: seats,
+          color: party.color
+        });
       }
     });
   }
