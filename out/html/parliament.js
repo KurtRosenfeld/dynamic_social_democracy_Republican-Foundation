@@ -1723,7 +1723,7 @@ anhalt: {
       },
 
 
-          reichstag: {
+          reichsrat: {
   totalSeatsKey: 'total_reichsrat_seats',
              conditionalParties: [
           {
