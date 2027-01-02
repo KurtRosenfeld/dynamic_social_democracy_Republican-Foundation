@@ -1741,7 +1741,6 @@ anhalt: {
             qualityKey: 'socdem_r_reichsrat',
             condition: function(Q) { return Q.socdem_r_reichsrat; }
           },
-{
             {
             id: 'spd', legend: 'KPD', name: 'KPD', 
             qualityKey: 'spd_r_reichsrat',
