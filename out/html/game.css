@@ -943,10 +943,26 @@ fill: #D5AC27;
   fill: #0F4989;
 }
 
-.seat.far_right {
+.seat.national_social_liberal {
+  fill: #A78DB2;
+}
+
+.seat.social_monarchist {
   fill: #563129;
 }
-  
+
+.seat.social_fascist {
+  fill: #AD4928;
+}
+
+.seat.social_agrarian {
+  fill: #608E2E;
+}
+
+.seat.progressive {
+  fill: #67DD66;
+}
+
 .seat.pcf {
   fill: #88001A;
 }
